@@ -1,6 +1,6 @@
 /* Cursed & Caffeinated: all the writing. Edit text here; the engine is game.js.
 
-   Tokens: {name} = the player's name, {newbie} = "new girl" / "new face" (from the player's pronouns),
+   Tokens: {name} = the player's name (the regulars read it off your name tag),
    {day} = tonight's day ("Tuesday").
    A blank line in a text starts a new paragraph. <em>…</em> makes italic text.
    New prose uses `backtick strings`, so apostrophes and "quotes" need no escaping.
@@ -28,11 +28,11 @@ window.LC = (() => {
   LC.CAFE = 'The Last Drop';
 
   /* ---------- you: pronouns, and the portraits you can pick from ----------
-     newbie is what the regulars call you. 'own' lets players type their own pronouns. A look's picture is art/player/<id>.jpg; until it exists, its sigil shows. */
+     'own' lets players type their own pronouns. A look's picture is art/player/<id>.jpg; until it exists, its sigil shows. */
   LC.PRONOUNS = [
-    { id: 'f', label: 'She / her', newbie: 'new girl' },
-    { id: 'nb', label: 'They / them', newbie: 'new face' },
-    { id: 'own', label: 'Pick your own', newbie: 'new face' },
+    { id: 'f', label: 'She / her' },
+    { id: 'nb', label: 'They / them' },
+    { id: 'own', label: 'Pick your own' },
   ];
   LC.LOOKS = [
     { id: 'p1', color: '#ff8a2a', sigil: '☕' },
@@ -124,7 +124,7 @@ window.LC = (() => {
       id: 'dot', hour: '6 PM', name: 'Dot', full: 'Dorothea "Dot" Ankh', what: 'Mummy · retired · 3,000 years young', color: '#e3c77d', sigil: '🏺', fav: 'chai',
       peek: `Dot is reading the paper at the end of the counter, and very obviously listening to everyone.`,
       greet: {
-        first: 'A woman wrapped head to toe in linen, and a very nice cardigan, slides onto a stool.\n\n"You\'re the {newbie}! Oh, Fogbottom\'s going to eat you alive. Figuratively. Mostly."\n\nShe leans in. "Now, mummies don\'t gossip, hon. But…"',
+        first: 'A woman wrapped head to toe in linen, and a very nice cardigan, slides onto a stool and leans over to read your name tag.\n\n"{name}! Oh, Fogbottom\'s going to eat you alive. Figuratively. Mostly."\n\nShe leans in. "Now, mummies don\'t gossip, hon. But…"',
         again: `Dot settles onto her stool and tugs her cardigan straight. "Back again, hon! Good. You look like you've seen a ghost. Which one? Was it Harold? Harold's harmless."`,
       },
       give: ['rule:gossip'],
@@ -206,7 +206,7 @@ There are no other baristas.`,
       peek: `Bea ducks under the door frame, all seven feet of her, and doesn't sit.`,
       greet: {
         first: 'The bell over the door clanks. In walks seven feet of dark basalt in a work jacket, wings folded tight, a ring of keys on her belt. Broad shoulders. A chipped jaw. She has to duck under the door frame.\n\n"Evening." Her voice is gravel in a slow river. She doesn\'t sit. She looms, politely.',
-        again: `Bea ducks under the door frame, brushes fog off her wings, and gives you a short nod. "Evening." A pause. "Café {newbie}."
+        again: `Bea ducks under the door frame, brushes fog off her wings, and gives you a short nod. "Evening." A pause, while she reads your name tag again, like she's checking. "{name}."
 
 From Bea, that's practically a hug.`,
       },
@@ -223,7 +223,7 @@ From Bea, that's practically a hug.`,
       place: { id: 'tower', name: 'The Clock Tower', icon: '🕰️', desc: 'Two hundred stairs. One gargoyle.' },
       break: [
         { at: 0, title: 'Two Hundred Stairs', give: ['fact:beaDawn', 'love+1'],
-          text: 'You climb the clock tower on your break. Bea is on the ledge, wings half-open against the wind, watching the town.\n\n"You\'re the {newbie} from the café." She doesn\'t look at you. "Nobody comes up here."\n\nYou sit with her anyway. Below, every window in Fogbottom glows. She points out who lives where, and who\'s feuding with whom, and which chimney has a family of bats she\'s named after presidents. It\'s nice. It\'s really nice.\n\nThen the gears above you start to grind toward midnight.' },
+          text: 'You climb the clock tower on your break. Bea is on the ledge, wings half-open against the wind, watching the town.\n\n"{name}. From the café." She doesn\'t look at you. "Nobody comes up here."\n\nYou sit with her anyway. Below, every window in Fogbottom glows. She points out who lives where, and who\'s feuding with whom, and which chimney has a family of bats she\'s named after presidents. It\'s nice. It\'s really nice.\n\nThen the gears above you start to grind toward midnight.' },
         { at: 4, need: ['rule:watched'], beat: true, title: 'Don\'t Blink', give: ['prove:watched', 'love+1'],
           text: 'Bea is waiting on the ledge, very still. A statue. A dare.\n\nYou watch her. She doesn\'t move. You watch her harder. Nothing. You remember what Marigold said, and you turn away to look at the town.\n\nOne second.\n\nWhen you turn back she\'s right beside you, close enough that you can feel the cold coming off her stone and the warmth underneath it. "Told you," she says, very low.\n\nYou don\'t look away again for a long time. She doesn\'t seem to mind.' },
       ],
@@ -447,7 +447,7 @@ It is not a common name. She checks her watch three times before she finishes he
       id: 'marigold', hour: '10 PM', name: 'Marigold', full: 'Marigold Bogg', what: 'Swamp creature · gardener · Dot\'s wife', color: '#7cc865', sigil: '🌿', fav: 'matcha',
       peek: `Marigold squelches in with a frog in her hair.`,
       greet: {
-        first: 'Something green and dripping squelches through the door, shakes a fern off her head, and beams at you with far too many teeth.\n\n"You must be the {newbie}! Has my wife been gossiping? She has. She always does. I\'m Marigold."',
+        first: 'Something green and dripping squelches through the door, shakes a fern off her head, and beams at you with far too many teeth. Then at your name tag.\n\n"{name}! Welcome, welcome! Has my wife been gossiping? She has. She always does. I\'m Marigold."',
         again: `Marigold squelches in, beaming. "Has my wife been gossiping again? She has, hasn't she."`,
       },
       loved: { text: '"Bog matcha!" She hugs the mug. A little frog climbs out of her hair to look.\n\n"Okay, okay, a trade. Here\'s one even Dot doesn\'t know: gargoyles don\'t move while you\'re watching them. Never. So if Bea ever wants to get close to someone, she has to wait for them to look away." She sighs, delighted. "Isn\'t that the most romantic thing you\'ve ever heard?"', give: ['rule:watched', 'known:marigold'] },

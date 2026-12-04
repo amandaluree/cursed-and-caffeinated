@@ -64,10 +64,10 @@
   const canClockIn = () => !!player.name.trim() && (player.pr !== 'own' || !!player.own.trim());
   /* pronouns as shown in the Rules journal */
   const myPronouns = p => (p.pr === 'own' ? p.own : (byId(L.PRONOUNS, p.pr) || L.PRONOUNS[0]).label.replace(' / ', '/').toLowerCase());
-  /* {name}, {newbie}, {day}; a blank line starts a new paragraph */
+  /* {name}, {day}; a blank line starts a new paragraph */
   function fill(text) {
-    const me = S && S.player ? S.player : player, pr = byId(L.PRONOUNS, me.pr) || L.PRONOUNS[0];
-    const map = { newbie: pr.newbie, name: esc(me.name || 'hon'), day: dayOf(S ? S.loop : 1).name };
+    const me = S && S.player ? S.player : player;
+    const map = { name: esc(me.name || 'hon'), day: dayOf(S ? S.loop : 1).name };
     return String(text || '').replace(/\{(\w+)\}/g, (m, k) => (k in map ? map[k] : m));
   }
   const paras = text => fill(text).split(/\n\n+/).map(p => `<p>${p}</p>`).join('');
@@ -397,7 +397,6 @@
         </div>
       </section>`;
     } else if (menuScreen === 'you') {
-      const pr = byId(L.PRONOUNS, player.pr) || L.PRONOUNS[0];
       h = `<section class="page you">
         <p class="kicker">Before your first shift</p>
         <h2>Who are you?</h2>
@@ -406,7 +405,7 @@
         <h3 class="you-h">Pronouns</h3>
         <div class="choice-row">${L.PRONOUNS.map(p => `<button class="choice ${player.pr === p.id ? 'on' : ''}" data-act="myPr" data-g="${p.id}">${p.label}</button>`).join('')}</div>
         ${player.pr === 'own' ? `<label class="field"><span>Your pronouns</span><input id="my-pr" type="text" maxlength="${OWN_MAX}" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. she/they, xe/xem" value="${esc(player.own)}"></label>` : ''}
-        <p class="muted small">The regulars will call you "the ${pr.newbie}".</p>
+        <p class="muted small">It goes on your name tag. The regulars will read it.</p>
         <h3 class="you-h">Your look</h3>
         <div class="look-grid">${L.LOOKS.map(k => `<button class="look ${player.look === k.id ? 'on' : ''}" data-act="myLook" data-id="${k.id}" aria-label="Look ${k.id.slice(1)}">${me(k)}</button>`).join('')}</div>
         <div class="warning-label"><b>⚠ Warning</b>May cause monster crushes. Suggestive scenes fade to black.</div>
@@ -570,7 +569,7 @@
         ${left ? `<div class="rule-card ghost"><small>${left} more ${left === 1 ? 'rule' : 'rules'} to find</small><p>???</p></div>` : ''}</div>
         <h3>The people</h3>
         <div class="people">
-          <div class="person you-card" style="--c:${(byId(L.LOOKS, S.player.look) || L.LOOKS[0]).color}">${me()}<div><b>${esc(S.player.name || 'You')}</b><small class="muted">${esc(myPronouns(S.player))} · the ${fill('{newbie}')} at The Last Drop</small></div></div>
+          <div class="person you-card" style="--c:${(byId(L.LOOKS, S.player.look) || L.LOOKS[0]).color}">${me()}<div><b>${esc(S.player.name || 'You')}</b><small class="muted">${esc(myPronouns(S.player))} · night barista at The Last Drop</small></div></div>
           ${loves().filter(v => S.met[v.id]).map(v => `<div class="person" style="--c:${v.color}">${portrait(v, 'xs')}<div><b>${v.name}${S.seen[v.id] ? ' <small class="moment">✦ your moment</small>' : ''}</b>${bond(v)}</div></div>`).join('')}
         </div>
         ${facts.length ? `<h3>What you know</h3><ul class="learned">${facts.map(f => `<li>🧠 ${L.FACTS[f]}</li>`).join('')}</ul>` : ''}
