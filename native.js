@@ -1,4 +1,4 @@
-/* Last Drop, Lesbians native bridge (same pattern as Kiss Me, Killer and Swoonfolk).
+/* Cursed & Caffeinated native bridge (same pattern as Kiss Me, Killer and Swoonfolk).
    Inside the iOS / Android app (Capacitor) this talks to the phone; in a browser every call is a no-op.
    Purchases (RevenueCat) can be added here later, exactly as in Swoonfolk's native.js. */
 (() => {

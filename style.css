@@ -1,4 +1,4 @@
-/* Last Drop, Lesbians: book-fair horror paperback. Slime green, bruise purple, pumpkin orange, old-paper cream.
+/* Cursed & Caffeinated: book-fair horror paperback. Slime green, bruise purple, pumpkin orange, old-paper cream.
    iOS ships Avenir Next Condensed and American Typewriter, so no font files are needed. */
 :root {
   --ink: #f2ecf7; --muted: #b9a9c9; --bg: #140a20; --panel: #1f1230; --panel2: #2c1942;
@@ -68,7 +68,7 @@ b.new { color: var(--pumpkin); text-transform: uppercase; font-size: 11px; lette
 .title-inner { position: relative; padding: 0 26px calc(32px + var(--safe-bot)); text-align: center; }
 h1 { font-size: min(72px, 15vw); line-height: .86; text-transform: uppercase; color: var(--slime); letter-spacing: -.01em;
   text-shadow: 3px 3px 0 #000, 6px 6px 0 var(--purple), 0 0 40px #9be34a66; transform: rotate(-3deg); }
-h1 span { display: inline-block; color: var(--pumpkin); text-shadow: 3px 3px 0 #000, 6px 6px 0 var(--purple), 0 0 40px #ff8a2a66; position: relative; }
+h1 span { display: inline-block; font-size: .72em; color: var(--pumpkin); text-shadow: 3px 3px 0 #000, 6px 6px 0 var(--purple), 0 0 40px #ff8a2a66; position: relative; }
 /* slime drips off the title */
 h1 span::after { content: ""; position: absolute; left: 12%; right: 20%; bottom: -12px; height: 18px;
   background: radial-gradient(circle at 10% 0, var(--pumpkin) 6px, transparent 7px), radial-gradient(circle at 45% 0, var(--pumpkin) 4px, transparent 5px), radial-gradient(circle at 80% 0, var(--pumpkin) 7px, transparent 8px);

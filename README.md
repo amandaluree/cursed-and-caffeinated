@@ -1,4 +1,4 @@
-# Last Drop, Lesbians
+# Cursed & Caffeinated
 
 *One night. Five monsters. It keeps happening.*
 
@@ -30,7 +30,7 @@ To test in a browser: `node scripts/serve.mjs`, then open http://localhost:5174 
 
 1. `npm install`, then `npx cap add ios` (and `npx cap add android`) to create the native projects.
 2. Put a 1024×1024 icon at `resources/icon.png`, then run `npm run icons`.
-3. In App Store Connect, create the app named **Last Drop, Lesbians** with bundle id `com.lastdroplesbians.app`, and paste its Apple ID into `codemagic.yaml`. (Under the icon on the home screen it says just "Last Drop", from `appName` in `capacitor.config.json`, because iOS cuts long names off.)
+3. In App Store Connect, create the app named **Cursed & Caffeinated** (subtitle: *Sapphic Monster Dating Sim*) with bundle id `com.cursedandcaffeinated.app`, and paste its Apple ID into `codemagic.yaml`. (Under the icon on the home screen it says just "Cursed", from `appName` in `capacitor.config.json`, because iOS cuts long names off.)
 4. Push to a private GitHub repo, connect it in Codemagic (same account and App Store Connect key as Kiss Me, Killer), and run **iOS → TestFlight**.
 
 Age rating: likely **12+**. Romance is suggestive and fades to black; nothing explicit.
