@@ -129,6 +129,18 @@ Every prompt names a **real skin tone**. If ChatGPT drifts lighter or changes it
 
 If ChatGPT makes her less muscular, reply: **"Much more muscular: a bodybuilder's shoulders and arms."**
 
+**`jo.jpg`** · rose
+> A glamorous Black Creole vampire woman with deep brown skin, dark red lipstick, a sweep of black curls pinned up with a jeweled comb, and small fangs. She wears a long deep-red velvet coat. Delighted, theatrical smile.
+
+**`tess.jpg`** · pine green
+> A tall, broad Ojibwe werewolf woman in her early thirties with brown skin, a thick black mullet, small pointed wolf ears, and a faint scratch on her forearm. She wears a flannel shirt with the sleeves rolled over a scrub top, covered in dog hair. Soft butch. Big, warm grin.
+
+**`isla.jpg`** · sea blue
+> A freckled Scottish selkie woman in her forties with pale skin, grey eyes, and dark wet hair, sitting in a wheelchair. She wears a big chunky knitted jumper the color of a winter sea. A soft grey sealskin is folded over the back of her chair. Warm, lighthouse smile.
+
+**`vivian.jpg`** · bone white
+> A butch Vietnamese-American woman in her forties, a grim reaper, with light warm skin and black hair in a hard undercut, shaved close at the sides, with one silver streak swept back. Reading glasses on a chain. She wears a sharp black suit with the shirt buttoned to the top and no tie, and holds a clipboard. Dry, faintly amused expression.
+
 ### Side characters
 
 **`dot.jpg`** · linen gold
@@ -191,6 +203,21 @@ Start the places chat with this style line, then add each place:
 | **`garage.jpg`** | engine red | A small auto garage at night, one old truck with its hood up, a toolbox, a radio on a shelf. |
 | **`gym.jpg`** | coral | A gym tucked under an old stone bridge at night: a weight rack, a bench, one hanging lamp. |
 | **`woodshop.jpg`** | clay terracotta | A warm woodshop with a workbench, hand tools on a pegboard, and two handmade wooden chairs. |
+| **`theater.jpg`** | rose | An old movie palace at night: velvet seats, gold trim, a beam of projector light across the dark. |
+| **`clinic.jpg`** | pine green | A dim overnight animal hospital ward: a row of kennels, a blanket, a small sleeping dog. |
+| **`laundromat.jpg`** | sea blue | An all-night laundromat: a row of round-windowed machines, a folding table, warm light. |
+| **`bus.jpg`** | bone white | The inside of an empty night bus, rows of seats, the town's lights through the windows. |
+
+**Festivals** (optional; same style, one at a time, shown when you take someone):
+
+| File | Accent | Festival |
+|---|---|---|
+| **`lantern.jpg`** | warm orange | Paper lanterns floating on a misty lake under a willow tree. |
+| **`seance.jpg`** | hot pink | A huge spirit board on the floor of a candlelit hall, paper hearts hanging. |
+| **`bloom.jpg`** | slime green | A glass greenhouse at night full of huge white moonflowers. |
+| **`regatta.jpg`** | lake teal | Rowboats strung with lights on a dark lake. |
+| **`harvest.jpg`** | pumpkin orange | A Ferris wheel lit up against an enormous orange moon. |
+| **`fright.jpg`** | violet | A small-town main street decorated for a costume parade, jack-o'-lanterns on the steps. |
 
 ---
 
@@ -219,6 +246,10 @@ Then ask for each one on its own line: **"Same style: [what]."** Save each as th
 | `coldbrew.png` | a big glass jug of cold brew coffee | (Kay's drink) |
 | `shake.png` | a giant mocha protein shake in a shaker bottle | (Tala's drink) |
 | `eggcream.png` | a tall soda-fountain glass of chocolate egg cream with a straw | (Ruthie's drink) |
+| `caramel.png` | a latte with caramel drizzle and a pinch of sea salt | 🍮 (Isla's drink) |
+| `cider.png` | a mug of hot cider with a cinnamon stick | 🍎 (Tess's drink) |
+| `bloodorange.png` | a fizzy deep-red drink with an orange twist | 🍊 (Jo's drink) |
+| `tea.png` | a teapot and a cup of tea | 🫖 (Vivian's drink) |
 
 ### Game icons
 
@@ -248,6 +279,10 @@ Then ask for each one on its own line: **"Same style: [what]."** Save each as th
 | `alley.png` | a bicycle | (Pip's place) |
 | `stairs.png` | two glowing eyes in the dark | (Hollis's place) |
 | `penthouse.png` | a tall building with one lit window at the top | (Amira's place) |
+| `theater.png` | a movie clapperboard | 🎬 (Jo's place) |
+| `clinic.png` | a paw print | 🐾 (Tess's place) |
+| `laundromat.png` | a washing machine with bubbles | 🫧 (Isla's place) |
+| `bus.png` | a bus | 🚌 (Vivian's place) |
 | `garage.png` | a wrench | (Kay's place) |
 | `gym.png` | a dumbbell | (Tala's place) |
 | `woodshop.png` | a carpenter's hammer | (Ruthie's place) |

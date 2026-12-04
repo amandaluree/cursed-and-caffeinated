@@ -23,7 +23,7 @@
   const dayOf = n => L.DAYS[clamp(n, 1, LAST) - 1];
   const isLastNight = () => S.loop >= LAST;
   const visitorsAt = i => L.VISITORS.filter(v => v.hour === L.HOURS[i]
-    || (v.hour === 'any' && (v.appears || []).every(has) && !(S.night.logs[v.id] || []).length));
+    || (v.hour === 'any' && (v.appears || []).every(has) && S.loop >= (v.from || 1) && !(S.night.logs[v.id] || []).length));
   /* she / they, for the few lines the engine writes about a person */
   const P = v => (v.they ? { she: 'they', She: 'They', her: 'them', hers: 'their', s: '', has: 'have', was: 'were' }
     : { she: 'she', She: 'She', her: 'her', hers: 'her', s: 's', has: 'has', was: 'was' });
@@ -32,7 +32,11 @@
   const shownName = v => (v.unmet && !S.met[v.id] ? v.unmet.name : v.name);
   const shownWhat = v => (v.unmet && !S.met[v.id] ? v.unmet.what : v.what);
   const byPlace = id => loves().find(v => v.place && v.place.id === id);
-  const placeOf = id => (id === L.SHOP.id ? L.SHOP : byPlace(id).place);
+  const placeOf = id => (id === L.SHOP.id ? L.SHOP : byId(L.FESTIVALS, id) || byPlace(id).place);
+  /* this season's festival, by the real month; a week keeps the one it started with */
+  const festNow = () => L.FESTIVALS.find(f => f.months.includes(new Date().getMonth())) || L.FESTIVALS[0];
+  const festival = () => (S && byId(L.FESTIVALS, S.fest)) || festNow();
+  const festTonight = () => S.loop === L.FESTIVAL_NIGHT && !S.night.fested;
   const endingOf = id => (id === L.TOWN_ENDING.id ? L.TOWN_ENDING : id === L.STONE_ENDING.id ? L.STONE_ENDING : vis(id).ending);
   const endingTotal = () => loves().filter(v => v.ending).length + 1;
   /* the stone ending is a game over, not a prize, so it isn't counted */
@@ -83,6 +87,8 @@
     '🪻': 'lavender', '⚡': 'espresso', '⚗': 'pourover', '🫙': 'coldbrew',
     '📚': 'library', '🏥': 'roof', '👀': 'stairs', '🏙': 'penthouse', '🔧': 'garage',
     '🌅': 'sunrise', '🚣': 'dock', '🚲': 'alley', '🔨': 'woodshop', '🏋': 'gym',
+    '🍮': 'caramel', '🍎': 'cider', '🍊': 'bloodorange', '🫖': 'tea',
+    '🫧': 'laundromat', '🐾': 'clinic', '🎬': 'theater', '🚌': 'bus',
   };
   const haveEmoji = new Set();
   /* a custom icon by name, or the fallback until its file exists */
@@ -118,7 +124,7 @@
   /* ---------- a new run, and a new night ---------- */
   function freshNight() { return { with: null, served: {}, asked: {}, logs: {}, learned: [], warmed: {} }; }
   function newRun() {
-    S = { v: 3, player: Object.assign({}, player), loop: 1, rules: {}, facts: {}, keeps: {}, known: {}, asked: {}, met: {}, seen: {},
+    S = { v: 3, player: Object.assign({}, player), fest: festNow().id, loop: 1, rules: {}, facts: {}, keeps: {}, known: {}, asked: {}, met: {}, seen: {},
       rulesSeen: 0, screen: 'prologue', page: 0, idx: 0, night: freshNight(), scene: null, ending: null, back: null };
     save();
   }
@@ -141,6 +147,7 @@
   function nextNight() {
     S.loop++; S.night = freshNight();
     if (S.loop === 2 && L.NOTE) { apply(L.NOTE.give); toast(L.NOTE.toast); }
+    if (S.loop === L.FESTIVAL_NIGHT) toast(`${festival().icon} Tonight: ${festival().name}`);
     startNight();
   }
 
@@ -216,7 +223,9 @@
     const v = here(); if (!v) return;
     if (!(S.night.logs[v.id] || []).length) {
       const notes = apply(v.give, v.id);
-      addCard(v.id, paras(firstMeet ? v.greet.first : (v.greet.again || v.greet.first)) + notes);
+      /* some people have a line for one particular night (greet.night5, say), once you've met them */
+      const tonight = !firstMeet && v.greet['night' + S.loop];
+      addCard(v.id, paras(firstMeet ? v.greet.first : (tonight || v.greet.again || v.greet.first)) + notes);
     }
   }
   const asksFor = v => v.asks.filter(a => (a.again || !S.asked[v.id + ':' + a.id]) && (a.need || []).every(has));
@@ -306,6 +315,17 @@
         if (!mem.includes(b.title)) mem.push(b.title);
         sceneThen(b, apply(b.give, v.id), id);
       }
+      N.haptic('medium'); save(); render();
+    },
+    fest(el) {
+      const f = festival(), v = vis(el.dataset.id);
+      if (!festTonight() || !v || !v.love || !S.met[v.id]) return;
+      S.night.fested = v.id;
+      if (S.night.warmed) delete S.night.warmed[v.id]; // a festival is worth one more ♥, even if she already warmed to you tonight
+      S.memories = S.memories || {}; const mem = (S.memories[v.id] = S.memories[v.id] || []);
+      if (!mem.includes(f.name)) mem.push(f.name);
+      const who = t => t.replace(/\{who\}/g, v.name);
+      sceneThen({ title: f.name, text: [who(f.text), (L.FEST_LINES || {})[v.id], who(f.close)].filter(Boolean).join('\n\n') }, apply(['love+1'], v.id), f.id);
       N.haptic('medium'); save(); render();
     },
     toMidnight() {
@@ -503,6 +523,7 @@
       h = hud(L.HOURS[S.idx]) + `<section class="page counter choose">
         <p class="kicker">${L.HOURS[S.idx]}</p>
         <h2>Who do you sit with?</h2>
+        ${S.loop === L.FESTIVAL_NIGHT ? `<p class="fest-banner">${festival().icon} Tonight is ${festival().name}. Ask someone on your break.</p>` : ''}
         <p class="muted">${['', 'One', 'Two', 'Three', 'Four', 'Five'][inCount(list)]} ${inCount(list) === 1 ? 'regular' : 'regulars'} just came in. You've got time for one.</p>
         <div class="who-list">${list.map(v => `<button class="pick-who" data-act="sit" data-id="${v.id}" style="--c:${v.color}">
           ${portrait(v, 'xs')}
@@ -547,6 +568,14 @@
         <p class="kicker">Your break</p>
         <h2>Where do you go?</h2>
         <p class="muted">One hour until midnight. You can only be in one place. The people you've sat with might let you in.</p>
+        ${festTonight() ? (f => `<div class="fest-card">
+          <p class="kicker">${f.icon} Tonight only</p>
+          <h3>${f.name}</h3>
+          <p>${f.desc} Who do you take? <small>A festival is worth an extra ♥.</small></p>
+          <div class="places">${loves().filter(v => S.met[v.id]).map(v => `<button class="place sunrise" data-act="fest" data-id="${v.id}" style="--c:${v.color}">
+            ${portrait(v, 'xs')}<span><b>${v.name}</b>${bond(v)}</span></button>`).join('')}</div>
+        </div>
+        <h3 class="or-go">Or go somewhere</h3>`)(festival()) : ''}
         <div class="places">${breakPlaces().map(p => {
           const open = placeOpen(p), v = byPlace(p.id);
           return `<button class="place${open ? '' : ' locked'}" data-act="go" data-id="${p.id}" ${open ? '' : 'disabled'} style="background-image:linear-gradient(90deg,#2c1942f2 45%,#2c194299),url(art/places/${p.id}.jpg)">
@@ -601,6 +630,7 @@
           ${learnedList(S.night.learned)}
           <p class="resets">${left === 1 ? 'Tomorrow is Friday the 13th. Last chance.' : `${left} nights until Friday the 13th.`}</p>
         </div>
+        ${S.loop === L.FESTIVAL_NIGHT - 1 ? `<div class="fest-poster"><small>${festival().icon} Posted on every lamppost</small>${festival().announce} Take someone on your break.</div>` : ''}
         <div class="hunch"><small>A hunch</small>${hunch()}</div>
         <button class="btn primary" data-act="nextNight">6 PM · ${next.name} →</button>
       </section>`;

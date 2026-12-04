@@ -11,7 +11,7 @@ The writing guide for everyone in Fogbottom. Eleven love interests, three side c
 - **Every trait is one part of a whole person, never the joke.** Pip is a trans woman *and* the fastest courier in the county. Gia has a prosthetic arm *and* is the best surgeon in three towns. Lolly is fat, fifty-six *and* the most desired woman in the game.
 - **Nobody stands in for a whole group alone.** Six women of color, two fat women, three butches with very different energy, a muscle mommy, two older women.
 - **Every love interest has:** a monster **rule** (true or rumor), a **favourite drink**, a **break location**, a **piece of the midnight mystery**, three **heart beats**, and her own **dawn ending**.
-- **Monsters are new to this game.** No werewolves, witches (as love interests), gorgons, mermaids, ghosts, vampires or nine-tails, so the game sits next to the *Rules for Sapphic Monsters* books without repeating them.
+- **The classics are welcome now**, as long as each one has a twist of her own: a vampire who can't text, a werewolf who's Deaf, a selkie who gave her skin away, a reaper on a business trip.
 - **Before launch:** get a paid sensitivity read, especially for Bea, Pip, Hollis, Kay, Ruthie and Tala.
 
 ## Who covers what
@@ -51,12 +51,12 @@ The café is busier now: two or three people come in each hour, and you can only
 
 | Hour | At the counter |
 |---|---|
-| 6 PM | Dot · Pip · Ruthie |
+| 6 PM | Dot · Pip · Ruthie · Isla |
 | 7 PM | Bea · Mabel · Tala (after closing the gym) |
 | 8 PM | Agatha · Gia (before her shift) · Kay |
-| 9 PM | Nova · Lolly |
-| 10 PM | Marigold · Amira |
-| Any time | Hollis, under the stairs, once you know to look |
+| 9 PM | Nova · Lolly · Tess |
+| 10 PM | Marigold · Amira · Jo |
+| Any time | Hollis, under the stairs, once you know to look · Vivian, in the corner booth, from Sunday |
 | 11 PM | Your break: go to one person's place |
 | Midnight | The clock strikes thirteen |
 
@@ -163,6 +163,60 @@ The café is busier now: two or three people come in each hour, and you can only
 - **Trope:** the caretaker gets cared for. She looks after you all night; the romance is you looking after her.
 - **Beats:** ♥ she lifts the espresso machine one-handed to fix the plug behind it · ♥♥ she teaches you to deadlift, then makes you eat a real meal · ♥♥♥ she falls asleep with her head in your lap and lets herself
 - **Ending:** *Spot Me.* She carries you to the top of the bridge so you can see the sunrise first.
+
+---
+
+## Batch three: the classics, with a twist
+
+| | Jo | Tess | Isla | Vivian |
+|---|---|---|---|---|
+| Monster | vampire | werewolf | selkie | reaper |
+| Heritage | Black Creole (New Orleans) | Ojibwe | Orcadian (Orkney) | Vietnamese-American |
+| Presentation | **femme** | **soft butch, mullet** | **femme** | **butch, undercut** |
+| Age | turned 1891 | 31 | about 45 | 600-ish, looks 45 |
+| Also | old Hollywood | **Deaf**, signs ASL | **wheelchair user** | middle management of death |
+
+### Josephine "Jo" Delacroix — the vampire
+- **Who:** owns The Rialto, the midnight movie house, and has run a show every night since 1926. Velvet coat, red lipstick, fangs. Charming, ancient, and hopeless with her phone. **10 PM.**
+- **Color:** rose `#c2457a` · **Drink:** Blood Orange Fizz · **Break:** The Rialto
+- **Rule:** "A vampire can't come in unless you invite her." **TRUE.** She's stood outside the café for three years; you're the first to ask her in.
+- **Wound:** she stopped making friends in 1965 because losing them hurt too much.
+- **Ending:** *Matinee.* The sunrise, live from the roof, forty feet wide on The Rialto's screen.
+- **Mystery piece:** her shows keep everyone awake till dawn (finale: a double feature on the tower).
+
+### Tess Fairbanks — the werewolf
+- **Who:** night vet at Fogbottom Animal Hospital. Tall, broad, black mullet, dog hair on everything. Deaf; signs, writes notes, reads lips some. **9 PM.** On Wednesday (the full moon) she comes in as a wolf, with the mullet.
+- **Color:** pine `#4f9a6e` · **Drink:** hot spiced cider · **Break:** the overnight ward
+- **Rule:** "A werewolf can hear your heartbeat a mile off." **RUMOR.** Born Deaf; she feels it through the counter instead.
+- **Ending:** *First Light.* She teaches you the sign for sunrise.
+
+### Isla Flett — the selkie
+- **Who:** runs The Suds, the all-night laundromat. Freckles, grey eyes, hair always wet. Wheelchair user on land, fastest thing in the North Sea in the water. **6 PM.**
+- **Color:** sea blue `#7f8ce0` · **Drink:** sea-salt caramel latte · **Break:** The Suds, then the quarry
+- **Rule:** "Steal a selkie's skin and she has to stay." **RUMOR.** She gave it away, for love. The woman left anyway.
+- **Ending:** *Home Is a Choice.* The skin comes back in the mail; she swims, and comes back, and stays.
+- **Mystery piece:** Agatha empties white sand from her vest at The Suds every night.
+
+### Vivian Tran — the reaper
+- **Who:** in Fogbottom on business through Friday. Bea is on her list for Friday at midnight. Sharp suit, undercut with a silver streak, clipboard, a scythe that folds into an umbrella. Rides night bus 13. Turns up in the corner booth from night 2, any hour.
+- **Color:** bone `#d9d4c7` · **Drink:** Earl Grey, four minutes exactly · **Break:** Route 13
+- **Rule:** "Death never takes a night off." **RUMOR.** She puts in for Friday night off.
+- **Ending:** *Off the Clock.* She folds Bea's page into a paper boat.
+
+---
+
+## Town festivals
+
+One a season, picked by the real month when you start a week. On Thursday (night 6) your break can be the festival, with anyone you've met, worth an extra ♥. The poster goes up at Wednesday's midnight.
+
+| Months | Festival |
+|---|---|
+| Dec–Jan | 🏮 The Long Night Lantern Walk |
+| Feb–Mar | 💌 The Sweetheart Séance |
+| Apr–May | 🌷 The Bloom & Gloom Flower Show |
+| Jun–Jul | ⛵ The Midsummer Midnight Regatta |
+| Aug–Sep | 🎡 The Harvest Moon Fair |
+| Oct–Nov | 🎃 Fright Night |
 
 ---
 

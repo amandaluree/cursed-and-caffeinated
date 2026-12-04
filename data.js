@@ -65,6 +65,10 @@ window.LC = (() => {
     { id: 'lavender', name: 'Honey Lavender Milk', icon: '🪻', desc: `Warm milk, honey, a pinch of lavender. Stirred exactly eight times.` },
     { id: 'espresso', name: 'Quad Espresso', icon: '⚡', desc: `Four shots in the smallest cup you own. Medically correct.` },
     { id: 'pourover', name: 'Pour-Over', icon: '⚗️', desc: `Single origin, water at exactly 96°C. Somebody will check.` },
+    { id: 'caramel', name: 'Sea-Salt Caramel Latte', icon: '🍮', desc: `Espresso, caramel, steamed milk, and a pinch of sea salt on top.` },
+    { id: 'cider', name: 'Hot Spiced Cider', icon: '🍎', desc: `Apples, cinnamon stick, a drizzle of caramel. Tastes like October.` },
+    { id: 'bloodorange', name: 'Blood Orange Fizz', icon: '🍊', desc: `Deep red, very fizzy, faintly scandalous. No blood. Probably.` },
+    { id: 'tea', name: 'Earl Grey, Four Minutes', icon: '🫖', desc: `Loose leaf, steeped exactly four minutes by the clock. Milk on the side.` },
     { id: 'coldbrew', name: 'Cold Brew by the Jug', icon: '🫙', desc: `Steeped overnight. Served by the jug, not the glass.` },
   ];
 
@@ -85,6 +89,10 @@ window.LC = (() => {
     maze: { text: `Minotaurs can't resist a maze.`, truth: 'true', proof: `Kay walked the hedge maze in the dark without slowing down once.` },
     riddle: { text: `Never answer a sphinx's riddle wrong.`, truth: 'true', proof: `The last man who did was in 1951. Amira hasn't spoken to him since.` },
     stairs: { text: `Don't look for the thing under the stairs.`, truth: 'rumor', proof: `You looked. It's lonely, not dangerous. Their name is Hollis.` },
+    sealskin: { text: `Steal a selkie's skin and she has to stay.`, truth: 'rumor', proof: `Nobody stole Isla's skin. She gave it away herself, for love.` },
+    howl: { text: `A werewolf can hear your heartbeat a mile off.`, truth: 'rumor', proof: `Tess was born Deaf. She felt yours through the counter instead.` },
+    invite: { text: `A vampire can't come in unless you invite her.`, truth: 'true', proof: `Jo stood outside the café for three years until you asked her in.` },
+    reaper: { text: `Death never takes a night off.`, truth: 'rumor', proof: `Vivian put in for Friday night off. First time in six hundred years.` },
     dawn: { text: 'A curse breaks if someone stays with her until dawn.', truth: 'true', proof: 'The sun came up. She was still there.' },
   };
 
@@ -108,6 +116,10 @@ window.LC = (() => {
     kayLock: `Kay built a vault lock on the bait shop's back room. She can open it.`,
     amiraTower: `Amira owns the clock tower. Nobody touches it without answering her riddle.`,
     hollisCurse: `Hollis heard the curse spoken in 1926: it breaks if someone stays with her until dawn.`,
+    islaVest: `Every night at three, Agatha empties fine white sand from her vest pockets at The Suds.`,
+    tessMoon: `Full moon on Wednesday. Tess will be a wolf all night, and wolves don't sleep.`,
+    joMovies: `Jo has run a midnight show every night since 1926, and never once let an audience fall asleep.`,
+    vivianList: `Bea is on Vivian's list for midnight, Friday the 13th. If the curse breaks first, the paperwork's void.`,
     lollySand: `Agatha dug her white sand from the beach by the old willow, where Bea was cursed.`,
   };
 
@@ -519,6 +531,133 @@ It is not a common name. She checks her watch three times before she finishes he
         text: `Hollis has never seen a sunrise. Shadows don't, usually.\n\nThey come up out of the stairs for the first time in a hundred years and stand with you at the café's big front window, half behind you, holding your hand very tight.\n\nThe sky goes grey. Hollis gets a little thinner at the edges, and you hold on, and they don't fade. They just go softer, like the light is being kind about it.\n\n"Oh," Hollis says, as the gold comes across the square and through the glass and onto both of you. "Oh. It's <em>warm</em>."`,
         after: `Hollis moves out from under the stairs, mostly. They work the café's late shift now. Customers who come in after midnight say the coffee is excellent and the barista's eyes are very beautiful.` },
     },
+
+    /* ===================== batch 3: the vampire, the werewolf, the selkie, the reaper ===================== */
+    {
+      id: 'isla', hour: '6 PM', name: 'Isla', full: `Isla Flett`, what: `Selkie · runs The Suds, the all-night laundromat`, color: '#7f8ce0', sigil: '🦭', fav: 'caramel', love: true,
+      peek: `Isla rolls in out of the fog, her dark hair wet like she's just come out of the sea. She always looks like she's just come out of the sea.`,
+      greet: {
+        first: `The door swings open and a woman rolls in backwards, pulling her wheelchair over the lip of the doorstep with the ease of long practice. Freckles, grey eyes, dark hair that's wet for no reason, a big knitted jumper the color of the sea in winter.\n\n"Evening. Isla. I run The Suds, two doors down. If your apron ever needs washing at three in the morning, I'm your woman." Her accent is soft and from very far north. "Orkney," she says, before you can ask. "Everybody asks."\n\nShe parks at the low end of the counter and smiles at you like a lighthouse.`,
+        again: `Isla rolls in out of the fog, hair dripping, and parks at the low end of the counter. "Evening, {name}. The fog's in a mood tonight. So am I. A good one."`,
+      },
+      give: ['rule:sealskin'],
+      loved: { text: `Espresso, steamed milk, caramel, and a pinch of sea salt on top, like you'd sprinkle on something you love.\n\nIsla tastes it and closes her eyes. "Oh, that's the sea," she says. "That's the sea, but warm. How did you know?"\n\nYou didn't. You just guessed she'd want something that tasted like home.`, give: ['love+1', 'known:isla'], again: { text: `Sea-salt caramel, salt on top. Isla laughs before she even tastes it. "You keep making me homesick," she says, "and then you make me not."`, give: ['love+1'] } },
+      other: { text: `"Lovely, thank you." She drinks it politely. "Missing something, mind. Salt, I think. Everything's better with a bit of the sea in it."` },
+      asks: [
+        { id: 'vest', label: `Ask who comes into the laundromat at night`, give: ['fact:islaVest'],
+          text: `"Oh, everyone, eventually. Pip washes her stash. Don't ask." Isla grins. Then it fades a little.\n\n"Agatha Pell comes in every night at three. Same fishing vest, every night. And every night, the pockets are full of white sand. Fine white sand, the kind from the beach by the old willow." She shakes her head. "I hand it back to her in a little bag. She always looks like she's about to cry."` },
+        { id: 'skin', label: `Ask if the rumor about selkies is true`, need: ['known:isla'], give: ['love+1', 'prove:sealskin'],
+          text: `Isla goes quiet for a moment.\n\n"Steal a selkie's skin and she's yours forever," she says. "That's the story, isn't it? Nobody stole mine." She turns her mug around. "I gave it to a woman I loved, thirty years ago, so she'd know I meant to stay. She left anyway. Kept the skin."\n\nShe looks up at you. "So I'm not stuck here, {name}. I'm just still deciding where home is. Took me a long time to know the difference."` },
+        { id: 'water', label: `Ask what she misses about the sea`, need: ['known:isla'], give: ['love+1'],
+          text: `"Being fast." She says it without any sadness at all. "On land I've got this." She pats the wheel of her chair. "My land legs never took. In the water, I'm the fastest thing in the North Sea. Seals used to race me and lose."\n\nShe leans in. "I still swim at the quarry, nights. You should come. I'll go easy on you. I won't, actually."` },
+        { id: 'chat', again: true, label: `Ask about The Suds`,
+          text: `"Twenty-four machines, open all night, warmest room in Fogbottom." She glows a little. "People fall asleep in the chairs. I let them. Somebody should be warm."` },
+      ],
+      place: { id: 'laundromat', name: `The Suds`, icon: '🫧', desc: `The all-night laundromat. Warm, humming, smells like clean.` },
+      break: [
+        { at: 0, title: `Spin Cycle`, give: ['love+1'],
+          text: `The Suds is the warmest room in Fogbottom. Twenty-four machines hum in a row, and two of them are going, and somebody's left a sock on the folding table like a little lost animal.\n\nIsla teaches you how to fold a fitted sheet, which turns out to be impossible, and then a kind of wrestling, and then you're both laughing too hard to stand. Well. You're laughing too hard to stand. Isla is laughing too hard to steer.\n\nThe dryer buzzes. She pulls out a blanket, still hot, and wraps it around your shoulders. "There," she says. "Now you're done."` },
+        { at: 4, beat: true, title: `The Quarry`, give: ['love+1'],
+          text: `Isla takes you to the old quarry, where the water is deep and black and very still. She slides out of her chair onto the rocks and into the water in one move, and she's gone.\n\nThen she's back, ten feet out, sleek and laughing. "Told you," she says. "Fastest thing in the North Sea."\n\nYou sit on the edge with your feet in. She swims over and folds her arms on the rock beside you, the moon on her wet hair.\n\n"I've been deciding where home is for thirty years," she says. "I think I've decided." And she pulls you down and kisses you, and the water is freezing, and you don't care at all.` },
+      ],
+      ending: { title: `Home Is a Choice`, kicker: `The Selkie Ending`,
+        text: `At dawn Isla takes you down to where the river meets the sea, an hour out of town, in Kay's truck.\n\nShe has something folded on her lap. Grey, soft, shining a little. Her sealskin. "She mailed it back," Isla says. "Last week. No note. Thirty years, and no note."\n\nShe could go. You both know she could go.\n\nThe sun comes up over the water. Isla slips into the sea in the skin, and she's a seal, sleek and grey and fast, and she swims one huge joyful circle in the gold light.\n\nThen she comes back to the shore. To you. She takes off the skin, and puts it in your hands, and says, "Keep it for me, would you? I'm staying."`,
+        after: `Isla keeps The Suds open all night, and the warm blanket is always yours. Once a month, at dawn, you drive her to the sea, and she races the seals. She always wins. She always comes back.` },
+    },
+    {
+      id: 'tess', hour: '9 PM', name: 'Tess', full: `Tess Fairbanks`, what: `Werewolf · night vet at Fogbottom Animal Hospital · 31`, color: '#4f9a6e', sigil: '🐺', fav: 'cider', love: true,
+      peek: `Tess shoulders in, mullet first, scrub top under a flannel, with dog hair on literally everything.`,
+      greet: {
+        first: `A woman shoulders in through the door: tall, broad, brown skin, a thick black mullet (business at the front, full moon at the back), scrub top under a flannel shirt with the sleeves rolled, and dog hair on literally everything. There's a dog-shaped scratch on her forearm and a dog-shaped grin on her face.\n\nShe points at herself, then fingerspells: T-E-S-S. Then she pulls a little notepad from her pocket and writes: <em>Night vet. Animal hospital. I'm Deaf. I read lips some. Face me and talk normal.</em>\n\nYou face her and say hi. She grins wider and signs something quick and bright. You don't know what it means. It feels like it means "good."`,
+        again: `Tess shoulders in, shakes the fog off like a dog, and signs <em>hi</em> at you. You've learned that one. You sign it back, and she looks so pleased you could cry.`,
+        night5: `Tonight the door doesn't open. Something noses it.\n\nA wolf comes in. A big one, grey and brown and black, with a thick black mullet that a wolf absolutely should not have, and a flannel shirt tied around its neck like a cape.\n\nIt's Tess. Full moon. She sits on her haunches at the counter, which puts her eyes level with yours, and her tail goes thump, thump, thump against the floor.\n\nSomeone has tied a notepad to the flannel. It says, in her handwriting: <em>Full moon. Still me. Still want cider. Please use a bowl.</em>`,
+      },
+      give: ['rule:howl'],
+      loved: { text: `Hot apple cider, a cinnamon stick, and a little caramel drizzled on top because it's cold out.\n\nTess wraps both hands around the mug and breathes it in, and her whole face goes soft. She signs something, slow, so you can follow: a hand on her chest, then pointing at you.\n\nThen she writes it down for you: <em>Tastes like fall at my grandma's. Up at Leech Lake. How'd you know?</em>`, give: ['love+1', 'known:tess'], again: { text: `Hot cider, cinnamon stick. Tess signs <em>thank you</em>, fingers from her chin toward you, and you sign it back to her, badly. She fixes your hand gently and doesn't let go of it right away.`, give: ['love+1'] } },
+      other: { text: `She drinks it and gives you a big thumbs up. Then, on the notepad: <em>Good. Not cider though. I'm a cider girl.</em>` },
+      asks: [
+        { id: 'moon', label: `Ask about the full moon`, give: ['fact:tessMoon'],
+          text: `Tess writes for a long time, then turns the notepad around.\n\n<em>Full moon's Wednesday. I'll be a wolf all night. Don't freak out. I'm a good wolf. I come in anyway.</em>\n\nShe adds, underneath: <em>Wolves don't sleep on a full moon. I could stay up all night with anybody who needed company.</em>` },
+        { id: 'sign', label: `Ask her to teach you a sign`, need: ['known:tess'], give: ['love+1'],
+          text: `Her face lights up. She takes your hands, very carefully, the way she'd hold a puppy's paw, and shapes them. Thumb, first finger and pinky up. Then she points at you.\n\nYou know that one. Everybody knows that one. Your face goes hot.\n\nTess laughs, a big honking laugh she can't hear and doesn't care about, and writes: <em>That one's just "I love you." I'm a vet, not a saint. Here's a real one.</em> And she teaches you "coffee," and "good night," and "stay."` },
+        { id: 'heard', label: `Ask about the rumor that werewolves can hear a heartbeat a mile off`, need: ['known:tess'], give: ['love+1', 'prove:howl'],
+          text: `Tess snorts. She writes: <em>Born Deaf. Wolf ears didn't fix that. Didn't need fixing.</em>\n\nThen she reaches over and lays her hand flat on the counter, right next to yours. She holds still. You hold still.\n\nShe writes, without looking away from you: <em>I can feel yours, though. Through the wood. It's going really fast.</em>` },
+        { id: 'chat', again: true, label: `Ask how the patients are tonight`,
+          text: `She lights up and shows you her phone: a puppy with a cone on its head, a cat glaring from a blanket, a very old dog asleep with its tongue out. <em>That one's Biscuit,</em> she writes. <em>He's 16. He's my favorite. Don't tell the others.</em>` },
+      ],
+      place: { id: 'clinic', name: `Fogbottom Animal Hospital`, icon: '🐾', desc: `The overnight ward. Something small is snoring.` },
+      break: [
+        { at: 0, title: `The Night Ward`, give: ['love+1'],
+          text: `The overnight ward at the animal hospital is dim and warm and full of small sleepy sounds. Tess walks you down the row of kennels and introduces everyone by signing their names at them, and every single animal wakes up and wags or purrs or thumps.\n\nShe gives you a bottle and a kitten the size of a mug. You feed it. It falls asleep on your chest, and you're not allowed to move now, apparently. Those are the rules.\n\nTess sits on the floor next to you with Biscuit's grey head in her lap and writes: <em>Best part of the job. Night shift. Just me and them.</em> A pause. <em>And you, tonight.</em>` },
+        { at: 4, beat: true, title: `Stay`, give: ['love+1'],
+          text: `Tess takes you up onto the hill behind the animal hospital, where the pines start. The moon's big and white above the trees.\n\nShe doesn't use the notepad tonight. She signs slowly, and you understand more than you used to: <em>you</em>, and <em>here</em>, and <em>every night</em>, and <em>me</em>.\n\nThen she signs one you know, because she taught it to you. A flat hand, pressed down gently. <em>Stay.</em>\n\nYou sign it back. She kisses you like a wolf would if a wolf were very, very careful, and somewhere down the hill every dog in the hospital starts howling at once, and she can't hear a thing, and she's laughing against your mouth anyway.` },
+      ],
+      ending: { title: `First Light`, kicker: `The Werewolf Ending`,
+        text: `You watch the sunrise from the hill behind the animal hospital, wrapped in a blanket that smells like dog and pine.\n\nTess teaches you the sign for "sunrise": one hand flat like the horizon, the other curved like the sun, rising up past it. You do it wrong. She does it with you, her hands around yours, until you get it right.\n\nThe real sun comes up over the trees, gold and pink and enormous. Tess watches it, then watches you watching it. She signs something you don't know yet.\n\nShe writes it down: <em>I'll teach you that one later. It's a long one. It takes years.</em>`,
+        after: `You learn to sign, a little more every night. Tess keeps a second mug of cider at the hospital for you, and on full moons a very large wolf sleeps across your feet in the café.` },
+    },
+    {
+      id: 'jo', hour: '10 PM', name: 'Jo', full: `Josephine "Jo" Delacroix`, what: `Vampire · owns The Rialto, the midnight movie house`, color: '#c2457a', sigil: '🦇', fav: 'bloodorange', love: true,
+      peek: `A woman in a long velvet coat is standing just outside the café door, looking in. She doesn't come in.`,
+      greet: {
+        first: `A woman is standing just outside the door, in the fog, looking in through the glass. Long velvet coat, the deep red of good wine. Brown skin, dark red lipstick, a sweep of black curls pinned up with something that's either a jeweled comb or a weapon. She's been there a while. She doesn't come in.\n\nYou open the door. "Are you coming in?"\n\nShe smiles, slow and delighted, and there are her fangs. "Darling," she says, in a voice like warm molasses with a New Orleans lilt, "I thought you'd never ask."\n\nAnd she steps over the threshold like it's a stage. "Josephine Delacroix. Jo. I own The Rialto, the picture house across the square. I've been standing outside this café for three years waiting for somebody to invite me in. The last barista never once looked up."`,
+        again: `Jo sweeps in, velvet coat and all, and pauses on the threshold just to hear you say "Come in, Jo." "Every time," she sighs, delighted. "Every time, like a gentleman."`,
+      },
+      give: ['rule:invite', 'prove:invite'],
+      loved: { text: `Blood orange juice, a splash of soda, crushed ice, a twist of peel. Deep red, very fizzy, faintly scandalous.\n\nJo holds it up to the light and laughs, rich and low. "Oh, you're <em>wicked</em>," she says. "It's the right color and none of the paperwork." She sips. "Darling, this is the best thing I've tasted since the Coolidge administration."`, give: ['love+1', 'known:jo'], again: { text: `Blood orange fizz, red as a velvet curtain. Jo raises it to you like a toast at a premiere. "To my favorite barista," she says, "and to the dreadful state of my heart."`, give: ['love+1'] } },
+      other: { text: `She tries it, and makes the face of a woman who has been polite since 1891. "Lovely, darling. But I'm afraid I'm very particular about anything red."\n\nShe pauses. "And anything that isn't red."` },
+      asks: [
+        { id: 'movies', label: `Ask about The Rialto`, give: ['fact:joMovies'],
+          text: `"Midnight movies, darling. Every night, since 1926. I bought the theater the year it opened." She sighs happily. "Creature features. Old romances. Whatever my audience needs."\n\nShe taps the counter with one long red nail. "And in ninety-eight years of midnight shows, I have never once let an audience fall asleep. I know exactly what keeps people awake until morning. It's a gift."` },
+        { id: 'phone', label: `Ask why she's glaring at her phone`, need: ['known:jo'], give: ['love+1'],
+          text: `Jo holds up her phone like it's a dead mouse. "My nephew gave me this. Great-great-great-great nephew. He says I'm to 'text.'"\n\nYou show her how. She sends her nephew a message. It says <em>DEAREST ARMAND, I HOPE THIS FINDS YOU WELL. YOURS, AUNT JOSEPHINE</em>, and it takes her four minutes.\n\nShe watches the little dots of his reply appear and gasps like it's a magic trick. "Oh," she says softly, "I <em>like</em> it." Then she looks at you. "Don't tell anyone I needed help. I have a reputation for being terrifying."` },
+        { id: 'mirror', label: `Ask if it's true vampires don't have reflections`, need: ['known:jo'], give: ['love+1'],
+          text: `"Of course I have a reflection," Jo says. "I simply refuse to look at it under fluorescent lighting."\n\nThen, quieter, turning her glass: "Everyone I knew in 1891 is gone. Every star in every picture I showed, gone. I stopped making friends in about 1965. It hurt too much, losing them." She looks up. "And then the new barista looked up from the register and said, 'Are you coming in?'"\n\nShe smiles, small, without the fangs. "Terribly inconvenient of you."` },
+        { id: 'chat', again: true, label: `Ask what's playing tonight`,
+          text: `"Tonight? <em>The Bride of Frankenstein</em>. Gia's coming. She heckles." Jo looks delighted. "She shouts medical corrections at the screen. It's my favorite thing in the world."` },
+      ],
+      place: { id: 'theater', name: `The Rialto`, icon: '🎬', desc: `The midnight movie house. The marquee is lit.` },
+      break: [
+        { at: 0, title: `Double Feature`, give: ['love+1'],
+          text: `The Rialto is velvet seats and gold paint and a huge red curtain, and it's completely empty except for the two of you and, in the back row, Gia, heckling.\n\nJo puts on <em>Nosferatu</em>, and then she narrates the whole thing: who in the cast was a terrible gossip, who was secretly in love with whom, which scenes are historically inaccurate about vampires. "We do not," she says, scandalized, "<em>skulk</em>."\n\nAt some point her hand ends up on the armrest next to yours. At some point after that it isn't next to yours anymore. It's in it. Her hand is cold. You don't mind at all.` },
+        { at: 4, beat: true, title: `The Projection Booth`, give: ['love+1'],
+          text: `Jo takes you up the narrow stairs to the projection booth, where the old projector clicks and whirs and throws a long beam of light out over the empty seats.\n\n"Nobody's been up here but me in ninety-eight years," she says. "I don't invite people places, darling. I'm the one who waits to be invited."\n\nShe stops at the doorway of the booth. She's inside, and you're outside, and she smiles with her fangs.\n\n"Come in?" she says.\n\nYou come in. She kisses you in the flicker of the projector light, slow and old-fashioned and devastating, the way they did in the pictures, and the reel runs out, and neither of you notices.` },
+      ],
+      ending: { title: `Matinee`, kicker: `The Vampire Ending`,
+        text: `Vampires don't watch sunrises. Everybody knows that.\n\nSo you climb onto the roof of The Rialto with her nephew's camera, the one he set up "for the internet," and point it east. And down in the dark of the theater, in the best seat in the house, Jo watches the screen.\n\nThe sky goes grey. Then pink. Then the sun comes up over Fogbottom, forty feet wide, live, in color, on the screen of The Rialto.\n\nYou run back down and slide into the seat beside her. Jo is crying, which you didn't know vampires could do. "My first sunrise since 1891," she says. "And in Technicolor." She takes your hand. "Darling, it's the best picture I've ever seen."`,
+        after: `The Rialto starts showing a sunrise every morning at six, live from the roof, admission free. It's always sold out. Jo sits in the same seat every morning, next to you.` },
+    },
+    {
+      id: 'vivian', hour: 'any', from: 2, give: ['rule:reaper'], name: 'Vivian', full: `Vivian Tran`, what: `Reaper · here on business, through Friday`, color: '#d9d4c7', sigil: '💀', fav: 'tea', love: true,
+      unmet: { name: `The woman in the corner booth`, what: `Black suit. Clipboard. Hasn't ordered.` },
+      peek: `A woman in a sharp black suit, hair in an undercut, has been in the corner booth since you opened. She hasn't ordered. She's reading a clipboard.`,
+      greet: {
+        first: `You bring a menu to the corner booth. The woman there looks up from her clipboard. Sharp black suit, no tie, shirt buttoned to the top. Black hair in a hard undercut, shaved close at the sides, with one silver streak swept back. Reading glasses on a chain. Vietnamese-American, somewhere around forty-five, and you have the strong impression she's been somewhere around forty-five for a very long time.\n\nShe takes the menu and doesn't open it. "Vivian Tran," she says, and offers a business card. It's black. It says <em>V. TRAN · COLLECTIONS</em>.\n\n"I'm a reaper," she says, matter-of-fact, the way someone else would say "I'm an accountant." "Don't worry. You're not on my list. I'm in Fogbottom on business, through Friday." She folds her hands. "Is the tea any good?"`,
+        again: `Vivian looks up from her clipboard when you come over. "{name}," she says. Then, with the faint air of someone doing something new: "Good evening. It's nice to see you."`,
+      },
+      loved: { text: `Earl Grey, loose leaf, steeped for exactly four minutes by the clock, milk on the side, no sugar.\n\nVivian watches you time it. She watches you pour. She takes a sip and goes very still.\n\n"Four minutes," she says. "Nobody ever waits the whole four minutes." She sets the cup down like it's precious. "Thank you. I've had six hundred years of bad hotel tea."`, give: ['love+1', 'known:vivian'], again: { text: `Earl Grey, four minutes exactly. Vivian puts down her clipboard to drink it. She has never once put down the clipboard for anything else.`, give: ['love+1'] } },
+      other: { text: `She drinks it out of professional courtesy. "Thank you. It's fine." She makes a small note on her clipboard. You have a horrible feeling it says <em>tea: no</em>.` },
+      asks: [
+        { id: 'list', label: `Ask who's on her list`, give: ['fact:vivianList'],
+          text: `Vivian hesitates. Reapers are not supposed to share the list. Then she turns the clipboard around anyway.\n\nThere's one name on Friday's page. <em>THORNBURY, BEATRIX. Friday the 13th, 12:00 AM. Cause: curse, completion of.</em>\n\n"I'm sorry," Vivian says, and she sounds like she means it. "I don't make the list. I just collect." She taps the line. "But if the curse were to break before midnight, there'd be nothing to collect. The paperwork would be void." She looks at you over her glasses. "I'd be very happy to have void paperwork."` },
+        { id: 'night', label: `Ask about the rumor that Death never takes a night off`, need: ['known:vivian'], give: ['love+1'],
+          text: `"It's true," Vivian says. "Six hundred years. Not one night off." She straightens a page that doesn't need straightening.\n\n"I've collected kings. Poets. A great many very surprised men." A pause. "I've never once had a cup of tea someone made just for me. I've never sat anywhere long enough to be a regular."\n\nShe looks around the café like she's seeing it. "Is that what this is? Being a regular?" She seems, very slightly, alarmed. "I think I like it."` },
+        { id: 'scythe', label: `Ask where she keeps the scythe`, need: ['known:vivian'], give: ['love+1', 'prove:reaper'],
+          text: `Vivian reaches under the booth and produces a perfectly ordinary black umbrella. She clicks a button. It is, briefly and alarmingly, a scythe. She clicks it again. Umbrella.\n\n"Travel size," she says.\n\nThen she takes out her clipboard and, very deliberately, writes something on Friday's page. She turns it so you can see. Under Bea's name, in neat handwriting: <em>Requested: Friday night off.</em>\n\n"First request in six hundred years," Vivian says. "I'd like to see how this ends. From the café. With you." She clears her throat. "If that's all right."` },
+        { id: 'chat', again: true, label: `Ask how business is`,
+          text: `"Slow," Vivian says, with satisfaction. "Fogbottom is a very healthy town. Mostly. It's the monsters. They're terribly hard to kill." She sips her tea. "I like it here."` },
+      ],
+      place: { id: 'bus', name: `The Night Bus`, icon: '🚌', desc: `Route 13. Vivian rides it all night. It's always empty.` },
+      break: [
+        { at: 0, title: `Route 13`, give: ['love+1'],
+          text: `The night bus is completely empty except for Vivian, who sits in the back row with her clipboard, and the driver, who doesn't seem to notice either of you.\n\nYou sit beside her. Route 13 goes everywhere in Fogbottom: past the dark library, the animal hospital, the lake, Amira's bank, the cemetery, and back around to the square. Vivian names every stop before it comes. "I like buses," she says. "Nobody looks at you. You can go everywhere and arrive nowhere."\n\nShe looks at you. "Usually nobody sits next to me." She doesn't say anything else, but she doesn't look at her clipboard again for the whole loop.` },
+        { at: 4, beat: true, title: `Last Stop`, give: ['love+1'],
+          text: `Route 13's last stop is the top of the hill, above town, where you can see all of Fogbottom glowing in the fog.\n\nVivian gets off. She never gets off. She stands at the edge with you, and takes off her reading glasses, and then, after a long moment, her wristwatch, and puts them both in her pocket.\n\n"I've been on the clock for six hundred years," she says. "Every minute of it accounted for." She looks at you. "I'd like one minute that isn't."\n\nShe kisses you like she's been thinking about it for six hundred years and planning it for four days, which is close to the truth. It takes a lot more than one minute.` },
+      ],
+      ending: { title: `Off the Clock`, kicker: `The Reaper Ending`,
+        text: `At 12:01, Vivian checks her watch. Then she very slowly tears Friday's page off her clipboard, folds it into a paper boat, and sets it on a puddle on the tower stairs.\n\n"Clerical error," she says.\n\nYou ride Route 13 to the last stop to watch the sun come up. Vivian has never watched a sunrise; she's always been somewhere else, collecting someone. This time she just sits on the bench at the top of the hill with her shoulder against yours and her clipboard face down on the seat.\n\nThe sun comes up over Fogbottom, and nobody needs collecting.\n\n"Six hundred years," Vivian says, "and this is the first morning I haven't had anywhere to be." She laces her fingers through yours. "I think I'll stay here."`,
+        after: `Vivian requests a transfer to Fogbottom. Business is slow. She's a regular now, corner booth, four-minute Earl Grey. Some nights she lets you hold the clipboard.` },
+    },
   ];
 
   /* night 2: you find the owner's note, and Hollis starts showing up in the "who do you sit with" list */
@@ -550,6 +689,10 @@ It is not a common name. She checks her watch three times before she finishes he
       ['mabelBook', `Mabel stamps <em>The Held Night</em> RETURNED, forty-one notices late, and Agatha bursts into tears and thanks her.`],
       ['giaER', `At 11:40, for the first time all week, Agatha doesn't come into the ER. Gia finds her on the tower stairs instead and checks her pulse. "Your heart's fine," Gia says. "It just needed to put something down."`],
       ['hollisCurse', `At the bottom of the tower stairs, where nobody looks, two soft lights blink. Hollis is keeping watch too, the only way they know how.`],
+      ['islaVest', `Isla rolls up the new ramp Ruthie built on the tower steps in an afternoon, a stack of blankets on her lap still warm from the dryers at The Suds. "Nobody's cold tonight," she says.`],
+      ['tessMoon', `Tess sits on the tower steps with a thermos of cider, teaching anyone who'll watch how to sign "stay awake." Wolves don't sleep on a full moon, and she's decided tonight counts.`],
+      ['joMovies', `Jo projects a creature double feature onto the side of the clock tower. "Nobody falls asleep at my shows, darling," she says. "Not tonight of all nights."`],
+      ['vivianList', `Vivian Tran sits on the bottom step at 11:59 with her clipboard on her knee and her pen uncapped. At 12:01 she caps the pen.`],
       ['novaBea', `Nova gets on the air: "Fogbottom, this is KWAIL. Everybody to the clock tower. Bring a blanket. Nobody sleeps tonight."`],
     ],
     ask: 'Dawn is coming. Who do you watch it with?',
@@ -590,6 +733,56 @@ It is not a common name. She checks her watch three times before she finishes he
     '<b>Hearts.</b> Everyone remembers you, and every ♥ lasts all week. Each person can only warm to you by one ♥ a night, so take your time. At 4♥ a break at her place becomes your moment; win her to 5♥ after that, and she might watch the sunrise with you.',
     'Find out what\'s happening to the gargoyle on the clock tower, and break the curse before Friday\'s midnight.',
   ];
+
+  /* ---------- town festivals: one a season, picked by the real month when you start a week ----------
+     On FESTIVAL_NIGHT your break can be the festival, with anyone you've met. It's worth an extra ♥ (past the one-a-night limit).
+     {who} is whoever you bring. The night before, the midnight screen puts up the poster.
+     A festival's picture, if you make one, is art/places/<id>.jpg. */
+  LC.FESTIVAL_NIGHT = 6;
+  LC.FESTIVALS = [
+    { id: 'lantern', months: [11, 0], name: `The Long Night Lantern Walk`, icon: '🏮', desc: `The longest nights of the year. Fogbottom walks them together.`,
+      announce: `Tomorrow is the Long Night Lantern Walk: the whole town carries paper lanterns around the lake on the longest nights of the year.`,
+      text: `Every winter, on the longest nights of the year, Fogbottom walks them together.\n\nThe square is full of paper lanterns, orange and gold and violet, and everybody takes one: Dot and Marigold, arm in arm; Agatha, looking tired; half of Tala's kids' wrestling team. The line of lights winds down to the lake and all the way around it, and the fog lights up like a jar of fireflies.\n\nYou walk it with {who}.`,
+      close: `At the old willow you each write a wish on your lantern and set it on the water. You don't look at {who}'s. {who} definitely looks at yours.\n\nThe two lanterns drift out together, and bump, and stay bumped.` },
+    { id: 'seance', months: [1, 2], name: `The Sweetheart Séance`, icon: '💌', desc: `Once a year, the dead of Fogbottom send valentines.`,
+      announce: `Tomorrow is the Sweetheart Séance at the Grange hall, the one night a year the dead get to send valentines.`,
+      text: `Once a year, at the tail end of winter, the dead of Fogbottom get to send valentines.\n\nThe Grange hall is all candles and paper hearts, and in the middle of the floor is a spirit board the size of a dance floor. Dot runs it. "Hands on the planchette, hon. No pushing. I'll know." The planchette slides all by itself, spelling out love notes: to widows, to old friends, to a dog called Pickles.\n\nYou go with {who}.`,
+      close: `Near the end, the planchette swings around and stops right in front of the two of you. The whole hall goes quiet. It spells, slowly: F-I-N-A-L-L-Y.\n\nEverybody cheers. {who} goes bright red and doesn't let go of your hand.` },
+    { id: 'bloom', months: [3, 4], name: `The Bloom & Gloom Flower Show`, icon: '🌷', desc: `Night-blooming flowers, judged by moonlight. Marigold is the judge.`,
+      announce: `Tomorrow is the Bloom & Gloom Flower Show in the old greenhouse: night-blooming flowers, judged by moonlight.`,
+      text: `Spring in Fogbottom doesn't bloom in the daytime. It waits.\n\nThe old glass greenhouse behind the library is full to the roof with night flowers: moonflowers, evening primrose, and a corpse lily the size of a bathtub that has won Best in Show nine years running. Marigold is judging, with a frog on her head and a borrowed clipboard.\n\nYou go with {who}.`,
+      close: `At 11:30 the moonflowers open, all at once, white and huge and smelling like sugar. The whole greenhouse gasps.\n\n{who} tucks one behind your ear. Marigold sees, and pins a blue ribbon on each of you, for no category at all.` },
+    { id: 'regatta', months: [5, 6], name: `The Midsummer Midnight Regatta`, icon: '⛵', desc: `Every boat on Lake Fogbottom, lit up, racing badly.`,
+      announce: `Tomorrow is the Midsummer Midnight Regatta: every boat on Lake Fogbottom, strung with lights, racing badly.`,
+      text: `The shortest nights of the year, and Fogbottom spends one of them on the water.\n\nLolly has rented out every boat she owns, and a few she doesn't. The lake is crowded with rowboats strung with lights, a canoe full of wrestling kids, and Dot and Marigold in a pedal boat shaped like a swan.\n\nYou row out with {who}.`,
+      close: `You come dead last. You don't care. Somewhere in the middle of the lake you both stop rowing and just drift, the boat turning slowly in the warm dark, the lights of the whole town on the water around you.\n\n{who} says it's the best race of all time. You agree.` },
+    { id: 'harvest', months: [7, 8], name: `The Harvest Moon Fair`, icon: '🎡', desc: `A Ferris wheel, a pie contest, and the biggest moon of the year.`,
+      announce: `Tomorrow is the Harvest Moon Fair out at the fairgrounds: a Ferris wheel, a pie contest, and the biggest moon of the year.`,
+      text: `End of summer, start of fall, and the biggest moon of the year comes up orange over the fairgrounds.\n\nThere's a pie contest (Dot has beaten Ruthie nineteen years running), a hay maze (Kay built it), a strongwoman tent (Tala, obviously), and a creaky old Ferris wheel lit up like a birthday cake.\n\nYou go with {who}.`,
+      close: `At the very top, the Ferris wheel stops. The operator swears he didn't do it. Nobody believes him.\n\nYou and {who} are up there for a long time, the whole of Fogbottom underneath you, the harvest moon so close you could touch it.` },
+    { id: 'fright', months: [9, 10], name: `Fright Night`, icon: '🎃', desc: `The one night humans dress as monsters, and monsters dress as humans.`,
+      announce: `Tomorrow is Fright Night: the costume parade down Main Street, where the humans dress as monsters and the monsters dress as humans.`,
+      text: `It's the one night of the year in Fogbottom when the humans dress up as monsters, and the monsters dress up as humans.\n\nMain Street is a parade. Dot has come as a dental hygienist. Marigold is wearing a lanyard and calling herself "Karen from HR." Agatha has come as a tax attorney and is, alarmingly, very convincing.\n\nYou go with {who}, who came as "a normal person, I guess," in khakis and a fake moustache.`,
+      close: `You win Best Couple. You didn't enter. Dot entered you.\n\nAt the end of the parade {who} peels off the fake moustache, very solemnly, and kisses you on the cheek where the whole street can see.` },
+  ];
+  /* how each person is at a festival, any festival */
+  LC.FEST_LINES = {
+    bea: `Bea stays at the back of the crowd, where nobody's looking at her. Every time you look away, she's a little closer. By the end of the night she's right beside you, and she doesn't pretend she isn't.`,
+    nova: `Nova pretends to hate every second of it, then knows the words to every song the band plays, and sings them into your ear, badly, on purpose.`,
+    pip: `Pip wins every game, steals every prize, and gives them all to you. "They were shiny," she says. "You're shinier. Shut up."`,
+    ruthie: `Ruthie knows everyone, and stops to introduce you to all of them. "This is {name}," she says, every time, like she's showing off something she built.`,
+    mabel: `Mabel has read about this festival. She tells you its whole history, then stops, mortified. You ask her to keep going. She glows, a little, like a porch light.`,
+    tala: `Tala carries you on her shoulders so you can see over the crowd, refuses to put you down, and buys you fried dough "for energy."`,
+    gia: `Gia sits down for the first time all week. She falls asleep on your shoulder for eleven minutes, wakes up furious, and then laughs for the rest of the night.`,
+    kay: `Kay fixes three broken stalls before you've gone fifty feet and waves off every thank-you. Then, very quietly, she holds your hand the rest of the way.`,
+    lolly: `Lolly flirts with every single vendor, and every single time she turns back to you and says, "But I came with her."`,
+    amira: `Amira pretends to be above all of it, then wins the trivia tent single-handed and spends the prize money on you. "Don't read into it," she says. You read into it.`,
+    hollis: `Hollis comes, which nobody expected. They stay in the shadows at the edge of things, and every time you look over, two soft eyes are looking back at you, crescent-shaped.`,
+    isla: `Isla knows a shortcut through everything and takes it at speed, you holding onto the back of her chair, both of you shrieking with laughter.`,
+    tess: `Tess teaches you to sign everything you see as you go: light, music, friend, beautiful. She signs the last one looking right at you.`,
+    jo: `Jo dresses for it like it's a premiere, velvet and all, and tells you what this festival was like in 1926. "Worse," she says. "You weren't here."`,
+    vivian: `Vivian has never been to a festival. She leaves her clipboard at home. Twice she reaches for it, and twice she takes your hand instead.`,
+  };
 
   /* ---------- profiles: tap anyone's portrait to see everything you know about them ----------
      Each note unlocks at "at": hearts for a love interest, nights you've sat with her for everyone else.
@@ -672,6 +865,30 @@ It is not a common name. She checks her watch three times before she finishes he
       [2, `Takes her coffee black and in a hurry. She looks more tired every night.`],
       [3, `She's known Bea since before the curse. Her oldest friend, she says.`],
       [4, `Maybe more than a friend, back in 1925. She doesn't talk about it. She doesn't have to.`],
+    ],
+    isla: [
+      [0, `Runs The Suds, the all-night laundromat two doors down. Freckles, grey eyes, a sea-colored jumper, and hair that's always wet for no reason.`],
+      [1, `From Orkney, about as far north as Scotland goes. Gets around Fogbottom in her wheelchair faster than most people walk.`],
+      [3, `She swims at the old quarry at night. In the water she's the fastest thing in the North Sea, and she'll tell you so.`],
+      [4, `She gave her sealskin to a woman she loved, thirty years ago, so she'd know she meant to stay. The woman left anyway. Isla is still deciding where home is.`],
+    ],
+    tess: [
+      [0, `Night vet at Fogbottom Animal Hospital. Tall, broad, a black mullet, and dog hair on literally everything.`],
+      [1, `Ojibwe, 31, grew up near Leech Lake at her grandma's. Deaf, and signs. Face her and talk normal.`],
+      [3, `On the full moon she's a very large wolf with the same mullet. She still comes in for cider. Use a bowl.`],
+      [4, `Her favourite patient is Biscuit, who's sixteen. She'd stay up all night with anybody who needed company. She'd rather it was you.`],
+    ],
+    jo: [
+      [0, `Owns The Rialto, the midnight movie house across the square. Velvet coat, red lipstick, fangs.`],
+      [1, `From New Orleans. Turned in 1891. Bought The Rialto the year it opened, and has run a midnight show every night since.`],
+      [3, `Cannot work her phone. Texts her great-great-great-great nephew in capital letters. Don't tell anyone; she has a reputation.`],
+      [4, `She stopped making friends in about 1965, because losing them hurt too much. Then you looked up and asked her in.`],
+    ],
+    vivian: [
+      [0, `A reaper, in Fogbottom on business through Friday. Sharp black suit, hard undercut with a silver streak, clipboard.`],
+      [1, `Earl Grey, steeped exactly four minutes. Her scythe folds into an umbrella. "Travel size."`],
+      [3, `Six hundred years on the job, and not one night off. She's never been anywhere long enough to be a regular.`],
+      [4, `Bea's name is on her list for Friday at midnight. She'd very much like her paperwork to be void.`],
     ],
     marigold: [
       [1, `Gardener. Frogs in her hair, far too many teeth, the biggest smile in Fogbottom. Dot's wife.`],

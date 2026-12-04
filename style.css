@@ -332,3 +332,26 @@ h1 { font-family: var(--spooky); letter-spacing: .02em; }
 h1 span { font-size: .8em; }
 /* Luckiest Guy draws every letter as a capital; uppercase keeps a word with an accent (Quiñones) matching the rest */
 .visitor-head .who b, .person b, .tag-band b, .hud .when b { text-transform: uppercase; }
+
+/* every button is the same green, always: plain, ghost and primary alike (the ask / serve cards stay cards) */
+.btn, .btn.ghost { background: linear-gradient(180deg, var(--slime2), var(--slime)); border-color: #000; color: #12200a;
+  font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: .04em; box-shadow: 4px 4px 0 #000; }
+.btn:active, .btn.ghost:active { box-shadow: 2px 2px 0 #000; transform: translate(2px, 2px); }
+.btn small { color: #2c4a0e; font-family: var(--body); text-transform: none; letter-spacing: 0; font-weight: 400; }
+.btn.act { background: var(--panel2); color: var(--ink); border: 2px solid #ffffff1f; border-left: 5px solid var(--c, var(--slime));
+  font-family: var(--body); font-weight: 400; text-transform: none; letter-spacing: 0; box-shadow: none; }
+.btn.act small { color: var(--muted); }
+.btn.act:active { transform: scale(.98); }
+.btn:disabled, .btn.ghost:disabled { opacity: .4; box-shadow: none; }
+
+/* town festivals */
+.fest-card { background: linear-gradient(160deg, #4a2a6e, var(--panel)); border: 2px solid #000; border-radius: 18px; padding: 14px 14px 16px;
+  box-shadow: 4px 4px 0 var(--pumpkin), 0 0 26px #ff792b33; margin: 6px 0 4px; }
+.fest-card h3 { margin: 2px 0 6px; color: var(--pumpkin); }
+.fest-card > p { margin: 0 0 12px; line-height: 1.45; }
+.fest-card > p small { display: block; color: var(--slime2); font-size: 15px; margin-top: 4px; }
+.or-go { margin-top: 18px; }
+.fest-poster, .fest-banner { background: var(--paper); color: var(--paper-ink); border: 2px solid #000; border-radius: 12px; box-shadow: 3px 3px 0 var(--pumpkin);
+  padding: 12px 14px; line-height: 1.45; margin: 14px 0; transform: rotate(-.6deg); }
+.fest-poster small { display: block; font-family: var(--display); text-transform: uppercase; letter-spacing: .06em; font-size: 15px; color: #a3410c; margin-bottom: 4px; }
+.fest-banner { font-weight: 700; }
