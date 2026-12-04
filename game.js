@@ -85,16 +85,23 @@
     '🌅': 'sunrise', '🚣': 'dock', '🚲': 'alley', '🔨': 'woodshop', '🏋': 'gym',
   };
   const haveEmoji = new Set();
+  /* a custom icon by name, or the fallback until its file exists */
+  const icon = (name, fallback) => (haveEmoji.has(name) ? `<img class="emo" src="art/emoji/${name}.png" alt="">` : fallback);
+  const EXTRA_ICONS = ['serve', 'stamp-true', 'stamp-rumor'];
   const EMOJI_RE = new RegExp('(' + Object.keys(EMOJI).join('|') + ')️?', 'gu');
   /* only text between tags, never inside an attribute */
   const iconize = html => !haveEmoji.size ? html : html.replace(/>([^<]+)(?=<)/g, (m, text) => '>' + text.replace(EMOJI_RE, (e, k) =>
     haveEmoji.has(EMOJI[k]) ? `<img class="emo" src="art/emoji/${EMOJI[k]}.png" alt="${k}">` : e));
   let redrawSoon = null;
-  Object.values(EMOJI).forEach(name => {
+  Object.values(EMOJI).concat(EXTRA_ICONS).forEach(name => {
     const img = new Image();
     img.onload = () => { haveEmoji.add(name); clearTimeout(redrawSoon); redrawSoon = setTimeout(() => (S ? render() : renderMenu()), 50); };
     img.src = `art/emoji/${name}.png`;
   });
+
+  const titleArt = new Image();
+  titleArt.onload = () => document.body.classList.add('title-painted');
+  titleArt.src = 'art/title.jpg';
 
   /* pop-ups queue, so two things learned from one line both get seen */
   const toasts = [];
@@ -316,9 +323,14 @@
   };
 
   /* ---------- pieces ---------- */
-  function portrait(v, cls = '') {
-    return `<div class="portrait ${cls}" style="--c:${v.color}"><span class="sigil">${v.sigil}</span><img src="art/regulars/${v.id}.jpg" alt="" onerror="this.remove()"></div>`;
+  /* face: '' (neutral), 'smile' or 'blush'. A missing expression falls back to the neutral picture */
+  function portrait(v, cls = '', face = '') {
+    const base = `art/regulars/${v.id}.jpg`, src = face ? `art/regulars/${v.id}-${face}.jpg` : base;
+    const onerr = face ? `if(!this.dataset.f){this.dataset.f=1;this.src='${base}'}else this.remove()` : 'this.remove()';
+    return `<div class="portrait ${cls}" style="--c:${v.color}"><span class="sigil">${v.sigil}</span><img src="${src}" alt="" onerror="${onerr}"></div>`;
   }
+  /* at the counter she smiles once you've served her favourite or warmed her up tonight */
+  const faceAt = v => ((S.night.warmed || {})[v.id] || S.night.served[v.id] === v.fav ? 'smile' : '');
   /* your own portrait: one of LC.LOOKS */
   function me(look, cls = 'xs') {
     const k = look || byId(L.LOOKS, (S && S.player ? S.player : player).look) || L.LOOKS[0];
@@ -450,12 +462,12 @@
       const nextHour = L.HOURS[S.idx + 1];
       h = hud(v.hour) + `<section class="page counter" style="--c:${v.color}">
         <div class="visitor-head">
-          ${portrait(v, 'sm')}
+          ${portrait(v, 'sm', faceAt(v))}
           <div class="who"><small>${v.what}</small><b>${v.full}</b>${bond(v)}</div>
         </div>
         ${cardStack(v.id)}
         <div class="actions">
-          ${served ? '' : `<button class="btn act" data-act="openSheet" data-kind="drink">☕ Serve a drink<small>${P(v).She === 'They' ? 'Their' : 'Her'} favourite gets you more</small></button>`}
+          ${served ? '' : `<button class="btn act" data-act="openSheet" data-kind="drink">${icon('serve', '☕')} Serve a drink<small>${P(v).She === 'They' ? 'Their' : 'Her'} favourite gets you more</small></button>`}
           ${asked || !asks.length ? '' : `<button class="btn act" data-act="openSheet" data-kind="ask">💬 Ask ${P(v).her} something<small>One question per visit${asks.some(a => !S.asked[v.id + ':' + a.id]) ? ' · <b class="new">new</b>' : ''}</small></button>`}
           <button class="btn ${served && (asked || !asks.length) ? 'primary' : 'ghost'}" data-act="next">${nextHour ? `Next hour · ${nextHour} →` : 'Take your break · 11 PM →'}</button>
         </div>
@@ -501,7 +513,7 @@
         <div class="places">${loves().filter(v => S.met[v.id] && v.ending).sort((a, b) => (notReady(a) ? 1 : 0) - (notReady(b) ? 1 : 0)).map(v => {
           const why = notReady(v);
           return `<button class="place sunrise${why ? ' locked' : ''}" data-act="sunrise" data-id="${v.id}" ${why ? 'disabled' : ''} style="--c:${v.color}">
-            ${portrait(v, 'xs')}
+            ${portrait(v, 'xs', why ? '' : 'smile')}
             <span><b>${v.name}</b><small>${why || v.place.name}</small>${bond(v)}</span>
           </button>`;
         }).join('')}
@@ -552,7 +564,7 @@
           return `<div class="rule-card${r.proven ? ' proven ' + R.truth : ''}">
             <small>Rule #${r.n}${by ? ` · heard from ${by.name}` : ''}</small>
             <p>${R.text}</p>
-            ${r.proven ? `<span class="stamp">${stampWord(id)}</span><p class="proof">${R.proof}</p>` : '<span class="unproven">Unproven</span>'}
+            ${r.proven ? `<span class="stamp">${icon('stamp-' + R.truth, '')}${stampWord(id)}</span><p class="proof">${R.proof}</p>` : '<span class="unproven">Unproven</span>'}
           </div>`;
         }).join('')}
         ${left ? `<div class="rule-card ghost"><small>${left} more ${left === 1 ? 'rule' : 'rules'} to find</small><p>???</p></div>` : ''}</div>
@@ -570,7 +582,7 @@
       const e = endingOf(S.ending.id), found = endingsFound(), stone = S.ending.id === L.STONE_ENDING.id;
       const her = S.ending.id === L.TOWN_ENDING.id || stone ? null : vis(S.ending.id);
       h = `<section class="page ending ${S.ending.id}">
-        ${stone ? '<h2 class="thirteen">XIII</h2>' : `<div class="pair">${me(null, 'sm')}<span class="pair-h">♥</span>${her ? portrait(her, 'sm') : '<div class="portrait sm" style="--c:#ffd23a"><span class="sigil">🌅</span></div>'}</div>`}
+        ${stone ? '<h2 class="thirteen">XIII</h2>' : `<div class="pair">${me(null, 'sm')}<span class="pair-h">♥</span>${her ? portrait(her, 'sm', 'blush') : '<div class="portrait sm" style="--c:#ffd23a"><span class="sigil">🌅</span></div>'}</div>`}
         <p class="kicker">✦ ${e.kicker} ✦</p>
         <h2>${e.title}</h2>
         <div class="story">${paras(e.text)}</div>

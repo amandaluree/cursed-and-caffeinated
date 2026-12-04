@@ -54,6 +54,8 @@ b.new { color: var(--pumpkin); text-transform: uppercase; font-size: 11px; lette
 .title-art { position: absolute; inset: 0 0 auto; height: 70%; overflow: hidden; pointer-events: none;
   background: url(art/title.jpg) top center / cover no-repeat; }
 .title-art.dim { opacity: .45; }
+.title-painted .title-art .moon, .title-painted .title-art .tower { display: none; }
+.rule-card .stamp img.emo { height: 1.1em; margin-right: 4px; vertical-align: -.2em; }
 .title-art .moon { position: absolute; left: 50%; top: 12%; width: 150px; height: 150px; margin-left: -20px; border-radius: 50%;
   background: radial-gradient(circle at 40% 40%, #fffbe0, #f1e27a 55%, #c9b347); box-shadow: 0 0 80px #f1e27a88, 0 0 200px #b7f52b33; }
 .title-art .tower { position: absolute; left: 22%; bottom: 0; width: 90px; height: 72%; background: #0a0512;
@@ -220,7 +222,7 @@ body.hud-on .mute { display: none; }
 
 /* custom emoji (art/emoji/*.png): sized like the emoji they replace */
 img.emo { height: 1.2em; width: auto; vertical-align: -.25em; }
-.bond .h img.emo { height: 1em; vertical-align: -.1em; margin-right: 1px; }
+.bond .h img.emo { height: 1em; vertical-align: -.1em; margin-right: 1px; filter: drop-shadow(0 0 1px #f3e6cf) drop-shadow(0 0 1px #f3e6cf); }
 
 /* place art (art/places/*.jpg): shows once the file exists, a plain color until then */
 .counter { background: linear-gradient(180deg, #140a20f0, #140a20c8 30%, #140a20f5 75%), url(art/places/cafe.jpg) top center / cover no-repeat; min-height: 100%; }
