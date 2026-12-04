@@ -1,4 +1,4 @@
-/* Last Call, Lesbians: all the writing. Edit text here; the engine is game.js.
+/* Last Drop, Lesbians: all the writing. Edit text here; the engine is game.js.
 
    Tokens: {newbie} = "new girl" / "new kid" (from the player's pronouns), {loop} = tonight's night number.
    A blank line in a text starts a new paragraph. <em>…</em> makes italic text.

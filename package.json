@@ -1,8 +1,8 @@
 {
-  "name": "last-call-lesbians",
+  "name": "last-drop-lesbians",
   "version": "0.1.0",
   "private": true,
-  "description": "Last Call, Lesbians: a sapphic monster time-loop mystery. Reader beware.",
+  "description": "Last Drop, Lesbians: a sapphic monster time-loop mystery. Reader beware.",
   "scripts": {
     "build": "node scripts/build.mjs",
     "sync": "npm run build && npx cap sync",
