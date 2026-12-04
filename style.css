@@ -365,3 +365,5 @@ h1 span { font-size: .8em; }
 .fest-pick b { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 16px; letter-spacing: .02em;
   max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .fest-pick .mini-hearts { font-size: 12px; letter-spacing: 1px; color: #a77be0; line-height: 1; }
+
+.fest-more { display: flex; flex-direction: column; gap: 10px; margin: 6px 0 16px; }

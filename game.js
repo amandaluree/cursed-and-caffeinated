@@ -37,6 +37,8 @@
   const festNow = () => L.FESTIVALS.find(f => f.months.includes(new Date().getMonth())) || L.FESTIVALS[0];
   const festival = () => (S && byId(L.FESTIVALS, S.fest)) || festNow();
   const festTonight = () => S.loop === L.FESTIVAL_NIGHT && !S.night.fested;
+  /* what a festival can lead to, by her hearts: a kiss at 4♥, slipping away together at 5♥ */
+  const festOptions = v => [heartsOf(v) >= 4 && 'kiss', heartsOf(v) >= 5 && 'sneak'].filter(Boolean);
   const endingOf = id => (id === L.TOWN_ENDING.id ? L.TOWN_ENDING : id === L.STONE_ENDING.id ? L.STONE_ENDING : vis(id).ending);
   const endingTotal = () => loves().filter(v => v.ending).length + 1;
   /* the stone ending is a game over, not a prize, so it isn't counted */
@@ -326,6 +328,17 @@
       if (!mem.includes(f.name)) mem.push(f.name);
       const who = t => t.replace(/\{who\}/g, v.name);
       sceneThen({ title: f.name, text: [who(f.text), (L.FEST_LINES || {})[v.id], who(f.close)].filter(Boolean).join('\n\n') }, apply(['love+1'], v.id), f.id);
+      S.scene.fest = v.id;
+      N.haptic('medium'); save(); render();
+    },
+    /* after the festival, if she's warm enough: a kiss, or slipping away together */
+    festMore(el) {
+      const f = festival(), v = S.scene && S.scene.fest && vis(S.scene.fest), kind = el.dataset.kind;
+      if (!v || S.scene.festDone || !festOptions(v).includes(kind)) return;
+      S.scene.festDone = kind;
+      S.scene.html += `<div class="you-did">${kind === 'kiss' ? '💋 You kiss' : '🌙 You sneak off with'} ${v.name}.</div>` + paras(f[kind].replace(/\{who\}/g, v.name));
+      const mem = S.memories[v.id], note = kind === 'kiss' ? `A kiss at ${f.name}` : `Snuck off from ${f.name}`;
+      if (!mem.includes(note)) mem.push(note);
       N.haptic('medium'); save(); render();
     },
     toMidnight() {
@@ -615,6 +628,9 @@
         <p class="kicker">✦ ${placeOf(S.scene.place).name} ✦</p>
         <h2>${S.scene.title}</h2>
         <div class="story">${S.scene.html}</div>
+        ${(v => !v || S.scene.festDone || !festOptions(v).length ? '' : `<div class="fest-more">${festOptions(v).map(k => `<button class="btn act" data-act="festMore" data-kind="${k}" style="--c:${v.color}">${k === 'kiss'
+          ? `💋 Kiss ${v.name}<small>Right here, in front of everyone.</small>`
+          : `🌙 Sneak off with ${v.name}<small>Nobody will notice. Everybody will notice.</small>`}</button>`).join('')}</div>`)(S.scene.fest && vis(S.scene.fest))}
         <button class="btn primary" data-act="toMidnight">${isLastNight() ? 'Midnight. Friday the 13th…' : 'The clock begins to strike…'}</button>
       </section>`;
     }
