@@ -2,7 +2,7 @@
    Midnight #211332, Haunted #7136B5, Slime #B7F52B, Pumpkin #FF792B, Cream #F3E6CF.
    iOS ships Avenir Next Condensed and American Typewriter, so no font files are needed. */
 :root {
-  --ink: #f2ecf7; --muted: #b9a9c9; --bg: #140a20; --panel: #211332; --panel2: #2c1942;
+  --ink: #f2ecf7; --muted: #b9a9c9; --bg: #35214f; --panel: #211332; --panel2: #2c1942;
   --slime: #b7f52b; --slime2: #d4ff7a; --purple: #7136b5; --pumpkin: #ff792b; --paper: #f3e6cf; --paper-ink: #2a1c10;
   --blood: #d6283c; --true: #2f8f4e; --rumor: #8a3fc0;
   --display: "Avenir Next Condensed", "Arial Narrow", "Roboto Condensed", Impact, sans-serif;
@@ -11,10 +11,10 @@
   --safe-top: env(safe-area-inset-top, 0px); --safe-bot: env(safe-area-inset-bottom, 0px);
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html, body { margin: 0; height: 100%; background: #07030c; color: var(--ink); font-family: var(--body); }
+html, body { margin: 0; height: 100%; background: #160d22; color: var(--ink); font-family: var(--body); }
 body { display: flex; justify-content: center; }
 .phone { position: relative; width: 100%; max-width: 480px; height: 100%; overflow: hidden;
-  background: radial-gradient(120% 55% at 50% 0%, #3a1a5c 0%, var(--bg) 62%); }
+  background: radial-gradient(120% 60% at 50% 0%, #5b3a86 0%, var(--bg) 65%); }
 .screen { height: 100%; overflow-y: auto; padding-bottom: calc(24px + var(--safe-bot)); -webkit-overflow-scrolling: touch; }
 button { font: inherit; color: inherit; cursor: pointer; }
 a { color: var(--slime); }
@@ -103,7 +103,7 @@ h1 span::after { content: ""; position: absolute; left: 12%; right: 20%; bottom:
 
 /* the top bar */
 .hud { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 10px; padding: calc(10px + var(--safe-top)) 14px 10px;
-  background: linear-gradient(180deg, #140a20 70%, #140a20e0); border-bottom: 2px solid #000; }
+  background: linear-gradient(180deg, #35214f 70%, #35214fe0); border-bottom: 2px solid #000; }
 .hud .when { display: flex; flex-direction: column; align-items: center; line-height: 1; background: var(--purple); border: 2px solid #000; border-radius: 10px; padding: 4px 10px; box-shadow: 2px 2px 0 #000; }
 .hud .when small { font-size: 10px; text-transform: uppercase; letter-spacing: .14em; }
 .hud .when b { font-family: var(--display); font-size: 22px; }
@@ -115,7 +115,7 @@ h1 span::after { content: ""; position: absolute; left: 12%; right: 20%; bottom:
 .badge { position: absolute; top: -8px; right: -8px; min-width: 22px; height: 22px; border-radius: 11px; background: var(--blood); color: #fff;
   font-style: normal; font-size: 13px; display: grid; place-items: center; border: 2px solid #000; padding: 0 4px; }
 .mute { position: absolute; z-index: 20; right: 14px; top: calc(10px + var(--safe-top)); display: flex; align-items: center; gap: 6px;
-  padding: 10px 14px; border-radius: 999px; border: 2px solid #ffffff22; background: #140a20d0; color: var(--muted); font-size: 14px; }
+  padding: 10px 14px; border-radius: 999px; border: 2px solid #ffffff22; background: #211332d0; color: var(--muted); font-size: 14px; }
 body.hud-on .mute { display: none; }
 
 /* portraits: emoji sigil until real art is dropped into art/regulars */
@@ -226,7 +226,7 @@ img.emo { height: 1.2em; width: auto; vertical-align: -.25em; }
 .bond .h img.emo { height: 1em; vertical-align: -.1em; margin-right: 1px; filter: drop-shadow(0 0 1px #f3e6cf) drop-shadow(0 0 1px #f3e6cf); }
 
 /* place art (art/places/*.jpg): shows once the file exists, a plain color until then */
-.counter { background: linear-gradient(180deg, #140a20f0, #140a20c8 30%, #140a20f5 75%), url(art/places/cafe.jpg) top center / cover no-repeat; min-height: 100%; }
+.counter { background: linear-gradient(180deg, #35214fee, #35214fc0 30%, #35214ff2 75%), url(art/places/cafe.jpg) top center / cover no-repeat; min-height: 100%; }
 .place { background-size: cover; background-position: center; }
 .place-hero { width: calc(100% + 36px); margin: -14px -18px 4px; aspect-ratio: 3 / 2; object-fit: cover; object-position: center 30%; display: block;
   -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }

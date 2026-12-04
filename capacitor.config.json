@@ -2,8 +2,8 @@
   "appId": "com.cursedandcaffeinated.app",
   "appName": "Cursed",
   "webDir": "www",
-  "backgroundColor": "#140a20",
+  "backgroundColor": "#35214f",
   "plugins": {
-    "SplashScreen": { "launchShowDuration": 800, "backgroundColor": "#140a20", "showSpinner": false }
+    "SplashScreen": { "launchShowDuration": 800, "backgroundColor": "#35214f", "showSpinner": false }
   }
 }
