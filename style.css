@@ -234,7 +234,8 @@ img.emo { height: 1.2em; width: auto; vertical-align: -.25em; }
 /* choosing who to sit with, when two or three come in at once */
 .who-list { display: flex; flex-direction: column; gap: 12px; }
 .pick-who { display: flex; gap: 14px; align-items: flex-start; text-align: left; padding: 14px; border-radius: 16px; border: 2px solid #000; border-left: 6px solid var(--c); background: var(--panel2); box-shadow: 4px 4px 0 #000; }
-.pick-who .portrait.xs { margin-top: 2px; }
+.pick-who { align-items: center; }
+.pick-who .portrait.xs { width: 108px; height: 108px; border-width: 4px; } .pick-who .portrait.xs .sigil { font-size: 44px; }
 .pick-who .w-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .pick-who b { font-family: var(--display); font-size: 22px; text-transform: uppercase; line-height: 1; }
 .pick-who small { color: var(--c); font-size: 13px; font-weight: 600; }
