@@ -401,11 +401,15 @@
         <p class="kicker">Before your first shift</p>
         <h2>Who are you?</h2>
         <p class="muted">Everyone in Fogbottom is about to have opinions about you. Help them get it right.</p>
-        <label class="field"><span>Your name</span><input id="my-name" type="text" maxlength="${NAME_MAX}" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="What's on your name tag?" value="${esc(player.name)}"></label>
-        <h3 class="you-h">Pronouns</h3>
-        <div class="choice-row">${L.PRONOUNS.map(p => `<button class="choice ${player.pr === p.id ? 'on' : ''}" data-act="myPr" data-g="${p.id}">${p.label}</button>`).join('')}</div>
-        ${player.pr === 'own' ? `<label class="field"><span>Your pronouns</span><input id="my-pr" type="text" maxlength="${OWN_MAX}" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. she/they, xe/xem" value="${esc(player.own)}"></label>` : ''}
-        <p class="muted small">It goes on your name tag. The regulars will read it.</p>
+        <div class="name-tag">
+          <div class="tag-band"><small>The Last Drop · Night Staff</small><b>Hello</b><span>my name is</span></div>
+          <input id="my-name" class="tag-name" type="text" maxlength="${NAME_MAX}" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Your name" placeholder="your name" value="${esc(player.name)}">
+          <div class="tag-pr" role="group" aria-label="Pronouns"><small>Pronouns</small>
+            <div class="tag-choices">${L.PRONOUNS.map(p => `<button class="choice ${player.pr === p.id ? 'on' : ''}" data-act="myPr" data-g="${p.id}">${p.label}</button>`).join('')}</div>
+            ${player.pr === 'own' ? `<input id="my-pr" class="tag-own" type="text" maxlength="${OWN_MAX}" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Your pronouns" placeholder="e.g. she/they, xe/xem" value="${esc(player.own)}">` : ''}
+          </div>
+        </div>
+        <p class="muted small tag-note">The regulars will read it.</p>
         <h3 class="you-h">Your look</h3>
         <div class="look-grid">${L.LOOKS.map(k => `<button class="look ${player.look === k.id ? 'on' : ''}" data-act="myLook" data-id="${k.id}" aria-label="Look ${k.id.slice(1)}">${me(k)}</button>`).join('')}</div>
         <div class="warning-label"><b>⚠ Warning</b>May cause monster crushes. Suggestive scenes fade to black.</div>
