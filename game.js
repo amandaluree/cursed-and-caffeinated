@@ -406,7 +406,7 @@
         <p class="kicker">${S.page === 0 ? '✦ Chapter One ✦' : '&nbsp;'}</p>
         <p class="pro-text">${fill(L.PROLOGUE[S.page])}</p>
         <div class="pro-nav">
-          <button class="btn ghost" data-act="prevPage" ${S.page ? '' : 'disabled'} aria-label="Previous page">←</button>
+          <button class="btn primary back" data-act="prevPage" ${S.page ? '' : 'disabled'} aria-label="Previous page">←</button>
           <span class="dots" role="img" aria-label="Page ${S.page + 1} of ${n}">${'•'.repeat(S.page + 1)}${'◦'.repeat(n - S.page - 1)}</span>
           <button class="btn primary" data-act="nextPage">${last ? 'Open the café' : 'Next →'}</button>
         </div>
