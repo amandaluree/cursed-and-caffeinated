@@ -1,6 +1,6 @@
 # Cursed & Caffeinated: cast bible
 
-The writing guide for everyone in Fogbottom. Eleven love interests, three side characters, one time loop.
+The writing guide for everyone in Fogbottom. Eleven love interests, three side characters, seven nights.
 
 **Status:** Bea, Nova, Dot, Marigold and Agatha are written in `data.js` (Bea and Nova need small updates to match this bible). The other nine are designed here and not written yet.
 
@@ -25,17 +25,17 @@ The writing guide for everyone in Fogbottom. Eleven love interests, three side c
 
 ## The midnight mystery
 
-Every Friday the 13th the curse on **Bea** tightens; at midnight she'd be stone forever. **Agatha** locked an enchanted **hourglass** in her bait shop that stops midnight from coming, and has relived the night 412 times. It's killing her. **Nova** remembers every loop because banshees remember every ending.
+The curse on **Bea** was spoken a hundred years ago this Friday, and at midnight on Friday the 13th she'll be stone forever. **Agatha** has been holding it back with an enchanted **hourglass** locked in her bait shop, and the sand is almost out. The thirteenth bell every midnight is the countdown. Holding it back is killing her. **Nova** has been screaming at midnight for a month, because banshees hear an ending coming.
 
-To break the loop you need the pieces, and each love interest holds one:
+The game runs one week, Saturday the 7th to Friday the 13th. To break the curse in time you need the pieces, and each love interest holds one:
 
 | Who | Her piece |
 |---|---|
 | Bea | The curse itself: she turns to stone at dawn, every dawn, and she's never seen a sunrise. |
-| Nova | She screams for Bea at midnight. She remembers. |
+| Nova | She screams for Bea at midnight. She can hear the ending coming. |
 | Lolly | She's seen Agatha hauling white sand up from the lake beach at dusk, the beach where Bea was cursed. |
 | Mabel | The library's only book on time spells, *The Held Night*, is checked out to A. Pell. Due back: 1926. |
-| Gia | Agatha comes into the ER at 11:40 every night with chest pains. Holding the night is killing her. |
+| Gia | Agatha comes into the ER at 11:40 every night with chest pains. Holding the curse back is wearing her out. |
 | Pip | She delivered the hourglass to the bait shop, and kept a shiny brass key from the crate: the clock tower key. |
 | Hollis | Shadows hear everything. Hollis heard the curse spoken in 1926, word for word: it breaks if someone stays with her until dawn. |
 | Amira | She owns the clock tower. Nobody touches it without answering her riddle. |
@@ -43,11 +43,11 @@ To break the loop you need the pieces, and each love interest holds one:
 | Ruthie | She rebuilt the clock's gears in 1979. She knows how to make it strike twelve. |
 | Tala | The hourglass weighs four hundred pounds. She's the only one in town who can lift it. |
 
-**The finale:** you gather enough pieces, the whole town stays up with Bea, the hourglass breaks, the clock strikes twelve, and the sun rises. **Then you choose who you watch the sunrise with.** That choice is the romance ending. (If nobody's heart is high enough, you get the Whole Town ending.)
+**The finale:** you gather enough pieces, set the clock to strike twelve with the key, the whole town stays up with Bea, and the sun rises. **Then you choose who you watch the sunrise with.** That choice is the romance ending. (If nobody's heart is high enough, you get the Whole Town ending. If you run out of nights, you get Stone Cold Morning.)
 
 ## The schedule
 
-The café is busier now: two or three people come in each hour, and you can only sit with one. That's what the loop is for: plan a different night.
+The café is busier now: two or three people come in each hour, and you can only sit with one. That's what the week is for: sit with someone different tomorrow.
 
 | Hour | At the counter |
 |---|---|
@@ -70,7 +70,7 @@ The café is busier now: two or three people come in each hour, and you can only
 - **Rule:** "Gargoyles don't move while you're watching." **TRUE.** She can only get close when you look away, so to be kissed you close your eyes.
 - **Rumor about her:** "Never serve a gargoyle anything hot." **RUMOR.** Cocoa is her weakness.
 - **Wound:** cursed in 1926 for turning down the wrong man. Hasn't seen a sunrise in a hundred years.
-- **She forgets you every midnight.** You win her over again every night, which is the heartbreak and the point.
+- **A hundred years without a sunrise.** You have one week to give her one.
 - **Beats:** ♥ the marshmallow mustache · ♥♥ the dare on the tower · ♥♥♥ "You know me. Somehow."
 - **Ending:** *Sunrise, Finally.* Her first sunrise in a century, wings around you both.
 
@@ -78,8 +78,7 @@ The café is busier now: two or three people come in each hour, and you can only
 - **Who:** Irish, from County Clare by way of a lot of bad bars; thirty-something forever. Pirate-radio DJ on KWAIL, 13 on your dial. Pale freckled skin, silver hair to her waist, leather jacket held together with safety pins. **Alt, punk femme.** Sharp tongue, sad songs. Banshees come from Irish folklore, and she'll tell you so.
 - **Color:** ice cyan `#7fd8ea` · **Drink:** iced hibiscus · **Break:** the KWAIL booth
 - **Rule:** "A banshee only screams when something ends forever." **TRUE.**
-- **Trope:** rivals to lovers. She's been alone in the loop for 412 nights and you're "competition."
-- **She remembers you.** Her hearts carry over between nights.
+- **Trope:** rivals to lovers. She's the only one who has noticed something's wrong with this week, and you're "competition."
 - **Beats:** ♥ "annoyingly correct" · ♥♥ taking requests from the dead together · ♥♥♥ the record skips, the kiss
 - **Ending:** *Dedicated to You.* She calls the town to the square on air; you become her co-host.
 
@@ -176,4 +175,4 @@ The café is busier now: two or three people come in each hour, and you can only
 Gardener, Dot's wife, frogs in her hair. Crawled out of the swamp in 1842 and asked Dot to dance. The game's resident romantic. **Color:** swamp green `#7cc865` · **Drink:** bog matcha.
 
 ### Agatha Pell — the witch
-Seventy-something, runs Pell's Bait & Hex, pins all over her fishing vest. She's holding the night to save Bea, her oldest friend (and maybe more, in 1925). The loop is killing her. **Color:** violet `#b98be0` · **Drink:** black coffee.
+Seventy-something, runs Pell's Bait & Hex, pins all over her fishing vest. She's holding the curse back to save Bea, her oldest friend (and maybe more, in 1925). It's killing her. **Color:** violet `#b98be0` · **Drink:** black coffee.

@@ -132,7 +132,7 @@ body.hud-on .mute { display: none; }
 .visitor-head .who b { font-family: var(--display); font-size: 24px; line-height: 1.05; }
 .bond { display: flex; flex-direction: column; margin-top: 2px; }
 .bond .h { color: #ff6b8a; font-size: 20px; letter-spacing: .08em; line-height: 1.1; }
-.bond.nova .h { color: #7fd8ea; }
+
 .bond small { font-size: 12px; color: var(--muted); }
 
 .line { background: var(--panel); border: 2px solid #000; border-left: 5px solid var(--c, var(--slime)); border-radius: 14px; padding: 14px 16px;
@@ -155,7 +155,7 @@ body.hud-on .mute { display: none; }
 .actions { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
 
 .gain { margin-top: 10px; padding: 8px 12px; border-radius: 10px; font-size: 15px; background: #ffffff0d; }
-.gain.heart { color: #ff8aa2; } .gain.heart.nova { color: #7fd8ea; } .gain.heart small { color: var(--muted); }
+.gain.heart { color: #ff8aa2; } .gain.heart small { color: var(--muted); }
 .gain.rule { background: var(--paper); color: var(--paper-ink); font-family: var(--type); border: 2px solid #000; }
 .gain.stamp { font-family: var(--display); text-transform: uppercase; letter-spacing: .06em; border: 2px dashed currentColor; }
 .gain.stamp.true { color: #6fe08f; } .gain.stamp.rumor { color: #c48af0; }
@@ -263,3 +263,8 @@ img.emo { height: 1.2em; width: auto; vertical-align: -.25em; }
 .you-card small { display: block; font-size: 13px; }
 .pair { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 4px 0 10px; }
 .pair-h { color: #ff6b8a; font-size: 26px; }
+
+/* the week: Friday the 13th glows pumpkin in the top bar, and the finale warns it's the last chance */
+.hud .when.last { background: var(--pumpkin); color: #000; }
+.finale .last-chance { margin: 16px 0 0; text-align: center; font-family: var(--display); color: var(--pumpkin); font-size: 18px; text-transform: uppercase; letter-spacing: .04em; }
+.ending.stone .thirteen { margin: 8px 0 4px; }

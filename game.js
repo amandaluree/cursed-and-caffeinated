@@ -13,11 +13,15 @@
   const byId = (list, id) => list.find(x => x.id === id);
   const vis = id => byId(L.VISITORS, id);
   const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
-  /* hearts: 'night' bonds forget you at midnight, 'keeps' bonds (Nova) remember */
-  const BOND = { night: { max: 3, needs: 2 }, keeps: { max: 5, needs: 4 } };
+  /* hearts last all week: up to 5, and 4 to watch the sunrise together */
+  const BOND = { max: 5, needs: 4 };
   const loves = () => L.VISITORS.filter(v => v.love);
-  const heartsOf = v => (v.bond === 'keeps' ? S.keeps[v.id] : S.night.hearts[v.id]) || 0;
-  const maxOf = v => BOND[v.bond].max, needsOf = v => BOND[v.bond].needs;
+  const heartsOf = v => S.keeps[v.id] || 0;
+  const maxOf = () => BOND.max, needsOf = () => BOND.needs;
+  /* the seven nights: S.loop is the night number, 1 (Saturday) to 7 (Friday the 13th) */
+  const LAST = L.DAYS.length;
+  const dayOf = n => L.DAYS[clamp(n, 1, LAST) - 1];
+  const isLastNight = () => S.loop >= LAST;
   const visitorsAt = i => L.VISITORS.filter(v => v.hour === L.HOURS[i]
     || (v.hour === 'any' && (v.appears || []).every(has) && !(S.night.logs[v.id] || []).length));
   /* she / they, for the few lines the engine writes about a person */
@@ -29,10 +33,12 @@
   const shownWhat = v => (v.unmet && !S.met[v.id] ? v.unmet.what : v.what);
   const byPlace = id => loves().find(v => v.place && v.place.id === id);
   const placeOf = id => (id === L.SHOP.id ? L.SHOP : byPlace(id).place);
-  const endingOf = id => (id === L.TOWN_ENDING.id ? L.TOWN_ENDING : vis(id).ending);
+  const endingOf = id => (id === L.TOWN_ENDING.id ? L.TOWN_ENDING : id === L.STONE_ENDING.id ? L.STONE_ENDING : vis(id).ending);
   const endingTotal = () => loves().filter(v => v.ending).length + 1;
+  /* the stone ending is a game over, not a prize, so it isn't counted */
+  const endingsFound = () => Object.keys(loadEndings()).filter(id => id !== L.STONE_ENDING.id).length;
 
-  let S = null;            // the run: everything you keep across loops, plus tonight
+  let S = null;            // the run: everything you keep across the week, plus tonight
   let sheet = null;        // an open bottom sheet: 'drink' | 'ask'
   let cardAt = null;       // which conversation card is showing (null = the newest)
   let revealCard = false, lastView = '';
@@ -48,7 +54,7 @@
   }
   const savePlayer = () => localStorage.setItem(PLAYER, JSON.stringify(player));
   function save() { if (S) localStorage.setItem(SAVE, JSON.stringify(S)); }
-  function loadSave() { try { const s = JSON.parse(localStorage.getItem(SAVE)); return s && s.v === 2 ? s : null; } catch (e) { return null; } }
+  function loadSave() { try { const s = JSON.parse(localStorage.getItem(SAVE)); return s && s.v === 3 ? s : null; } catch (e) { return null; } }
   function loadEndings() { try { return JSON.parse(localStorage.getItem(ENDINGS)) || {}; } catch (e) { return {}; } }
   function foundEnding(id) { const e = loadEndings(), fresh = !e[id]; e[id] = e[id] || Date.now(); localStorage.setItem(ENDINGS, JSON.stringify(e)); return fresh; }
 
@@ -58,10 +64,10 @@
   const canClockIn = () => !!player.name.trim() && (player.pr !== 'own' || !!player.own.trim());
   /* pronouns as shown in the Rules journal */
   const myPronouns = p => (p.pr === 'own' ? p.own : (byId(L.PRONOUNS, p.pr) || L.PRONOUNS[0]).label.replace(' / ', '/').toLowerCase());
-  /* {name}, {newbie}, {loop}; a blank line starts a new paragraph */
+  /* {name}, {newbie}, {day}; a blank line starts a new paragraph */
   function fill(text) {
     const me = S && S.player ? S.player : player, pr = byId(L.PRONOUNS, me.pr) || L.PRONOUNS[0];
-    const map = { newbie: pr.newbie, name: esc(me.name || 'hon'), loop: S ? S.loop : 1 };
+    const map = { newbie: pr.newbie, name: esc(me.name || 'hon'), day: dayOf(S ? S.loop : 1).name };
     return String(text || '').replace(/\{(\w+)\}/g, (m, k) => (k in map ? map[k] : m));
   }
   const paras = text => fill(text).split(/\n\n+/).map(p => `<p>${p}</p>`).join('');
@@ -103,9 +109,9 @@
   }
 
   /* ---------- a new run, and a new night ---------- */
-  function freshNight() { return { with: null, served: {}, asked: {}, hearts: {}, logs: {}, learned: [] }; }
+  function freshNight() { return { with: null, served: {}, asked: {}, logs: {}, learned: [] }; }
   function newRun() {
-    S = { v: 2, player: Object.assign({}, player), loop: 1, rules: {}, facts: {}, keeps: {}, known: {}, asked: {}, met: {}, seen: {},
+    S = { v: 3, player: Object.assign({}, player), loop: 1, rules: {}, facts: {}, keeps: {}, known: {}, asked: {}, met: {}, seen: {},
       rulesSeen: 0, screen: 'prologue', page: 0, idx: 0, night: freshNight(), scene: null, ending: null, back: null };
     save();
   }
@@ -120,12 +126,13 @@
     if (list.length === 1) sit(list[0].id); else S.screen = 'choose';
   }
   function sit(id) {
+    const firstMeet = !S.met[id];
     S.night.with = id; S.met[id] = true; S.screen = 'shift';
-    enterVisitor();
+    enterVisitor(firstMeet);
   }
   function nextNight() {
     S.loop++; S.night = freshNight();
-    if (S.loop === 2) { apply(['rule:remember', 'prove:remember']); if (L.NOTE) { apply(L.NOTE.give); toast(L.NOTE.toast); } }
+    if (S.loop === 2 && L.NOTE) { apply(L.NOTE.give); toast(L.NOTE.toast); }
     startNight();
   }
 
@@ -165,10 +172,9 @@
       } else if (g === 'love+1') {
         const v = by && vis(by);
         if (!v || !v.love) return;
-        const box = v.bond === 'keeps' ? S.keeps : S.night.hearts;
-        if ((box[v.id] || 0) < maxOf(v)) {
-          box[v.id] = (box[v.id] || 0) + 1;
-          notes += `<div class="gain heart${v.bond === 'keeps' ? ' nova' : ''}">♥ ${v.name} warms to you${v.bond === 'keeps' ? ' <small>(she\'ll remember)</small>' : ''}</div>`;
+        if ((S.keeps[v.id] || 0) < maxOf(v)) {
+          S.keeps[v.id] = (S.keeps[v.id] || 0) + 1;
+          notes += `<div class="gain heart">♥ ${v.name} warms to you</div>`;
         }
       } else if (k === 'known') {
         S.known[x] = true;
@@ -179,7 +185,7 @@
 
   /* the furthest step you've reached wins */
   function hunch() {
-    if (has('fact:blessing')) return `You know how to end this. On your break you'll choose who to watch the sunrise with. They need to have had their moment with you (a break at their place, once they're warm enough), and enough ♥: ${BOND.night.needs}♥ that night for most, ${BOND.keeps.needs}♥ for Nova, who remembers.`;
+    if (has('fact:blessing')) return `You know how to end this. On your break you'll choose who to watch the sunrise with. They need to have had their moment with you (a break at their place, once they're warm enough) and ${BOND.needs}♥. Before midnight on Friday.`;
     if (has('fact:agathaSpell')) return `You found the hourglass. Tell Agatha.`;
     if (has('fact:agathaNervous')) return `Agatha is hiding something. Spend your break at her shop.`;
     if (has('fact:kayLock')) return `Kay built a vault lock on the bait shop's back room, and she can open it. Spend your break at Agatha's shop.`;
@@ -195,15 +201,12 @@
   const here = () => vis(S.night.with);
   let dealCard = false; // only a brand-new card slides in; re-renders (opening a menu) leave it still
   function addCard(id, html) { (S.night.logs[id] = S.night.logs[id] || []).push(html); cardAt = null; revealCard = true; dealCard = true; }
-  function pick(val) {
-    if (val && typeof val === 'object') return val[S.loop] ?? val['*'] ?? '';
-    return val;
-  }
-  function enterVisitor() {
+  /* the first time you meet someone she says hello; after that, she says hi again */
+  function enterVisitor(firstMeet) {
     const v = here(); if (!v) return;
     if (!(S.night.logs[v.id] || []).length) {
       const notes = apply(v.give, v.id);
-      addCard(v.id, paras(pick(v.greet)) + notes);
+      addCard(v.id, paras(firstMeet ? v.greet.first : (v.greet.again || v.greet.first)) + notes);
     }
   }
   const asksFor = v => v.asks.filter(a => (a.again || !S.asked[v.id + ':' + a.id]) && (a.need || []).every(has));
@@ -220,7 +223,7 @@
     if (!S.seen[v.id]) return `You haven't had your moment with ${P(v).her} yet. Spend a break at ${v.place.name} when ${P(v).she}'re warmer to you.`.replace("she're", "she's");
     const n = heartsOf(v), need = needsOf(v);
     const p = P(v);
-    if (n < need) return v.bond === 'keeps' ? `${p.She} need${p.s} ${need}♥ (${p.she} ${p.has} ${n}).` : `${p.She} need${p.s} ${need}♥ tonight (${p.she} ${p.has} ${n}). ${p.She} forgot you at midnight.`;
+    if (n < need) return `${p.She} need${p.s} ${need}♥ (${p.she} ${p.has} ${n}).`;
     return '';
   }
   function sceneThen(sc, extraHtml, place) {
@@ -229,7 +232,7 @@
   }
   function ending(id) {
     const fresh = foundEnding(id);
-    S.ending = { id, fresh }; apply(['prove:dawn']); S.screen = 'ending'; N.haptic('heavy');
+    S.ending = { id, fresh }; if (id !== L.STONE_ENDING.id) apply(['prove:dawn']); S.screen = 'ending'; N.haptic('heavy');
   }
 
   /* ---------- actions ---------- */
@@ -245,10 +248,11 @@
     serve(el) {
       const v = here(); sheet = null;
       if (S.night.served[v.id]) return render();
-      const d = byId(L.DRINKS, el.dataset.id), loved = d.id === v.fav, r = loved ? v.loved : v.other;
-      const firstTime = loved && !S.known[v.id];
+      const d = byId(L.DRINKS, el.dataset.id), loved = d.id === v.fav;
+      /* her favourite: the first time it's a discovery, after that she's glad you remembered */
+      const r = !loved ? v.other : S.known[v.id] && v.loved.again ? v.loved.again : v.loved;
       S.night.served[v.id] = d.id;
-      const notes = apply((r.give || []).concat(firstTime ? r.first || [] : []), v.id);
+      const notes = apply((r.give || []).concat(r === v.loved ? r.first || [] : []), v.id);
       addCard(v.id, `<div class="you-did">${d.icon} You serve ${v.name} a ${d.name}.</div>` + paras(r.text) + notes);
       N.haptic(loved ? 'medium' : 'light'); save(); render();
     },
@@ -269,7 +273,7 @@
       else enterHour();
       save(); render();
     },
-    notYet() { S.screen = 'break'; save(); render(); },
+    notYet() { if (isLastNight()) return; S.screen = 'break'; save(); render(); },
     sunrise(el) {
       const id = el.dataset.id;
       if (id !== L.TOWN_ENDING.id && notReady(vis(id))) return;
@@ -293,6 +297,7 @@
       N.haptic('medium'); save(); render();
     },
     toMidnight() {
+      if (isLastNight()) { ending(L.STONE_ENDING.id); save(); return render(); } // Friday, midnight, and the curse wasn't broken
       if (S.loop === 1) apply(['rule:clock13', 'prove:clock13']);
       S.screen = 'midnight'; N.haptic('heavy'); save(); render();
     },
@@ -318,16 +323,15 @@
     return `<div class="portrait ${cls}" style="--c:${k.color}"><span class="sigil">${k.sigil}</span><img src="art/player/${k.id}.jpg" alt="" onerror="this.remove()"></div>`;
   }
   const hearts = (n, max) => '♥'.repeat(n) + '♡'.repeat(Math.max(0, max - n));
-  function bond(v, short) {
+  function bond(v) {
     if (!v.love) return '';
-    const n = heartsOf(v), max = maxOf(v), keeps = v.bond === 'keeps';
-    const note = short ? '' : `<small>${keeps ? `${P(v).She} remember${P(v).s} you.` : `Tonight only. ${P(v).She} forget${P(v).s} you at midnight.`}</small>`;
-    return `<div class="bond${keeps ? ' nova' : ''}" aria-label="${v.name}${keeps ? '' : ' tonight'}: ${n} of ${max} hearts"><span class="h">${hearts(n, max)}</span>${note}</div>`;
+    const n = heartsOf(v), max = maxOf(v);
+    return `<div class="bond" aria-label="${v.name}: ${n} of ${max} hearts"><span class="h">${hearts(n, max)}</span></div>`;
   }
   function hud(time) {
     const n = unseenRules();
     return `<header class="hud">
-      <div class="when"><small>Night</small><b>${S.loop}</b></div>
+      <div class="when${isLastNight() ? ' last' : ''}" aria-label="${dayOf(S.loop).name}"><small>${dayOf(S.loop).short}</small><b>${dayOf(S.loop).date}</b></div>
       <div class="clock">${time}</div>
       <button class="music-btn" data-act="music">${musicIcon()}</button>
       <button class="rules-btn${S.screen === 'rules' ? ' on' : ''}" data-act="rules" ${n ? `aria-label="Rules, ${n} new"` : ''}>📜<span>Rules</span>${n && S.screen !== 'rules' ? `<em class="badge" aria-hidden="true">${n}</em>` : ''}</button>
@@ -362,16 +366,16 @@
   function renderMenu() {
     let h = '';
     if (menuScreen === 'title') {
-      const saved = loadSave(), live = saved && saved.screen !== 'ending', found = Object.keys(loadEndings()).length;
+      const saved = loadSave(), live = saved && saved.screen !== 'ending', found = endingsFound();
       h = `<section class="title-screen">
         <div class="title-art" aria-hidden="true"><div class="moon"></div><div class="tower"><i></i></div><div class="fog"></div></div>
         <div class="title-inner">
           <p class="kicker">✦ Reader beware ✦</p>
           <h1>Cursed &amp;<br><span>Caffeinated</span></h1>
           <p class="sub">A Sapphic Monster Dating Sim</p>
-          <p class="tag">One night. A café full of monsters.<br>It keeps happening.</p>
+          <p class="tag">A café full of monsters.<br>Seven nights to break a curse.</p>
           <div class="stack">
-            ${live ? `<button class="btn primary" data-act="continue">Continue · Night ${saved.loop}</button>` : ''}
+            ${live ? `<button class="btn primary" data-act="continue">Continue · ${dayOf(saved.loop).name}</button>` : ''}
             <button class="btn ${live ? '' : 'primary'}" data-act="newRun">${live ? 'Start over' : 'Open the café'}</button>
             <button class="btn ghost" data-act="howto">How to play</button>
           </div>
@@ -434,7 +438,7 @@
         <p class="muted">${['', 'One', 'Two', 'Three', 'Four', 'Five'][inCount(list)]} ${inCount(list) === 1 ? 'regular' : 'regulars'} just came in. You've got time for one.</p>
         <div class="who-list">${list.map(v => `<button class="pick-who" data-act="sit" data-id="${v.id}" style="--c:${v.color}">
           ${portrait(v, 'xs')}
-          <span class="w-text"><b>${shownName(v)}</b><small>${shownWhat(v)}</small><em>${v.peek}</em>${v.love && S.met[v.id] ? bond(v, true) : ''}</span>
+          <span class="w-text"><b>${shownName(v)}</b><small>${shownWhat(v)}</small><em>${v.peek}</em>${v.love && S.met[v.id] ? bond(v) : ''}</span>
         </button>`).join('')}</div>
       </section>`;
     }
@@ -479,7 +483,7 @@
           const open = placeOpen(p), v = byPlace(p.id);
           return `<button class="place${open ? '' : ' locked'}" data-act="go" data-id="${p.id}" ${open ? '' : 'disabled'} style="background-image:linear-gradient(90deg,#2c1942f2 45%,#2c194299),url(art/places/${p.id}.jpg)">
             <span class="p-icon">${open ? p.icon : '🔒'}</span>
-            <span><b>${p.name}</b><small>${open ? p.desc : p.locked}</small>${v ? bond(v, true) : ''}</span>
+            <span><b>${p.name}</b><small>${open ? p.desc : p.locked}</small>${v ? bond(v) : ''}</span>
           </button>`;
         }).join('')}</div>
       </section>`;
@@ -488,7 +492,7 @@
     else if (scr === 'finale') {
       const F = L.FINALE, pieces = F.pieces.filter(([f]) => has('fact:' + f));
       h = hud('11 PM') + `<section class="page scene finale">
-        <p class="kicker">✦ The last night ✦</p>
+        <p class="kicker">✦ ${dayOf(S.loop).name} ✦</p>
         <h2>${F.title}</h2>
         <div class="story">${paras(F.text)}${pieces.length ? `<ul class="pieces">${pieces.map(([, t]) => `<li>${fill(t)}</li>`).join('')}</ul>` : ''}</div>
         <h3>${F.ask}</h3>
@@ -496,7 +500,7 @@
           const why = notReady(v);
           return `<button class="place sunrise${why ? ' locked' : ''}" data-act="sunrise" data-id="${v.id}" ${why ? 'disabled' : ''} style="--c:${v.color}">
             ${portrait(v, 'xs')}
-            <span><b>${v.name}</b><small>${why || v.place.name}</small>${bond(v, true)}</span>
+            <span><b>${v.name}</b><small>${why || v.place.name}</small>${bond(v)}</span>
           </button>`;
         }).join('')}
           <button class="place sunrise" data-act="sunrise" data-id="${L.TOWN_ENDING.id}">
@@ -504,7 +508,7 @@
             <span><b>The whole town</b><small>Everybody, on the clock tower, together.</small></span>
           </button>
         </div>
-        <button class="btn ghost" data-act="notYet">${F.notYet}</button>
+        ${isLastNight() ? `<p class="last-chance">${F.lastNight}</p>` : `<button class="btn ghost" data-act="notYet">${F.notYet}</button>`}
       </section>`;
     }
 
@@ -514,23 +518,23 @@
         <p class="kicker">✦ ${placeOf(S.scene.place).name} ✦</p>
         <h2>${S.scene.title}</h2>
         <div class="story">${S.scene.html}</div>
-        <button class="btn primary" data-act="toMidnight">The clock begins to strike…</button>
+        <button class="btn primary" data-act="toMidnight">${isLastNight() ? 'Midnight. Friday the 13th…' : 'The clock begins to strike…'}</button>
       </section>`;
     }
 
     else if (scr === 'midnight') {
-      const m = L.MIDNIGHT;
+      const m = L.MIDNIGHT, left = LAST - S.loop, next = dayOf(S.loop + 1);
       h = hud('Midnight') + `<section class="page midnight">
         <p class="kicker">✦ Midnight ✦</p>
         <h2 class="thirteen">XIII</h2>
         <div class="story">${paras(m[S.loop] || m['*'])}${S.loop > 1 && has('fact:novaBea') ? `<p><em>${m.knows}</em></p>` : ''}</div>
         <div class="remember">
-          <h3>What you remember</h3>
+          <h3>What you learned tonight</h3>
           ${learnedList(S.night.learned)}
-          <p class="resets">${S.met.nova ? 'Everyone forgets you. Except Nova.' : 'Everyone forgets you.'}</p>
+          <p class="resets">${left === 1 ? 'Tomorrow is Friday the 13th. Last chance.' : `${left} nights until Friday the 13th.`}</p>
         </div>
         <div class="hunch"><small>A hunch</small>${hunch()}</div>
-        <button class="btn primary" data-act="nextNight">6 PM · Night ${S.loop + 1} →</button>
+        <button class="btn primary" data-act="nextNight">6 PM · ${next.name} →</button>
       </section>`;
     }
 
@@ -561,17 +565,17 @@
     }
 
     else if (scr === 'ending') {
-      const e = endingOf(S.ending.id), found = Object.keys(loadEndings()).length;
-      const her = S.ending.id === L.TOWN_ENDING.id ? null : vis(S.ending.id);
+      const e = endingOf(S.ending.id), found = endingsFound(), stone = S.ending.id === L.STONE_ENDING.id;
+      const her = S.ending.id === L.TOWN_ENDING.id || stone ? null : vis(S.ending.id);
       h = `<section class="page ending ${S.ending.id}">
-        <div class="pair">${me(null, 'sm')}<span class="pair-h">♥</span>${her ? portrait(her, 'sm') : '<div class="portrait sm" style="--c:#ffd23a"><span class="sigil">🌅</span></div>'}</div>
+        ${stone ? '<h2 class="thirteen">XIII</h2>' : `<div class="pair">${me(null, 'sm')}<span class="pair-h">♥</span>${her ? portrait(her, 'sm') : '<div class="portrait sm" style="--c:#ffd23a"><span class="sigil">🌅</span></div>'}</div>`}
         <p class="kicker">✦ ${e.kicker} ✦</p>
         <h2>${e.title}</h2>
         <div class="story">${paras(e.text)}</div>
         <div class="fade-black" aria-hidden="true"><span>❦</span></div>
         <div class="afterglow"><small>Afterwards</small>${fill(e.after)}</div>
-        <p class="endings-found">${S.ending.fresh ? 'New ending! ' : ''}Endings found: <b>${found} / ${endingTotal()}</b> · It took you ${S.loop} ${S.loop === 1 ? 'night' : 'nights'}.</p>
-        <button class="btn primary" data-act="again">Live the night again</button>
+        <p class="endings-found">${stone ? '' : `${S.ending.fresh ? 'New ending! ' : ''}It took you ${S.loop} ${S.loop === 1 ? 'night' : 'nights'}. `}Endings found: <b>${found} / ${endingTotal()}</b></p>
+        <button class="btn primary" data-act="again">${stone ? 'Start the week again' : 'Live the week again'}</button>
         <button class="btn ghost" data-act="title">Title screen</button>
         <a class="more-books" href="https://lesbeansbooks.com/" target="_blank" rel="noopener">✦ More sapphic monsters: the <em>Rules for Sapphic Monsters</em> books ✦</a>
       </section>`;
@@ -584,7 +588,7 @@
     const y = key === lastView ? $screen.scrollTop : 0;
     lastView = key;
     // the score follows the story: the clock gets its own music, and so do the romantic scenes and endings
-    const mood = !S ? 'main' : S.screen === 'midnight' ? 'midnight'
+    const mood = !S ? 'main' : S.screen === 'midnight' || (S.screen === 'ending' && S.ending.id === 'stone') ? 'midnight'
       : S.screen === 'ending' ? (S.ending.id === 'friends' ? 'main' : 'love')
       : S.screen === 'scene' && S.scene.place !== 'shop' ? 'love' : 'main';
     Music.mood(mood);

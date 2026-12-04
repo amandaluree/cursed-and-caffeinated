@@ -4,7 +4,7 @@
 
 I'm making art for a phone game called **Cursed & Caffeinated: A Sapphic Monster Dating Sim**.
 
-You play the night-shift barista at The Last Drop, a tiny café in a foggy little town called Fogbottom, where every regular is a monster: a gargoyle night guard, a banshee radio DJ, a harpy bike courier, a lake monster who runs the boat rental, a golem carpenter, a troll who owns the gym. It's Friday the 13th, and at midnight the clock strikes thirteen and the night starts over.
+You play the night-shift barista at The Last Drop, a tiny café in a foggy little town called Fogbottom, where every regular is a monster: a gargoyle night guard, a banshee radio DJ, a harpy bike courier, a lake monster who runs the boat rental, a golem carpenter, a troll who owns the gym. Every midnight the old clock strikes thirteen, counting down a week to Friday the 13th.
 
 ## Core vibe
 
