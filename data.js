@@ -581,6 +581,7 @@ It is not a common name. She checks her watch three times before she finishes he
     after: `You didn't get the girl. You got a whole town. There are other ways this week can end, if you want to live it again…` };
 
   LC.HOWTO = [
+    `<b>Profiles.</b> Tap anyone's portrait (📖) to see everything you know about them. It fills in as you get to know them.`,
     '<b>You have seven nights.</b> Saturday the 7th to Friday the 13th, 6 PM to midnight. At midnight on Friday, the curse comes due.',
     '<b>Two or three regulars come in every hour.</b> You sit with one. Some people only turn up once you know where to look.',
     '<b>Serve a drink.</b> Her favourite gets you more. <b>Ask one question</b> per visit. New questions open up as you learn more.',
@@ -589,6 +590,96 @@ It is not a common name. She checks her watch three times before she finishes he
     '<b>Hearts.</b> Everyone remembers you, and every ♥ lasts all week. Each person can only warm to you by one ♥ a night, so take your time. At 4♥ a break at her place becomes your moment; win her to 5♥ after that, and she might watch the sunrise with you.',
     'Find out what\'s happening to the gargoyle on the clock tower, and break the curse before Friday\'s midnight.',
   ];
+
+  /* ---------- profiles: tap anyone's portrait to see everything you know about them ----------
+     Each note unlocks at "at": hearts for a love interest, nights you've sat with her for everyone else.
+     The rest of a profile (favourite drink, what she's told you, your moments) fills in from play. */
+  LC.PROFILES = {
+    bea: [
+      [0, `Night guard at the clock tower. Seven feet of dark stone, a work jacket, and a nod instead of hello.`],
+      [1, `Born in 1899. Looks forty. Names the bats in the tower after presidents, and has opinions about each of them.`],
+      [3, `She can only move when nobody's watching her. So if she's going to get close to you, you'll have to close your eyes.`],
+      [4, `She turned down the wrong man in 1926, and he cursed her for it. She hasn't seen a sunrise in a hundred years. She says she doesn't miss it. She's lying.`],
+    ],
+    nova: [
+      [0, `Night DJ on KWAIL, 13 on your dial. Silver hair, a leather jacket held together with safety pins, and a very sharp tongue.`],
+      [1, `From County Clare, by way of a lot of bad bars. Banshees are Irish, and she'll tell you so.`],
+      [3, `She plays sad songs because somebody should. She takes requests from the dead, and some nights they call in.`],
+      [4, `She hears every ending coming, and she screams for every one. She's never once been able to stop one. Until maybe this week.`],
+    ],
+    pip: [
+      [0, `Bike courier. "Anywhere in Fogbottom in nine minutes or it's free." Bright pink feathers, loud laugh, your spoons in her pocket.`],
+      [1, `From the Bronx. Talons in her bike gloves. She'll give back anything she takes. Eventually. Mostly.`],
+      [3, `She keeps a stash behind the post office: every shiny thing she's ever loved.`],
+      [4, `She's moved eleven times. Fogbottom is the first town that never made her prove who she is. She'd like to stay.`],
+    ],
+    ruthie: [
+      [0, `Retired union carpenter, 67, made of warm river clay. Holds doors. Calls you "doll" and means it respectfully.`],
+      [1, `From Brooklyn. Came out in 1977, and has marched in every Pride since.`],
+      [3, `The word pressed into her brow is the one that makes a golem obey. She wrote it there herself, in 1977.`],
+      [4, `She's outlived most of her friends from the old days. She's lonely, and she would rather fix every stool in town than say so.`],
+    ],
+    mabel: [
+      [0, `Night librarian at the Fogbottom Free Library. Fuzzy antennae, a cardigan over folded wings, and an apology for the door she just bumped.`],
+      [1, `Knows the Dewey number for everything. Says exactly what she means, and believes you mean what you say.`],
+      [3, `She's been circling the café's porch light for weeks. She says she comes for the pastries.`],
+      [4, `Everyone she's ever liked called her "sweet," then called her "a lot," then left. She's waiting for you to do the same.`],
+    ],
+    tala: [
+      [0, `Owns Under the Bridge, the gym beneath the old stone bridge. Six foot four, small tusks, and very bossy about breakfast.`],
+      [1, `Coaches the town's kids' wrestling team for free. Will pick you up to make a point.`],
+      [3, `Her toll for crossing the bridge is one true thing about yourself. She remembers every one anybody's ever paid.`],
+      [4, `She takes care of everyone in Fogbottom. Nobody has ever taken care of her, and she doesn't know how to let them.`],
+    ],
+    gia: [
+      [0, `Night-shift ER surgeon at St. Agnes. Stitch lines, one brown eye and one green, and the look of someone who hasn't sat down since Tuesday.`],
+      [1, `Designed and built her own prosthetic forearm. Won't let anyone else hold the screwdriver.`],
+      [3, `"Assembled" in 1931 by a man who never asked her opinion. Nobody made her into who she is. She chose all of it.`],
+      [4, `He wanted a wife. She wanted a medical degree. She got the degree. She hasn't let anyone take care of her since.`],
+    ],
+    kay: [
+      [0, `Runs Rao & Daughter Auto. Small curved horns, forearms like bridge cables, grease on everything. Calls you "buddy."`],
+      [1, `Took over the garage when her dad passed. Does every favour in town and refuses to be thanked for any of them.`],
+      [3, `She built the hedge maze behind the library, and she redesigns it every spring. There's a bench for two at the center.`],
+      [4, `She stayed to keep the garage open, and never let herself want anything bigger than Fogbottom. She can't say a feeling out loud to save her life.`],
+    ],
+    lolly: [
+      [0, `Runs Morales Boat Rental on Lake Fogbottom. A long graceful neck, gold hoops, a laugh you can hear across the water.`],
+      [1, `Flirts with everyone, means it with no one. She swims laps in the lake at midnight.`],
+      [3, `They say lake monsters never come all the way out of the water. She can. She just hasn't wanted to in a long time.`],
+      [4, `Her wife Marisol has been gone twelve years. She's been "fine." She's been fine for twelve years.`],
+    ],
+    amira: [
+      [0, `Owns half of Fogbottom, including this café's building. Lion ears, gold eyeliner, and a voice like a closing argument.`],
+      [1, `Took the name Sterling in 1888 because it sounded like money. Wants her pour-over at exactly 96 degrees. She'll know.`],
+      [3, `She speaks in riddles when she's dodging something, and in perfect sentences when she's angry.`],
+      [4, `She has outlived everyone she's ever loved. So she buys buildings instead. Buildings stay.`],
+    ],
+    hollis: [
+      [0, `Lives under the café's back stairs, and has since before there was a café. Two soft glowing eyes in the dark.`],
+      [1, `Polite. Quiet. Drinks whatever's left in the pot at closing, and always leaves the mug washed.`],
+      [3, `They heard the curse on Bea spoken in 1926. Shadows hear everything. Nobody ever thinks to ask them.`],
+      [4, `Every person who has ever found Hollis has screamed. You're the first who didn't.`],
+    ],
+    dot: [
+      [1, `Three thousand years young, retired, very nice cardigans. The biggest gossip in Fogbottom. "Mummies don't gossip, hon."`],
+      [2, `Married to Marigold, who crawled out of the swamp in 1842 and asked her to dance.`],
+      [3, `Bickers with Amira about whose Egypt it was. Neither of them will ever win.`],
+      [4, `She knows everything that happens in this town. If you want to know something, buy her a chai and wait.`],
+    ],
+    agatha: [
+      [1, `Runs Pell's Bait & Hex. Seventy-something, pins all over her fishing vest. Always checking her pocket watch.`],
+      [2, `Takes her coffee black and in a hurry. She looks more tired every night.`],
+      [3, `She's known Bea since before the curse. Her oldest friend, she says.`],
+      [4, `Maybe more than a friend, back in 1925. She doesn't talk about it. She doesn't have to.`],
+    ],
+    marigold: [
+      [1, `Gardener. Frogs in her hair, far too many teeth, the biggest smile in Fogbottom. Dot's wife.`],
+      [2, `Crawled out of the swamp in 1842 and asked Dot to dance. They've been dancing since.`],
+      [3, `The town's resident romantic. She will absolutely try to set you up with somebody.`],
+      [4, `Anything that grows in Fogbottom, Marigold planted it, or knows who did.`],
+    ],
+  };
 
   return LC;
 })();

@@ -294,3 +294,25 @@ img.emo { height: 1.2em; width: auto; vertical-align: -.25em; }
 .tag-own { display: block; width: 100%; margin-top: 12px; padding: 4px 4px 6px; text-align: center; background: none; border: 0; border-bottom: 2px dashed #2a1c1066;
   font-family: "Marker Felt", "Noteworthy", "Comic Sans MS", cursive; font-size: 24px; color: #2b1145; }
 .tag-note { text-align: center; margin-top: 8px; }
+
+/* profiles: tap a portrait to see everything you know about someone */
+.portrait-btn { position: relative; flex: none; padding: 0; border: 0; background: none; border-radius: 16px; }
+.portrait-btn .p-badge { position: absolute; right: -6px; bottom: -6px; z-index: 3; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 15px; background: var(--paper); border: 2px solid #000; box-shadow: 2px 2px 0 #000; }
+button.person { width: 100%; text-align: left; color: inherit; font: inherit; }
+.person .chev { margin-left: auto; font-size: 26px; color: var(--muted); padding: 0 4px; }
+.person small.muted { display: block; font-size: 13px; }
+.portrait.lg { width: 150px; height: 150px; border-radius: 22px; box-shadow: 5px 5px 0 var(--c); }
+.profile-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; margin-bottom: 4px; }
+.profile-head .portrait { margin-bottom: 10px; }
+.profile-head h2 { color: var(--c); }
+.profile-head .full { margin: 0; color: var(--ink); font-weight: 600; }
+.profile-head .bond .h { font-size: 22px; }
+.profile-head .moment { color: var(--slime2); }
+.profile h3 { margin-top: 18px; }
+.prof-notes, .prof-time { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.prof-notes li { background: var(--panel); border: 2px solid #000; border-left: 5px solid var(--c); border-radius: 12px; padding: 10px 14px; line-height: 1.5; }
+.prof-notes li.locked { background: none; border: 2px dashed #ffffff33; color: var(--muted); font-size: 14px; }
+.prof-fav { margin: 0; font-size: 17px; }
+.prof-time li { line-height: 1.45; }
+.prof-time li.sun { color: var(--pumpkin); }

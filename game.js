@@ -134,6 +134,7 @@
   }
   function sit(id) {
     const firstMeet = !S.met[id];
+    S.visits = S.visits || {}; S.visits[id] = (S.visits[id] || 0) + 1;
     S.night.with = id; S.met[id] = true; S.screen = 'shift';
     enterVisitor(firstMeet);
   }
@@ -301,6 +302,8 @@
         const v = byPlace(id); if (!v || !S.met[v.id]) return;
         const b = breakScene(v);
         if (b.beat) S.seen[v.id] = true;
+        S.memories = S.memories || {}; const mem = (S.memories[v.id] = S.memories[v.id] || []);
+        if (!mem.includes(b.title)) mem.push(b.title);
         sceneThen(b, apply(b.give, v.id), id);
       }
       N.haptic('medium'); save(); render();
@@ -312,6 +315,11 @@
     },
     nextNight() { nextNight(); save(); render(); },
 
+    profile(el) {
+      if (S.screen !== 'profile') S.pback = S.screen;
+      S.profile = el.dataset.id; S.screen = 'profile'; sheet = null; N.haptic('light'); save(); render();
+    },
+    profileBack() { S.screen = S.pback || 'shift'; S.pback = null; save(); render(); },
     rules() { if (S.screen !== 'rules') S.back = S.screen; S.screen = 'rules'; S.rulesSeen = ruleCount() + provenCount(); sheet = null; save(); render(); },
     back() { S.screen = S.back || 'shift'; S.back = null; save(); render(); },
     again() { newRun(); S.page = L.PROLOGUE.length; startNight(); save(); render(); },
@@ -342,6 +350,8 @@
     const n = heartsOf(v), max = maxOf(v);
     return `<div class="bond" aria-label="${v.name}: ${n} of ${max} hearts"><span class="h">${hearts(n, max)}</span></div>`;
   }
+  /* what the clock says on the screen you came from */
+  const timeOf = scr => (scr === 'shift' || scr === 'choose' ? L.HOURS[S.idx] : scr === 'midnight' ? 'Midnight' : '11 PM');
   function hud(time) {
     const n = unseenRules();
     return `<header class="hud">
@@ -374,6 +384,47 @@
       return '';
     }).join('');
     return items ? `<ul class="learned">${items}</ul>` : '<p class="muted">Nothing new tonight. It happens. Try somebody else\'s favourite drink, or a different question.</p>';
+  }
+
+  /* ---------- profiles: everything you know about someone, filling in as you go ---------- */
+  /* the facts someone can tell you: every fact in anything she says or does */
+  function factsFrom(v) {
+    const gives = [].concat(v.give || [], v.loved.give || [], v.loved.first || [], (v.loved.again || {}).give || [], (v.other || {}).give || [],
+      ...v.asks.map(a => a.give || []), ...(v.break || []).map(b => b.give || []));
+    return [...new Set(gives.filter(g => g.startsWith('fact:')).map(g => g.slice(5)))];
+  }
+  function profilePage(v) {
+    const p = P(v), love = !!v.love, visits = (S.visits || {})[v.id] || 0, lvl = love ? heartsOf(v) : visits;
+    const notes = (L.PROFILES || {})[v.id] || [], shown = notes.filter(([at]) => at <= lvl), next = notes.find(([at]) => at > lvl);
+    const face = S.seen[v.id] ? 'blush' : (love ? lvl >= 2 : visits >= 2) ? 'smile' : '';
+    const drink = S.known[v.id] && byId(L.DRINKS, v.fav);
+    const facts = factsFrom(v).filter(f => S.facts[f]);
+    const rules = Object.keys(S.rules).filter(id => S.rules[id].by === v.id).sort((a, b) => S.rules[a].n - S.rules[b].n);
+    const talks = v.asks.filter(a => S.asked[v.id + ':' + a.id]).map(a => a.label.replace(/^Ask /, 'You asked ').replace(/^Tell /, 'You told '));
+    const moments = ((S.memories || {})[v.id] || []);
+    const ended = love && v.ending && loadEndings()[v.id];
+    const About = p.She === 'They' ? 'them' : 'her';
+    const lock = !next ? '' : love ? `Win ${p.her} to ${next[0]}♥ to learn more.` : `Sit with ${p.her} again to learn more.`;
+    const nights = visits ? `You've sat with ${p.her} ${visits === 1 ? 'one night' : visits + ' nights'} this week.` : `You haven't sat with ${p.her} yet.`;
+    return `<section class="page profile" style="--c:${v.color}">
+      <div class="profile-head">
+        ${portrait(v, 'lg', face)}
+        <p class="kicker">${v.what}</p>
+        <h2>${v.name}</h2>
+        <p class="full">${v.full}</p>
+        ${love ? bond(v) : ''}
+        <p class="muted small">${nights}${S.seen[v.id] ? ' <span class="moment">✦ You\'ve had your moment.</span>' : ''}</p>
+      </div>
+      <h3>About ${About}</h3>
+      <ul class="prof-notes">${shown.map(([, t]) => `<li>${fill(t)}</li>`).join('')}${lock ? `<li class="locked">🔒 ${lock}</li>` : ''}</ul>
+      <h3>${p.She === 'They' ? 'Their' : 'Her'} favourite</h3>
+      <p class="prof-fav">${drink ? `${drink.icon} <b>${drink.name}</b>` : `<span class="muted">??? Serve ${p.her} something and find out.</span>`}</p>
+      ${facts.length || rules.length ? `<h3>What ${p.she} ${p.has === 'have' ? 'have' : 'has'} told you</h3>
+      <ul class="learned">${rules.map(id => `<li class="${S.rules[id].proven ? 'stamped ' + L.RULES[id].truth : ''}">📜 ${L.RULES[id].text}${S.rules[id].proven ? ` <b>${stampWord(id)}</b>` : ''}</li>`).join('')}${facts.map(f => `<li>🧠 ${L.FACTS[f]}</li>`).join('')}</ul>` : ''}
+      ${moments.length || talks.length || ended ? `<h3>Your time together</h3>
+      <ul class="prof-time">${ended ? `<li class="sun">🌅 In another week, you watched the sunrise together: <em>${v.ending.title}</em></li>` : ''}${moments.map(t => `<li>✦ Your break together: <b>${t}</b></li>`).join('')}${talks.map(t => `<li>💬 ${t}</li>`).join('')}</ul>` : ''}
+      <button class="btn" data-act="profileBack">← Back</button>
+    </section>`;
   }
 
   /* ---------- menus ---------- */
@@ -465,7 +516,7 @@
       const nextHour = L.HOURS[S.idx + 1];
       h = hud(v.hour) + `<section class="page counter" style="--c:${v.color}">
         <div class="visitor-head">
-          ${portrait(v, 'sm', faceAt(v))}
+          <button class="portrait-btn" data-act="profile" data-id="${v.id}" aria-label="${v.name}'s profile">${portrait(v, 'sm', faceAt(v))}<span class="p-badge" aria-hidden="true">📖</span></button>
           <div class="who"><small>${v.what}</small><b>${v.full}</b>${bond(v)}</div>
         </div>
         ${cardStack(v.id)}
@@ -558,7 +609,7 @@
     else if (scr === 'rules') {
       const ids = Object.keys(S.rules).sort((a, b) => S.rules[a].n - S.rules[b].n), left = Object.keys(L.RULES).length - ids.length;
       const facts = Object.keys(L.FACTS).filter(f => S.facts[f]);
-      h = hud(S.back === 'shift' || S.back === 'choose' ? L.HOURS[S.idx] : S.back === 'midnight' ? 'Midnight' : '11 PM') + `<section class="page rules">
+      h = hud(timeOf(S.back)) + `<section class="page rules">
         <p class="kicker">Kept behind the register</p>
         <h2>Rules for Fogbottom</h2>
         <div class="hunch"><small>A hunch</small>${hunch()}</div>
@@ -572,13 +623,18 @@
         }).join('')}
         ${left ? `<div class="rule-card ghost"><small>${left} more ${left === 1 ? 'rule' : 'rules'} to find</small><p>???</p></div>` : ''}</div>
         <h3>The people</h3>
+        <p class="muted small">Tap anyone to see everything you know about them.</p>
         <div class="people">
           <div class="person you-card" style="--c:${(byId(L.LOOKS, S.player.look) || L.LOOKS[0]).color}">${me()}<div><b>${esc(S.player.name || 'You')}</b><small class="muted">${esc(myPronouns(S.player))} · night barista at The Last Drop</small></div></div>
-          ${loves().filter(v => S.met[v.id]).map(v => `<div class="person" style="--c:${v.color}">${portrait(v, 'xs')}<div><b>${v.name}${S.seen[v.id] ? ' <small class="moment">✦ your moment</small>' : ''}</b>${bond(v)}</div></div>`).join('')}
+          ${L.VISITORS.filter(v => S.met[v.id]).sort((a, b) => (b.love ? 1 : 0) - (a.love ? 1 : 0)).map(v => `<button class="person" data-act="profile" data-id="${v.id}" style="--c:${v.color}">${portrait(v, 'xs')}<div><b>${v.name}${S.seen[v.id] ? ' <small class="moment">✦ your moment</small>' : ''}</b>${v.love ? bond(v) : `<small class="muted">${v.what}</small>`}</div><span class="chev" aria-hidden="true">›</span></button>`).join('')}
         </div>
         ${facts.length ? `<h3>What you know</h3><ul class="learned">${facts.map(f => `<li>🧠 ${L.FACTS[f]}</li>`).join('')}</ul>` : ''}
         <button class="btn" data-act="back">← Back to work</button>
       </section>`;
+    }
+
+    else if (scr === 'profile') {
+      h = hud(timeOf(S.pback === 'rules' ? S.back : S.pback)) + profilePage(vis(S.profile));
     }
 
     else if (scr === 'ending') {
