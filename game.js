@@ -32,8 +32,8 @@
   let player = loadPlayer();
 
   function loadPlayer() {
-    try { const p = JSON.parse(localStorage.getItem(PLAYER)); if (p && p.pr) return p; } catch (e) {}
-    return { pr: 'f' };
+    try { const p = JSON.parse(localStorage.getItem(PLAYER)); if (p && p.pr) return Object.assign({ name: '', look: 'p1' }, p); } catch (e) {}
+    return { pr: 'f', name: '', look: 'p1' };
   }
   const savePlayer = () => localStorage.setItem(PLAYER, JSON.stringify(player));
   function save() { if (S) localStorage.setItem(SAVE, JSON.stringify(S)); }
@@ -41,10 +41,12 @@
   function loadEndings() { try { return JSON.parse(localStorage.getItem(ENDINGS)) || {}; } catch (e) { return {}; } }
   function foundEnding(id) { const e = loadEndings(), fresh = !e[id]; e[id] = e[id] || Date.now(); localStorage.setItem(ENDINGS, JSON.stringify(e)); return fresh; }
 
-  /* {newbie}, {loop}; a blank line starts a new paragraph */
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const NAME_MAX = 16;
+  /* {name}, {newbie}, {loop}; a blank line starts a new paragraph */
   function fill(text) {
-    const pr = (S && S.player ? S.player : player).pr;
-    const map = { newbie: pr === 'nb' ? 'new face' : 'new girl', loop: S ? S.loop : 1 };
+    const me = S && S.player ? S.player : player, pr = byId(L.PRONOUNS, me.pr) || L.PRONOUNS[0];
+    const map = { newbie: pr.newbie, name: esc(me.name || 'hon'), loop: S ? S.loop : 1 };
     return String(text || '').replace(/\{(\w+)\}/g, (m, k) => (k in map ? map[k] : m));
   }
   const paras = text => fill(text).split(/\n\n+/).map(p => `<p>${p}</p>`).join('');
@@ -214,7 +216,7 @@
   const A = {
     continue() { S = loadSave(); if (S) render(); },
     newRun() { S = null; menuScreen = 'you'; renderMenu(); },
-    begin() { player.pr = player.pr || 'f'; savePlayer(); newRun(); render(); },
+    begin() { player.name = (player.name || '').trim(); if (!player.name) return; savePlayer(); newRun(); render(); },
     nextPage() { S.page++; if (S.page >= L.PROLOGUE.length) startNight(); save(); render(); },
     prevPage() { if (S.page > 0) S.page--; save(); render(); },
 
@@ -283,11 +285,17 @@
     title() { S = null; menuScreen = 'title'; renderMenu(); },
     howto() { S = null; menuScreen = 'howto'; renderMenu(); },
     myPr(el) { player.pr = el.dataset.g; savePlayer(); N.haptic('light'); renderMenu(); },
+    myLook(el) { player.look = el.dataset.id; savePlayer(); N.haptic('light'); renderMenu(); },
   };
 
   /* ---------- pieces ---------- */
   function portrait(v, cls = '') {
     return `<div class="portrait ${cls}" style="--c:${v.color}"><span class="sigil">${v.sigil}</span><img src="art/regulars/${v.id}.jpg" alt="" onerror="this.remove()"></div>`;
+  }
+  /* your own portrait: one of LC.LOOKS */
+  function me(look, cls = 'xs') {
+    const k = look || byId(L.LOOKS, (S && S.player ? S.player : player).look) || L.LOOKS[0];
+    return `<div class="portrait ${cls}" style="--c:${k.color}"><span class="sigil">${k.sigil}</span><img src="art/player/${k.id}.jpg" alt="" onerror="this.remove()"></div>`;
   }
   const hearts = (n, max) => '♥'.repeat(n) + '♡'.repeat(Math.max(0, max - n));
   function bond(v, short) {
@@ -351,15 +359,19 @@
         </div>
       </section>`;
     } else if (menuScreen === 'you') {
-      const PR = { f: ['She / her', 'The regulars will call you "the new girl".'], nb: ['They / them', 'The regulars will call you "the new face".'] };
+      const pr = byId(L.PRONOUNS, player.pr) || L.PRONOUNS[0];
       h = `<section class="page you">
         <p class="kicker">Before your first shift</p>
         <h2>Who are you?</h2>
         <p class="muted">Everyone in Fogbottom is about to have opinions about you. Help them get it right.</p>
-        <div class="choice-row">${Object.entries(PR).map(([g, [l]]) => `<button class="choice ${player.pr === g ? 'on' : ''}" data-act="myPr" data-g="${g}">${l}</button>`).join('')}</div>
-        <p class="muted small">${(PR[player.pr] || PR.f)[1]}</p>
+        <label class="field"><span>Your name</span><input id="my-name" type="text" maxlength="${NAME_MAX}" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="What's on your name tag?" value="${esc(player.name)}"></label>
+        <h3 class="you-h">Pronouns</h3>
+        <div class="choice-row">${L.PRONOUNS.map(p => `<button class="choice ${player.pr === p.id ? 'on' : ''}" data-act="myPr" data-g="${p.id}">${p.label}</button>`).join('')}</div>
+        <p class="muted small">The regulars will call you "the ${pr.newbie}".</p>
+        <h3 class="you-h">Your look</h3>
+        <div class="look-grid">${L.LOOKS.map(k => `<button class="look ${player.look === k.id ? 'on' : ''}" data-act="myLook" data-id="${k.id}" aria-label="Look ${k.id.slice(1)}">${me(k)}</button>`).join('')}</div>
         <div class="warning-label"><b>⚠ Warning</b>May cause monster crushes. Suggestive scenes fade to black.</div>
-        <button class="btn primary" data-act="begin">Clock in</button>
+        <button class="btn primary" data-act="begin" id="clock-in" ${player.name.trim() ? '' : 'disabled'}>Clock in</button>
       </section>`;
     } else if (menuScreen === 'howto') {
       h = `<section class="page">
@@ -517,10 +529,11 @@
           </div>`;
         }).join('')}
         ${left ? `<div class="rule-card ghost"><small>${left} more ${left === 1 ? 'rule' : 'rules'} to find</small><p>???</p></div>` : ''}</div>
-        ${loves().some(v => S.met[v.id]) ? `<h3>The people</h3>
+        <h3>The people</h3>
         <div class="people">
+          <div class="person you-card" style="--c:${(byId(L.LOOKS, S.player.look) || L.LOOKS[0]).color}">${me()}<div><b>${esc(S.player.name || 'You')}</b><small class="muted">The ${fill('{newbie}')} at The Last Drop · night ${S.loop}</small></div></div>
           ${loves().filter(v => S.met[v.id]).map(v => `<div class="person" style="--c:${v.color}">${portrait(v, 'xs')}<div><b>${v.name}${S.seen[v.id] ? ' <small class="moment">✦ your moment</small>' : ''}</b>${bond(v)}</div></div>`).join('')}
-        </div>` : ''}
+        </div>
         ${facts.length ? `<h3>What you know</h3><ul class="learned">${facts.map(f => `<li>🧠 ${L.FACTS[f]}</li>`).join('')}</ul>` : ''}
         <button class="btn" data-act="back">← Back to work</button>
       </section>`;
@@ -528,7 +541,9 @@
 
     else if (scr === 'ending') {
       const e = endingOf(S.ending.id), found = Object.keys(loadEndings()).length;
+      const her = S.ending.id === L.TOWN_ENDING.id ? null : vis(S.ending.id);
       h = `<section class="page ending ${S.ending.id}">
+        <div class="pair">${me(null, 'sm')}<span class="pair-h">♥</span>${her ? portrait(her, 'sm') : '<div class="portrait sm" style="--c:#ffd23a"><span class="sigil">🌅</span></div>'}</div>
         <p class="kicker">✦ ${e.kicker} ✦</p>
         <h2>${e.title}</h2>
         <div class="story">${paras(e.text)}</div>
@@ -572,6 +587,13 @@
     const fn = A[el.dataset.act];
     if (fn) fn(el);
   });
+
+  $screen.addEventListener('input', ev => {
+    if (ev.target.id !== 'my-name') return;
+    player.name = ev.target.value.slice(0, NAME_MAX); savePlayer();
+    const b = document.getElementById('clock-in'); if (b) b.disabled = !player.name.trim();
+  });
+  $screen.addEventListener('keydown', ev => { if (ev.target.id === 'my-name' && ev.key === 'Enter') { ev.target.blur(); A.begin(); } });
 
   /* swipe left for the next page or a later card, right for the one before */
   let touch = null;

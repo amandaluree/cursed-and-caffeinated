@@ -24,7 +24,7 @@ A sapphic monster time-loop mystery for iPhone (and Android), in the spirit of t
 | `native.js` | Phone bridge (haptics, status bar). |
 | `CAST.md` | The cast bible: all eleven love interests, the side characters, the schedule and the midnight mystery. |
 | `ART_PROMPTS.md` | Copy-paste ChatGPT prompts for every image: app icon, title, portraits, places and custom emoji. |
-| `art/` | Drop art in here and it appears: `art/title.jpg`, `art/regulars/<name>.jpg`, `art/places/<name>.jpg`, `art/emoji/<name>.png`. Until a file exists the game shows an emoji or a plain color. |
+| `art/` | Drop art in here and it appears: `art/title.jpg`, `art/regulars/<name>.jpg`, `art/player/p1.jpg`…`p8.jpg`, `art/places/<name>.jpg`, `art/emoji/<name>.png`. Until a file exists the game shows an emoji or a plain color. |
 | `scripts/compress-art.ps1`, `scripts/shrink-emoji.ps1` | Shrink ChatGPT images for the app (JPG for pictures, transparent PNG for emoji). |
 
 To test in a browser: `node scripts/serve.mjs`, then open http://localhost:5174 at phone size. `LCDebug.state()` in the console shows the save.

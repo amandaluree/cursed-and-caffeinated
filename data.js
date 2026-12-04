@@ -1,6 +1,7 @@
 /* Cursed & Caffeinated: all the writing. Edit text here; the engine is game.js.
 
-   Tokens: {newbie} = "new girl" / "new face" (from the player's pronouns), {loop} = tonight's night number.
+   Tokens: {name} = the player's name, {newbie} = "new girl" / "new face" (from the player's pronouns),
+   {loop} = tonight's night number.
    A blank line in a text starts a new paragraph. <em>…</em> makes italic text.
    New prose uses `backtick strings`, so apostrophes and "quotes" need no escaping.
 
@@ -25,6 +26,24 @@ window.LC = (() => {
 
   LC.TOWN = 'Fogbottom';
   LC.CAFE = 'The Last Drop';
+
+  /* ---------- you: pronouns, and the portraits you can pick from ----------
+     newbie is what the regulars call you. A look's picture is art/player/<id>.jpg; until it exists, its sigil shows. */
+  LC.PRONOUNS = [
+    { id: 'f', label: 'She / her', newbie: 'new girl' },
+    { id: 'st', label: 'She / they', newbie: 'new face' },
+    { id: 'nb', label: 'They / them', newbie: 'new face' },
+  ];
+  LC.LOOKS = [
+    { id: 'p1', color: '#ff8a2a', sigil: '☕' },
+    { id: 'p2', color: '#9be34a', sigil: '🌙' },
+    { id: 'p3', color: '#b98be0', sigil: '🦇' },
+    { id: 'p4', color: '#ff5fa2', sigil: '🌹' },
+    { id: 'p5', color: '#7fd8ea', sigil: '✨' },
+    { id: 'p6', color: '#e3c77d', sigil: '🕯️' },
+    { id: 'p7', color: '#3fb6a8', sigil: '🍂' },
+    { id: 'p8', color: '#c87a4a', sigil: '🔮' },
+  ];
 
   LC.PROLOGUE = [
     'Reader beware: this is a story about monsters.<br><br>Worse. It is a story about <em>small-town monsters</em>, who know everybody\'s business.',
@@ -192,7 +211,9 @@ window.LC = (() => {
           text: 'Bea is waiting on the ledge, very still. A statue. A dare.\n\nYou watch her. She doesn\'t move. You watch her harder. Nothing. You remember what Marigold said, and you turn away to look at the town.\n\nOne second.\n\nWhen you turn back she\'s right beside you, close enough that you can feel the cold coming off her stone and the warmth underneath it. "Told you," she says, very low.\n\nYou don\'t look away again for a long time. She doesn\'t seem to mind.' },
       ],
       ending: { title: 'Sunrise, Finally', kicker: 'The Gargoyle Ending',
-        text: `Half the town is on the tower stairs with thermoses and blankets. You're the one on the ledge beside her.\n\n"Twelve," Bea says, staring at the clock face like it might change its mind. "It struck twelve." She looks at you. "And you knew to look away, on the stairs. How'd you know that?"\n\n"Long story," you say.\n\nSo you tell it: the cocoa, the dare, all the nights she doesn't remember. She laughs for the first time in a hundred years, and it sounds like a rockslide. When she wants to kiss you she has to wait for you to close your eyes, so you close them, and you keep them closed for a long, long time.\n\nThe sky goes grey. Then pink. Then gold.\n\nBea doesn't turn to stone. She sits beside you, wings wrapped around you both, and watches her first sunrise in a hundred years with her hand in yours.`,
+        text: `Half the town is on the tower stairs with thermoses and blankets. You're the one on the ledge beside her.\n\n"Twelve," Bea says, staring at the clock face like it might change its mind. "It struck twelve." She looks at you. "And you knew to look away, on the stairs. How'd you know that?"\n\n"Long story," you say. "I'm {name}, by the way."
+
+"{name}," she repeats, like she's carving it somewhere.\n\nSo you tell it: the cocoa, the dare, all the nights she doesn't remember. She laughs for the first time in a hundred years, and it sounds like a rockslide. When she wants to kiss you she has to wait for you to close your eyes, so you close them, and you keep them closed for a long, long time.\n\nThe sky goes grey. Then pink. Then gold.\n\nBea doesn't turn to stone. She sits beside you, wings wrapped around you both, and watches her first sunrise in a hundred years with her hand in yours.`,
         after: 'Every evening at seven, the bell clanks and a gargoyle ducks under the door frame. You have the cocoa ready before she asks.' },
     },
     {
@@ -254,7 +275,7 @@ window.LC = (() => {
       greet: {
         1: 'The temperature drops three degrees. A woman with silver hair to her waist and a leather jacket held together by safety pins drifts in. Her boots don\'t quite touch the floor.\n\nShe looks at you for too long. "Huh. New." Black nails drum the counter. "You\'ll be here a while."',
         2: 'Nova drifts in, takes one look at your face, and stops dead.\n\n"Oh, you\'re <em>kidding</em> me." She leans over the counter, eyes narrowed. "You remember. Don\'t you? Great. Fantastic. Four hundred nights alone, and now I\'ve got <em>competition</em>."',
-        '*': 'Nova drifts in and props her elbows on the counter. "Night {loop}, {newbie}. You look tired. Join the club. We have jackets."',
+        '*': 'Nova drifts in and props her elbows on the counter. "Night {loop}, {name}. You look tired. Join the club. We have jackets."',
       },
       loved: { text: 'You slide over an iced hibiscus before she orders. Her eyebrows go up.\n\n"Okay. Okay, that\'s… annoyingly correct." She sips. The ice in her glass frosts over. "Don\'t get cocky. You\'re still competition."', give: ['known:nova'], first: ['love+1'] },
       other: { text: '"Hot drinks make me sneeze, and banshee sneezes break windows." She slides it back. "Learn the menu, rookie."' },
@@ -276,7 +297,7 @@ window.LC = (() => {
           text: 'Nova puts on a long record and turns off the ON AIR light.\n\n"Four hundred nights," she says, "and this is the first one I didn\'t want to end." She tucks a strand of hair behind your ear like she\'s been thinking about it for a while.\n\nShe kisses you, quick and cold and a little desperate, like she\'s afraid you\'ll forget. You won\'t. That\'s the whole point.\n\nThe record skips. Midnight is coming.' },
       ],
       ending: { title: 'Dedicated to You', kicker: 'The Banshee Ending',
-        text: `The clock strikes twelve. Only twelve. In the KWAIL booth, Nova opens her mouth out of four hundred nights of habit, and nothing comes out.\n\nNo scream. Nothing ending. She sits down hard on the record crate.\n\n"Oh," she says, very small. Then she grabs the mic. "Fogbottom, this is KWAIL, and for the first time in a long time, I've got no idea what song comes next."\n\nShe plays everything. Every request from every caller she's hung up on for four hundred nights. You dance in the booth, badly, in the cord of her headphones. At dawn she plays the last song of the night, and then, for the first time in four hundred and thirteen loops, the first song of the next day.\n\n"Worth it," she says. She kisses you properly this time, warm and unhurried, like there's finally a tomorrow to get to.`,
+        text: `The clock strikes twelve. Only twelve. In the KWAIL booth, Nova opens her mouth out of four hundred nights of habit, and nothing comes out.\n\nNo scream. Nothing ending. She sits down hard on the record crate.\n\n"Oh," she says, very small. Then she grabs the mic. "Fogbottom, this is KWAIL, and for the first time in a long time, I've got no idea what song comes next."\n\nShe plays everything. Every request from every caller she's hung up on for four hundred nights. You dance in the booth, badly, in the cord of her headphones. At dawn she plays the last song of the night, and then, for the first time in four hundred and thirteen loops, the first song of the next day.\n\n"Worth it, {name}," she says. She kisses you properly this time, warm and unhurried, like there's finally a tomorrow to get to.`,
         after: 'KWAIL\'s new late-night co-host takes requests from the dead every Friday. The station manager pretends not to notice the two of you kissing during the long songs.' },
     },
     {

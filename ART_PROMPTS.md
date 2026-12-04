@@ -30,6 +30,7 @@ ChatGPT is bad at small details, so everything here is **simple on purpose**:
 | App icon (1) | Square 1024 × 1024 | PNG at `resources/icon.png` |
 | Title screen (1) | Tall 2:3 (1024 × 1536) | `art/title.jpg` |
 | Portraits (14) | Square 1024 × 1024 | `art/regulars/<name>.jpg` |
+| Your portraits (8) | Square 1024 × 1024 | `art/player/p1.jpg` … `p8.jpg` |
 | Places (13) | Tall 2:3 (1024 × 1536) | `art/places/<name>.jpg` |
 | Custom emoji (~30) | Square, **transparent background** | `art/emoji/<name>.png` |
 
@@ -52,7 +53,7 @@ That keeps them as PNGs and shrinks them to 256 × 256.
 Six of the eleven love interests are playable so far. Make these first, and every one shows up in the game the moment you drop it in:
 
 1. **App icon** and **title screen** (sections 1 and 2).
-2. **Portraits:** bea, nova, pip, ruthie, tala, lolly, then dot, agatha, marigold.
+2. **Portraits:** bea, nova, pip, ruthie, tala, lolly, then dot, agatha, marigold, then the eight player portraits (p1 to p8).
 3. **Places:** cafe, tower, radio, shop, alley, woodshop, gym, dock.
 4. **Emoji:** the first nine drinks (coffee, cocoa, chai, hibiscus, matcha, latte, whipped, eggcream, shake), all the game icons, and the places tower, radio, shop, dock, alley, gym, woodshop.
 
@@ -129,6 +130,34 @@ If ChatGPT makes her less muscular, reply: **"Much more muscular: a bodybuilder'
 
 **`agatha.jpg`** · violet
 > A small, frazzled white witch in her seventies with wild grey hair under a pointed hat, round glasses, and a plain fishing vest. Worried smile.
+
+### Your portraits (the player)
+
+Players pick one of these on the "Who are you?" screen. They're the barista at The Last Drop, so everyone wears the same plain apron. Use the same portrait **style line** as above, with the color shown, and save them in `art/player/`.
+
+**`p1.jpg`** · pumpkin orange
+> A Black woman barista with dark brown skin and a short natural afro, wearing a plain black café apron over a cream shirt. Warm, sleepy-eyed smile.
+
+**`p2.jpg`** · slime green
+> An East Asian woman barista with light warm skin and a straight black bob with blunt bangs, wearing a plain black café apron. Curious, slightly nervous smile.
+
+**`p3.jpg`** · violet
+> A butch white woman barista with pale skin and a short dark undercut, wearing a plain black café apron over a rolled-up flannel shirt. Easy, confident half-smile.
+
+**`p4.jpg`** · hot pink
+> A femme South Asian woman barista with medium brown skin and one long thick black braid over her shoulder, wearing a plain black café apron. Bright, friendly smile.
+
+**`p5.jpg`** · ice cyan
+> An androgynous nonbinary barista with light olive skin and a bleached-blond buzz cut, wearing a plain black café apron over a black t-shirt. Calm, amused expression.
+
+**`p6.jpg`** · linen gold
+> A fat Latina woman barista with tan skin and big dark curly hair, wearing a plain black café apron. Big, open, cheerful smile.
+
+**`p7.jpg`** · lake teal
+> An Indigenous woman barista with warm brown skin and two long black braids, wearing a plain black café apron over a cream shirt. Steady, quiet smile.
+
+**`p8.jpg`** · clay terracotta
+> A woman barista in her fifties with deep brown skin and a short silver-grey natural haircut, wearing a plain black café apron. Wry, knowing smile.
 
 ---
 
