@@ -1,0 +1,9 @@
+{
+  "appId": "com.lastcall.app",
+  "appName": "Last Call",
+  "webDir": "www",
+  "backgroundColor": "#140a20",
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 800, "backgroundColor": "#140a20", "showSpinner": false }
+  }
+}

@@ -1,0 +1,54 @@
+# Cloud builds for Last Call (codemagic.io), same setup as Kiss Me, Killer and Swoonfolk.
+# No Mac needed: Codemagic builds iOS on its Macs and uploads to TestFlight.
+# Before the first build:
+#   1. Create the app in App Store Connect with bundle id com.lastcall.app (change it here, in
+#      capacitor.config.json and in the Xcode project if the final name changes).
+#   2. Paste its Apple ID (App Store Connect -> App Information -> Apple ID) into APP_STORE_APPLE_ID below.
+
+workflows:
+  ios-release:
+    name: iOS -> TestFlight
+    max_build_duration: 60
+    integrations:
+      app_store_connect: Codemagic   # the same App Store Connect API key Kiss Me, Killer and Swoonfolk use
+    environment:
+      xcode: latest
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.lastcall.app
+      vars:
+        APP_STORE_APPLE_ID: 0000000000   # TODO: the new app's Apple ID from App Store Connect
+    scripts:
+      # Capacitor 9's CLI needs Node 24+. Installed with retries, instead of the environment's node: key,
+      # whose single download attempt once failed a Kiss Me, Killer build.
+      - name: Node 24
+        script: |
+          major() { node -p 'process.versions.node.split(".")[0]' 2>/dev/null || echo 0; }
+          if [ "$(major)" -lt 24 ]; then
+            for i in 1 2 3; do n 24 && break; echo "n 24 failed, retrying"; sleep 20; done
+          fi
+          if [ "$(major)" -lt 24 ]; then
+            brew install node@24
+            echo "PATH=$(brew --prefix node@24)/bin:$PATH" >> "$CM_ENV"
+            export PATH="$(brew --prefix node@24)/bin:$PATH"
+          fi
+          node -v
+      - name: Install
+        script: npm ci
+      - name: Copy the game into the iOS project
+        script: npm run sync
+      - name: Signing
+        script: xcode-project use-profiles
+      - name: Build number
+        script: |
+          cd ios/App
+          LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" || echo 0)
+          agvtool new-version -all $((LATEST + 1))
+      - name: Build
+        script: xcode-project build-ipa --project "ios/App/App.xcodeproj" --scheme "App"
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false

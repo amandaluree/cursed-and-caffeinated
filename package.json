@@ -1,0 +1,24 @@
+{
+  "name": "last-call",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Last Call: a sapphic monster time-loop mystery. Reader beware.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "sync": "npm run build && npx cap sync",
+    "icons": "npx capacitor-assets generate --ios --android --iconBackgroundColor #140a20 --iconBackgroundColorDark #140a20 --splashBackgroundColor #140a20 --splashBackgroundColorDark #140a20"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.0.0",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/ios": "^9.0.0",
+    "@capacitor/splash-screen": "^9.0.2",
+    "@capacitor/status-bar": "^9.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.0.0"
+  }
+}

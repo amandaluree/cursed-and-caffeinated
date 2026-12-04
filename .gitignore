@@ -1,0 +1,11 @@
+.claude/
+node_modules/
+*.zip
+# built copy of the web game for the native apps (npm run build)
+www/
+ios/App/Pods/
+ios/App/build/
+android/.gradle/
+android/app/build/
+android/build/
+android/local.properties
