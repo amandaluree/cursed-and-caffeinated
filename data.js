@@ -111,7 +111,7 @@ window.LC = (() => {
       id: 'pip', hour: '6 PM', name: 'Pip', full: `Pippa "Pip" Quiñones`, what: `Harpy · bike courier · Pip Quick Deliveries`, color: '#ff5fa2', sigil: '🪶', fav: 'whipped', love: true, bond: 'night',
       peek: `Pip skids in on her bike, which is not allowed inside. Nobody tells her.`,
       greet: {
-        1: `The door bangs open at 6:00 exactly and a woman rides a bicycle straight up to the counter. Pink feathers instead of hair. Bike shorts. Talons clipped into the pedals.\n\n"Pip Quick! Anywhere in Fogbottom in nine minutes or it's free!" She looks you up and down. "Ooh. You're new. And <em>shiny</em>. I like shiny."\n\nShe props the bike against the pastry case. "Everybody says never let a harpy near your valuables. That's slander. Mostly."`,
+        1: `The door bangs open at 6:00 exactly and a woman rides a bicycle straight up to the counter. Brown skin, freckles, bright pink feathers instead of hair. Bike shorts. Talons clipped into the pedals.\n\n"Pip Quick! Anywhere in Fogbottom in nine minutes or it's free!" She looks you up and down. "Ooh. You're new. And <em>shiny</em>. I like shiny."\n\nShe props the bike against the pastry case. "Everybody says never let a harpy near your valuables. That's slander. Mostly."`,
         '*': `The door bangs open at 6:00 exactly and Pip rides her bike up to the counter. "Pip Quick! Anywhere in Fogbottom in nine minutes or it's free!"\n\nShe says it every night. She means it every night.`,
       },
       give: ['rule:harpy'],
@@ -140,7 +140,7 @@ window.LC = (() => {
       id: 'ruthie', hour: '6 PM', name: 'Ruthie', full: `Ruth "Ruthie" Adler`, what: `Golem · retired union carpenter · 67`, color: '#c87a4a', sigil: '🧱', fav: 'eggcream', love: true, bond: 'night',
       peek: `Ruthie is eyeing the wobbly third stool with her toolbox open.`,
       greet: {
-        1: `A broad woman made of reddish clay holds the door open for nobody, out of habit. Flannel shirt, rolled sleeves, a carpenter's pencil behind one ear. A word is written across her brow in a language you can't read.\n\nShe crouches by the third stool. "This one's wobbled since 1994," she says. "Evening, doll."\n\nShe tightens a bolt. "Folks'll tell you a golem obeys whoever wrote the word on her brow. Folks say a lot of things."`,
+        1: `A broad woman made of warm brown river clay, silver hair cropped close, holds the door open for nobody, out of habit. Flannel shirt, rolled sleeves, a carpenter's pencil behind one ear. A word is written across her brow in a language you can't read.\n\nShe crouches by the third stool. "This one's wobbled since 1994," she says. "Evening, doll."\n\nShe tightens a bolt. "Folks'll tell you a golem obeys whoever wrote the word on her brow. Folks say a lot of things."`,
         '*': `Ruthie holds the door open for nobody, out of habit, and crouches by the third stool with a wrench. "Wobbled since 1994. Evening, doll."`,
       },
       give: ['rule:golem'],
@@ -199,7 +199,7 @@ window.LC = (() => {
       id: 'tala', hour: '7 PM', name: 'Tala', full: `Tala Reyes`, what: `Troll · owns the gym Under the Bridge · 38`, color: '#ff7f5c', sigil: '💪', fav: 'shake', love: true, bond: 'night',
       peek: `Tala comes in with a gym bag over one shoulder and a box of donuts under the other arm.`,
       greet: {
-        1: `A woman fills the whole door frame, then turns sideways to fit through it. Grey-green skin, a coral tank top, arms like bridge cables, a little gold cross on a chain. She sets down a box of two dozen donuts.\n\n"For the wrestling team," she says. "They're twelve. They're always hungry." She squints at you. "Have <em>you</em> eaten today?"\n\nYou open your mouth. "That's a no," she says. "Trolls charge a toll, sweetheart. Mine's that you eat a donut."`,
+        1: `A woman fills the whole door frame, then turns sideways to fit through it. Warm brown skin, two small tusks, pointed ears, a coral tank top, arms like bridge cables, a little gold cross on a chain. She sets down a box of two dozen donuts.\n\n"For the wrestling team," she says. "They're twelve. They're always hungry." She squints at you. "Have <em>you</em> eaten today?"\n\nYou open your mouth. "That's a no," she says. "Trolls charge a toll, sweetheart. Mine's that you eat a donut."`,
         '*': `Tala turns sideways to fit through the door, sets down two dozen donuts for the wrestling team, and squints at you. "Have you eaten today? That's a no. Take a donut."`,
       },
       give: ['rule:toll'],
@@ -283,7 +283,7 @@ window.LC = (() => {
       id: 'lolly', hour: '9 PM', name: 'Lolly', full: `Dolores "Lolly" Morales`, what: `Lake monster · Morales Boat Rental · 56`, color: '#3fb6a8', sigil: '🦕', fav: 'latte', love: true, bond: 'night',
       peek: `Lolly arrives on a curl of lake fog and very good perfume.`,
       greet: {
-        1: `The door opens on a curl of lake fog, and then on a woman: tall, soft, teal-skinned, in a wrap dress with a pattern of tiny boats. Gold hoops. Little frilled fins behind her ears. She leaves damp footprints all the way to her stool.\n\n"Ay, a new face! Come here, let me look at you." She looks. She takes her time. "I flirt with everyone, cariño. Don't let it go to your head." A wink. "Let it go a <em>little</em> to your head."\n\nShe tucks her feet up. "And don't ask me to dance. Lake monsters never come all the way out of the water. Everybody knows that."`,
+        1: `The door opens on a curl of lake fog, and then on a woman: tall, soft, warm brown skin, a long graceful neck, in a teal wrap dress with a pattern of tiny boats. Gold hoops. Little frilled fins behind her ears. She leaves damp footprints all the way to her stool.\n\n"Ay, a new face! Come here, let me look at you." She looks. She takes her time. "I flirt with everyone, cariño. Don't let it go to your head." A wink. "Let it go a <em>little</em> to your head."\n\nShe tucks her feet up. "And don't ask me to dance. Lake monsters never come all the way out of the water. Everybody knows that."`,
         '*': `Lolly arrives on a curl of lake fog and perfume and gives you a long, slow look. "Ay, a new face. I flirt with everyone, cariño. Let it go a little to your head."`,
       },
       give: ['rule:lake'],
@@ -302,7 +302,7 @@ window.LC = (() => {
         { at: 0, title: `Rowboats`, give: ['love+1'],
           text: `Morales Boat Rental is a dock, a shack, and eleven rowboats named after Lolly's exes. She rows you out in one named Gloria. "Not <em>that</em> Gloria. A different Gloria. Fogbottom has a lot of Glorias."\n\nThe lake is black glass and fog. She tells you filthy jokes about fish. She laughs at all of them herself, which makes them funnier.\n\nWhen it's time to go back she slips over the side and pushes the boat to the dock from the water, and helps you up onto the pier. She stays in the lake, arms folded on the boards, watching you go.` },
         { at: 2, beat: true, title: `All the Way Out`, give: ['love+1', 'prove:lake'],
-          text: `Tonight Lolly rows you back to the dock, and then, slowly, she stands up.\n\nWater runs off her. She climbs the ladder. She walks up the pier on bare teal feet, past the shack, past the last post, all the way out of the lake. She has to hold your arm to do it. She's shaking a little.\n\n"Twelve years I haven't come out for anybody," she says. "Don't make a thing of it."\n\nYou make a thing of it. She kisses you at the end of the pier while a bolero plays from the radio in the shack, and she doesn't go back in the water until the clock starts to grind.` },
+          text: `Tonight Lolly rows you back to the dock, and then, slowly, she stands up.\n\nWater runs off her. She climbs the ladder. She walks up the pier on bare feet, past the shack, past the last post, all the way out of the lake. She has to hold your arm to do it. She's shaking a little.\n\n"Twelve years I haven't come out for anybody," she says. "Don't make a thing of it."\n\nYou make a thing of it. She kisses you at the end of the pier while a bolero plays from the radio in the shack, and she doesn't go back in the water until the clock starts to grind.` },
       ],
       ending: { title: `All the Way Out`, kicker: `The Lake Monster Ending`,
         text: `Somebody brought a boombox to the square. Somebody else put on a bolero. Lolly walks right up out of the fog, dripping, and holds out her hand.\n\n"I told you not to ask me to dance," she says. "So I'm asking you."\n\nShe dips you in the middle of the square, and half of Fogbottom applauds.\n\nYou watch the sunrise from the end of her dock, her arm around you, her feet in the water. She sings along to the radio in Spanish, softly, like she forgot anyone could hear.\n\n"Marisol would have liked you," she says, when the sun is all the way up. She smiles. "Finally."`,

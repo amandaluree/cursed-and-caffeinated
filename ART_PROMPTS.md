@@ -47,6 +47,17 @@ powershell -ExecutionPolicy Bypass -File scripts\shrink-emoji.ps1 -From "C:\path
 
 That keeps them as PNGs and shrinks them to 256 × 256.
 
+## Start here: what's in the game right now
+
+Six of the eleven love interests are playable so far. Make these first, and every one shows up in the game the moment you drop it in:
+
+1. **App icon** and **title screen** (sections 1 and 2).
+2. **Portraits:** bea, nova, pip, ruthie, tala, lolly, then dot, agatha, marigold.
+3. **Places:** cafe, tower, radio, shop, alley, woodshop, gym, dock.
+4. **Emoji:** the first nine drinks (coffee, cocoa, chai, hibiscus, matcha, latte, whipped, eggcream, shake), all the game icons, and the places tower, radio, shop, dock, alley, gym, woodshop.
+
+Mabel, Roz, Hollis, Amira and Mo (and their places and drinks) can wait until they're written into the game.
+
 ---
 
 ## 1. App icon
@@ -80,7 +91,7 @@ Every prompt names a **real skin tone**. If ChatGPT drifts lighter or changes it
 > A punk Irish banshee woman with pale freckled skin, very long straight silver hair, dark lipstick, and a black leather jacket. A faint cyan glow around her. Smirking, one eyebrow raised.
 
 **`lolly.jpg`** · lake teal
-> A fat, glamorous 56-year-old Mexican-American woman with warm brown skin, a long graceful neck like a lake monster, small teal fins behind her ears, a short silver-streaked black bob, and a big open laugh. She wears a simple boat-rental polo shirt.
+> A fat, glamorous 56-year-old Mexican-American woman with warm brown skin, a long graceful neck like a lake monster, small teal fins behind her ears, a short silver-streaked black bob, and a big open laugh. She wears a plain teal wrap dress.
 
 **`mabel.jpg`** · dusty lavender
 > A shy Korean-American mothwoman with light warm skin, straight black hair in a low ponytail, two big fuzzy lavender antennae, and a fluffy collar of pale moth fur. She wears a plain cardigan. Shy little smile, looking slightly to the side.
@@ -101,7 +112,7 @@ Every prompt names a **real skin tone**. If ChatGPT drifts lighter or changes it
 > A big, fat, butch Indian-American woman mechanic with brown skin, short curly black hair, two small curved minotaur horns, and strong arms. She wears a plain red work shirt with the sleeves rolled up. Easy, friendly half-smile.
 
 **`ruthie.jpg`** · clay terracotta
-> A 67-year-old butch golem woman made of smooth warm brown clay, with close-cropped silver hair, reading glasses on a cord, and one simple Hebrew letter pressed into her forehead. She wears a plain work shirt with a carpenter's pencil behind her ear. Kind, crinkly-eyed smile.
+> A 67-year-old butch golem woman made of smooth warm brown clay, with close-cropped silver hair and one simple Hebrew letter pressed into her forehead. She wears a plain rust-red work shirt with the sleeves rolled up, and a carpenter's pencil behind her ear. Kind, crinkly-eyed smile.
 
 **`tala.jpg`** · coral
 > A tall, very muscular Filipina-American troll woman in her late thirties with warm brown skin, broad strong shoulders and arms, two small tusks, pointed ears, and black hair in a high ponytail. She wears a plain coral tank top. Warm, protective, confident smile.
@@ -181,6 +192,7 @@ Then ask for each one on its own line: **"Same style: [what]."** Save each as th
 | `lock.png` | a small padlock | 🔒 |
 | `ask.png` | a speech bubble | 💬 |
 | `memory.png` | a little brain with a sparkle | 🧠 |
+| `sunrise.png` | a sun rising over a flat horizon | 🌅 (the whole-town ending) |
 | `serve.png` | a coffee cup on a saucer, seen from the side | (the Serve button) |
 | `stamp-true.png` | a round rubber-stamp mark that is just a big green check mark | (later) |
 | `stamp-rumor.png` | a round rubber-stamp mark that is just a big purple question mark | (later) |

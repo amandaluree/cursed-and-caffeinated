@@ -57,7 +57,7 @@
     '📜': 'rules', '♥': 'heart', '♡': 'heart-empty', '🔒': 'lock', '💬': 'ask', '🧠': 'memory',
     '🕰': 'tower', '📻': 'radio', '🪱': 'shop',
     '🌫': 'latte', '🍦': 'whipped', '🥤': 'eggcream', '💪': 'shake',
-    '🚣': 'dock', '🚲': 'alley', '🔨': 'woodshop', '🏋': 'gym',
+    '🌅': 'sunrise', '🚣': 'dock', '🚲': 'alley', '🔨': 'woodshop', '🏋': 'gym',
   };
   const haveEmoji = new Set();
   const EMOJI_RE = new RegExp('(' + Object.keys(EMOJI).join('|') + ')️?', 'gu');
