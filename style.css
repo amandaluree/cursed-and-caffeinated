@@ -504,3 +504,8 @@ b.new, .hunch small, .afterglow small, .bk-fest small, .bk-rules li b { font-siz
 .remember { background: #211332cc; }
 .tag-band { padding-left: 30px; padding-right: 30px; }
 .tag-band small { letter-spacing: .06em; white-space: nowrap; }
+
+/* fade to black: where a romantic scene cuts away */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.story .fade-black { margin: 14px 0; padding: 30px 0; border-radius: 14px; font-size: 25px; color: var(--muted);
+  background: linear-gradient(180deg, transparent, #000 40%, #000 60%, transparent); }

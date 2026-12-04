@@ -94,7 +94,9 @@
     const map = { name: esc(me.name || 'hon'), day: dayOf(S ? S.loop : 1).name };
     return String(text || '').replace(/\{(\w+)\}/g, (m, k) => (k in map ? map[k] : m));
   }
-  const paras = text => fill(text).split(/\n\n+/).map(p => `<p>${p}</p>`).join('');
+  /* a paragraph that is just {fade} is where a scene cuts to black */
+  const FADE = '<div class="fade-black" aria-hidden="true"><span>❦</span></div><p class="sr-only">The scene fades to black.</p>';
+  const paras = text => String(text || '').split(/\n\n+/).map(p => p.trim() === '{fade}' ? FADE : `<p>${fill(p)}</p>`).join('');
 
   /* ---------- custom emoji: an emoji in any text becomes art/emoji/<name>.png once that file exists ----------
      Same idea as Kiss Me, Killer's UI icons, but each one is optional: at startup we check which files are
@@ -246,7 +248,7 @@
       const notes = apply(v.give, v.id);
       /* some people have a line for one particular night (greet.night5, say), once you've met them */
       const tonight = !firstMeet && v.greet['night' + S.loop];
-      addCard(v.id, paras(firstMeet ? v.greet.first : (tonight || v.greet.again || v.greet.first)) + notes);
+      addCard(v.id, paras(firstMeet ? v.greet.first : (tonight || (S.seen[v.id] && v.greet.together) || v.greet.again || v.greet.first)) + notes);
     }
   }
   const asksFor = v => v.asks.filter(a => (a.again || !S.asked[v.id + ':' + a.id]) && (a.need || []).every(has));
@@ -257,7 +259,8 @@
   /* the break places: the shop, plus every love interest you've sat with */
   const breakPlaces = () => loves().filter(v => S.met[v.id] && v.place).map(v => v.place).concat(L.SHOP);
   /* her break scene: the highest "at" her hearts reach, whose need you meet */
-  const breakScene = v => v.break.filter(b => b.at <= heartsOf(v) && (b.need || []).every(has)).sort((a, b) => b.at - a.at)[0];
+  /* "after" scenes are for once you've had your moment together */
+  const breakScene = v => v.break.filter(b => b.at <= heartsOf(v) && (!b.after || S.seen[v.id]) && (b.need || []).every(has)).sort((a, b) => b.at - a.at)[0];
   /* can she watch the sunrise with you? returns why not, or '' */
   function notReady(v) {
     if (!S.seen[v.id]) return `You haven't had your moment with ${P(v).her} yet. Spend a break at ${v.place.name} once ${P(v).she} ${P(v).has} 4♥.`;
@@ -291,7 +294,8 @@
       if (S.night.served[v.id]) return render();
       const d = byId(L.DRINKS, el.dataset.id), loved = d.id === v.fav;
       /* her favourite: the first time it's a discovery, after that she's glad you remembered */
-      const r = !loved ? v.other : S.known[v.id] && v.loved.again ? v.loved.again : v.loved;
+      /* once you've had your moment together, she flirts about it */
+      const r = !loved ? v.other : S.known[v.id] && S.seen[v.id] && v.loved.together ? v.loved.together : S.known[v.id] && v.loved.again ? v.loved.again : v.loved;
       S.night.served[v.id] = d.id;
       const notes = apply((r.give || []).concat(r === v.loved ? r.first || [] : []), v.id);
       addCard(v.id, `<div class="you-did">${d.icon} You serve ${v.name} a ${d.name}.</div>` + paras(r.text) + notes);
