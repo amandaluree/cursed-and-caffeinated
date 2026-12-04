@@ -367,3 +367,6 @@ h1 span { font-size: .8em; }
 .fest-pick .mini-hearts { font-size: 12px; letter-spacing: 1px; color: #a77be0; line-height: 1; }
 
 .fest-more { display: flex; flex-direction: column; gap: 10px; margin: 6px 0 16px; }
+
+/* sheet rows keep their full height; the sheet scrolls instead of squeezing them */
+.sheet > * { flex-shrink: 0; }
