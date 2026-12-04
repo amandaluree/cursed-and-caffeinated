@@ -572,8 +572,8 @@
           <p class="kicker">${f.icon} Tonight only</p>
           <h3>${f.name}</h3>
           <p>${f.desc} Who do you take? <small>A festival is worth an extra ♥.</small></p>
-          <div class="places">${loves().filter(v => S.met[v.id]).map(v => `<button class="place sunrise" data-act="fest" data-id="${v.id}" style="--c:${v.color}">
-            ${portrait(v, 'xs')}<span><b>${v.name}</b>${bond(v)}</span></button>`).join('')}</div>
+          <div class="fest-pick">${loves().filter(v => S.met[v.id]).map(v => `<button data-act="fest" data-id="${v.id}" style="--c:${v.color}" aria-label="Take ${v.name}">
+            ${portrait(v, 'xs')}<b>${v.name}</b><span class="mini-hearts" aria-hidden="true">${'♥'.repeat(heartsOf(v))}${'♡'.repeat(maxOf(v) - heartsOf(v))}</span></button>`).join('')}</div>
         </div>
         <h3 class="or-go">Or go somewhere</h3>`)(festival()) : ''}
         <div class="places">${breakPlaces().map(p => {

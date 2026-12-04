@@ -355,3 +355,13 @@ h1 span { font-size: .8em; }
   padding: 12px 14px; line-height: 1.45; margin: 14px 0; transform: rotate(-.6deg); }
 .fest-poster small { display: block; font-family: var(--display); text-transform: uppercase; letter-spacing: .06em; font-size: 15px; color: #a3410c; margin-bottom: 4px; }
 .fest-banner { font-weight: 700; }
+
+/* the festival: a compact grid of everyone you could take */
+.fest-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.fest-pick button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px 8px; min-width: 0;
+  background: var(--panel); border: 2px solid #000; border-bottom: 4px solid var(--c); border-radius: 14px; color: var(--ink); font: inherit; }
+.fest-pick button:active { transform: translate(2px, 2px); }
+.fest-pick .portrait.xs { width: 64px; height: 64px; }
+.fest-pick b { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 16px; letter-spacing: .02em;
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fest-pick .mini-hearts { font-size: 12px; letter-spacing: 1px; color: #a77be0; line-height: 1; }
