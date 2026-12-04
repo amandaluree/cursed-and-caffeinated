@@ -125,7 +125,8 @@ body.hud-on .mute { display: none; }
 .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; }
 .portrait .sigil { font-size: 40px; filter: drop-shadow(0 0 10px var(--c)); }
 .portrait.sm { width: 84px; height: 84px; }
-.portrait.xs { width: 52px; height: 52px; border-radius: 50%; box-shadow: none; } .portrait.xs .sigil { font-size: 24px; }
+/* round portraits get a ring in their own color, so the dark art background stands out from the page */
+.portrait.xs { width: 52px; height: 52px; border-radius: 50%; border-color: var(--c); box-shadow: 0 0 0 2px #000, 0 0 10px color-mix(in srgb, var(--c) 45%, transparent); } .portrait.xs .sigil { font-size: 24px; }
 
 /* the counter */
 .visitor-head { display: flex; gap: 14px; align-items: center; }
@@ -259,7 +260,7 @@ img.emo { height: 1.2em; width: auto; vertical-align: -.25em; }
 .look-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
 .look { padding: 4px; border-radius: 50%; border: 3px solid transparent; background: none; aspect-ratio: 1; display: grid; place-items: center; }
 .look .portrait.xs { width: 100%; height: 100%; }
-.look.on { border-color: var(--slime); box-shadow: 0 0 12px #b7f52b88; }
+.look.on { border-color: var(--slime); box-shadow: 0 0 14px #b7f52b; }
 .btn:disabled { opacity: .45; }
 .you-card { border-color: var(--c); }
 .you-card small { display: block; font-size: 13px; }
