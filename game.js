@@ -1,4 +1,4 @@
-/* Last Call: game engine and screens. All the writing is in data.js.
+/* Last Call, Lesbians: game engine and screens. All the writing is in data.js.
    Built on the Kiss Me, Killer engine: the same toast queue, card stack, bottom sheets, paint() router,
    swipe handling, music toggle and native bridge. */
 (() => {
@@ -277,7 +277,7 @@
         <div class="title-art" aria-hidden="true"><div class="moon"></div><div class="tower"><i></i></div><div class="fog"></div></div>
         <div class="title-inner">
           <p class="kicker">✦ Reader beware ✦</p>
-          <h1>Last<br><span>Call</span></h1>
+          <h1>Last Call,<br><span>Lesbians</span></h1>
           <p class="sub">Rules for Sapphic Monsters</p>
           <p class="tag">One night. Five monsters.<br>It keeps happening.</p>
           <div class="stack">

@@ -1,4 +1,4 @@
-# Last Call
+# Last Call, Lesbians
 
 *One night. Five monsters. It keeps happening.*
 
@@ -30,7 +30,7 @@ To test in a browser: `node scripts/serve.mjs`, then open http://localhost:5174 
 
 1. `npm install`, then `npx cap add ios` (and `npx cap add android`) to create the native projects.
 2. Put a 1024×1024 icon at `resources/icon.png`, then run `npm run icons`.
-3. In App Store Connect, create the app with bundle id `com.lastcall.app` (or the final name), and paste its Apple ID into `codemagic.yaml`.
+3. In App Store Connect, create the app named **Last Call, Lesbians** with bundle id `com.lastcalllesbians.app`, and paste its Apple ID into `codemagic.yaml`. (Under the icon on the home screen it says just "Last Call", from `appName` in `capacitor.config.json`, because iOS cuts long names off.)
 4. Push to a private GitHub repo, connect it in Codemagic (same account and App Store Connect key as Kiss Me, Killer), and run **iOS → TestFlight**.
 
 Age rating: likely **12+**. Romance is suggestive and fades to black; nothing explicit.

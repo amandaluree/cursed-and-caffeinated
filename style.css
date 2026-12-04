@@ -1,4 +1,4 @@
-/* Last Call: book-fair horror paperback. Slime green, bruise purple, pumpkin orange, old-paper cream.
+/* Last Call, Lesbians: book-fair horror paperback. Slime green, bruise purple, pumpkin orange, old-paper cream.
    iOS ships Avenir Next Condensed and American Typewriter, so no font files are needed. */
 :root {
   --ink: #f2ecf7; --muted: #b9a9c9; --bg: #140a20; --panel: #1f1230; --panel2: #2c1942;
@@ -66,7 +66,7 @@ b.new { color: var(--pumpkin); text-transform: uppercase; font-size: 11px; lette
   animation: drift 14s ease-in-out infinite alternate; }
 @keyframes drift { from { transform: translateX(-4%); } to { transform: translateX(4%); } }
 .title-inner { position: relative; padding: 0 26px calc(32px + var(--safe-bot)); text-align: center; }
-h1 { font-size: 84px; line-height: .82; text-transform: uppercase; color: var(--slime); letter-spacing: -.01em;
+h1 { font-size: min(72px, 15vw); line-height: .86; text-transform: uppercase; color: var(--slime); letter-spacing: -.01em;
   text-shadow: 3px 3px 0 #000, 6px 6px 0 var(--purple), 0 0 40px #9be34a66; transform: rotate(-3deg); }
 h1 span { display: inline-block; color: var(--pumpkin); text-shadow: 3px 3px 0 #000, 6px 6px 0 var(--purple), 0 0 40px #ff8a2a66; position: relative; }
 /* slime drips off the title */

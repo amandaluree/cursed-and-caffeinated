@@ -1,4 +1,4 @@
-/* Last Call: the score. Played live with Web Audio (the same synth as Kiss Me, Killer), so there are no
+/* Last Call, Lesbians: the score. Played live with Web Audio (the same synth as Kiss Me, Killer), so there are no
    files and no licence to worry about. Three pieces, crossfaded as the screen changes:
    - main:     the café after dark. Lazy minor-seventh jazz chords, a soft heartbeat-free pulse, a music-box tune.
    - midnight: the clock strikes thirteen. Low grinding chords and a bell on every bar.

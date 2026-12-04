@@ -1,7 +1,7 @@
-# Cloud builds for Last Call (codemagic.io), same setup as Kiss Me, Killer and Swoonfolk.
+# Cloud builds for Last Call, Lesbians (codemagic.io), same setup as Kiss Me, Killer and Swoonfolk.
 # No Mac needed: Codemagic builds iOS on its Macs and uploads to TestFlight.
 # Before the first build:
-#   1. Create the app in App Store Connect with bundle id com.lastcall.app (change it here, in
+#   1. Create the app in App Store Connect with bundle id com.lastcalllesbians.app (change it here, in
 #      capacitor.config.json and in the Xcode project if the final name changes).
 #   2. Paste its Apple ID (App Store Connect -> App Information -> Apple ID) into APP_STORE_APPLE_ID below.
 
@@ -15,7 +15,7 @@ workflows:
       xcode: latest
       ios_signing:
         distribution_type: app_store
-        bundle_identifier: com.lastcall.app
+        bundle_identifier: com.lastcalllesbians.app
       vars:
         APP_STORE_APPLE_ID: 0000000000   # TODO: the new app's Apple ID from App Store Connect
     scripts:
