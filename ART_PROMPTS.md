@@ -13,9 +13,17 @@ Start each new ChatGPT chat by pasting this, before any prompt below:
 >
 > **The people:** they're women and nonbinary people of every kind: Black, Latina, Asian, South Asian, Indigenous, white; butch, femme, masc, soft; fat, muscular, older; trans and cis. Each one is a real person first, with a real skin tone, and the monster part is just a few features (horns, wings, fins, feathers, stitches, tusks). Always keep their skin tones exactly as I describe them.
 >
-> **The art style, every time:** simple flat illustration, like a bold sticker or a kids' book cover. Thick black outlines. Flat colors, no shading or texture. Very few details: no jewelry, no patterns, no tiny props. Plain solid background. Palette: deep night purple, slime green, pumpkin orange and cream, plus each character's one signature color. Never any text, letters, logos or signs in the image. Flirty is fine; explicit is not, and everyone is fully clothed.
+> **The art style, every time:** an indie dating-sim look. The characters are attractive grown-ups with mature faces and natural proportions, never kids' cartoons or caricatures. Bold black outlines, flat colors, no shading or texture. Very few details: no jewelry, no patterns, no tiny props. Plain solid background. Never any text, letters, logos or signs in the image. Flirty is fine; explicit is not, and everyone is fully clothed.
+>
+> **The palette:** Midnight #211332 (backgrounds), Haunted purple #7136B5, Slime green #B7F52B, Pumpkin orange #FF792B, Cream #F3E6CF, plus black for outlines and each character's one signature color. Skin tones are natural and never take on the palette colors.
 >
 > I'll send one image request at a time. Keep every image in this same style so they all match.
+
+## Styles, by what you're making
+
+- **Portraits** (love interests, side characters, player looks): indie dating sim, with bold outlines and the palette.
+- **Custom emoji and icons:** neon monster stickers.
+- **Title screen and app icon:** a touch of retro pulp horror.
 
 ## The look: keep it basic
 
@@ -78,18 +86,18 @@ Mabel, Roz, Hollis, Amira and Mo (and their places and drinks) can wait until th
 ## 1. App icon
 
 **`resources/icon.png`**
-> A simple flat app icon: one coffee mug in cream with a thick black outline, with a single curl of slime-green steam rising out of it in the shape of a heart. Solid deep purple background filling the whole square. Flat colors, bold shapes, no texture, no text. Square image.
+> A simple flat app icon: one coffee mug in cream with a thick black outline, with a single curl of slime-green steam rising out of it in the shape of a heart. Solid Haunted purple background (#7136B5) filling the whole square, steam in Slime green (#B7F52B). A touch of retro pulp horror paperback: heavy black ink, punchy shapes. Flat colors, no texture, no text. Square image.
 
 ## 2. Title screen
 
 **`art/title.jpg`**
-> Simple flat illustration of a small-town night scene: a tall clock tower silhouette on the left, a huge pale-yellow full moon behind it, a little café on the right with one warm glowing window, and low fog across the bottom. Only black, deep purple, slime green and cream. Thick black outlines, flat shapes, no texture, no people, no text. Leave the bottom half mostly empty fog for the title. Tall vertical image, 2:3.
+> Simple flat illustration of a small-town night scene: a tall clock tower silhouette on the left, a huge pale-yellow full moon behind it, a little café on the right with one warm glowing window, and low fog across the bottom. In the style of a retro pulp horror paperback cover: heavy black ink, dramatic shapes, punchy neon accents. Only black, Midnight purple (#211332), Haunted purple (#7136B5), Slime green (#B7F52B), Pumpkin orange (#FF792B) and cream (#F3E6CF). No people, no text. Leave the bottom half mostly empty fog for the title. Tall vertical image, 2:3.
 
 ## 3. Portraits
 
 Start every portrait chat with this **style line**, then add the character line after it:
 
-> **Style:** Simple flat illustration, head and shoulders, facing the viewer, thick black outlines, flat colors with no texture, limited palette of black, cream and [COLOR], solid dark purple background. No jewelry, no patterns, no text. Square image.
+> **Style:** Indie dating-sim portrait of an attractive adult, head and shoulders, facing the viewer, mature face, natural proportions, bold black outlines, flat colors with no texture, limited palette of black, cream (#F3E6CF) and [COLOR], solid Midnight purple background (#211332). No jewelry, no patterns, no text. Square image.
 
 Then for the expressions, in the same chat (later):
 - **`<name>-smile.jpg`**: "Same character, same style, a big warm smile."
@@ -179,7 +187,7 @@ Players pick one of these on the "Who are you?" screen. They're the barista at T
 
 Start the places chat with this style line, then add each place:
 
-> **Style:** Simple flat illustration of a place at night, thick black outlines, flat colors, no texture, limited palette of black, deep purple, cream and one accent color. No people, no text, no signs. Tall vertical image, 2:3.
+> **Style:** Simple flat illustration of a place at night, thick black outlines, flat colors, no texture, limited palette of black, Midnight purple (#211332), Haunted purple (#7136B5), cream (#F3E6CF) and one accent color. No people, no text, no signs. Tall vertical image, 2:3.
 
 | File | Accent | Place |
 |---|---|---|
@@ -203,7 +211,7 @@ Start the places chat with this style line, then add each place:
 
 Start one chat for all of them with this **style line**:
 
-> **Style:** A single flat sticker-style icon, thick black outline, simple bold shapes, flat colors from this palette only: slime green, purple, pumpkin orange, cream, black. Centered, transparent background, no shadow, no text. Square image.
+> **Style:** A single flat sticker-style icon, thick black outline, simple bold shapes, neon-monster-sticker look, flat colors from this palette only: Slime green #B7F52B, Haunted purple #7136B5, Pumpkin orange #FF792B, Cream #F3E6CF, black. Centered, transparent background, no shadow, no text. Square image.
 
 Then ask for each one on its own line: **"Same style: [what]."** Save each as the filename shown, in `art/emoji/`.
 
