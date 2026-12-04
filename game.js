@@ -13,8 +13,8 @@
   const byId = (list, id) => list.find(x => x.id === id);
   const vis = id => byId(L.VISITORS, id);
   const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
-  /* hearts last all week: up to 5, and 4 to watch the sunrise together */
-  const BOND = { max: 5, needs: 4 };
+  /* hearts last all week: one a night at most, 4 for your moment, all 5 to watch the sunrise together */
+  const BOND = { max: 5, needs: 5 };
   const loves = () => L.VISITORS.filter(v => v.love);
   const heartsOf = v => S.keeps[v.id] || 0;
   const maxOf = () => BOND.max, needsOf = () => BOND.needs;
@@ -109,7 +109,7 @@
   }
 
   /* ---------- a new run, and a new night ---------- */
-  function freshNight() { return { with: null, served: {}, asked: {}, logs: {}, learned: [] }; }
+  function freshNight() { return { with: null, served: {}, asked: {}, logs: {}, learned: [], warmed: {} }; }
   function newRun() {
     S = { v: 3, player: Object.assign({}, player), loop: 1, rules: {}, facts: {}, keeps: {}, known: {}, asked: {}, met: {}, seen: {},
       rulesSeen: 0, screen: 'prologue', page: 0, idx: 0, night: freshNight(), scene: null, ending: null, back: null };
@@ -172,10 +172,12 @@
       } else if (g === 'love+1') {
         const v = by && vis(by);
         if (!v || !v.love) return;
-        if ((S.keeps[v.id] || 0) < maxOf(v)) {
-          S.keeps[v.id] = (S.keeps[v.id] || 0) + 1;
-          notes += `<div class="gain heart">♥ ${v.name} warms to you</div>`;
-        }
+        if ((S.keeps[v.id] || 0) >= maxOf(v)) return;
+        S.night.warmed = S.night.warmed || {};
+        if (S.night.warmed[v.id]) { notes += `<div class="gain heart capped">♡ ${v.name} is already smiling at you tonight. <small>One ♥ a night.</small></div>`; return; }
+        S.night.warmed[v.id] = true;
+        S.keeps[v.id] = (S.keeps[v.id] || 0) + 1;
+        notes += `<div class="gain heart">♥ ${v.name} warms to you</div>`;
       } else if (k === 'known') {
         S.known[x] = true;
       }
@@ -185,7 +187,7 @@
 
   /* the furthest step you've reached wins */
   function hunch() {
-    if (has('fact:blessing')) return `You know how to end this. On your break you'll choose who to watch the sunrise with. They need to have had their moment with you (a break at their place, once they're warm enough) and ${BOND.needs}♥. Before midnight on Friday.`;
+    if (has('fact:blessing')) return `You know how to end this. On your break you'll choose who to watch the sunrise with. They need to have had their moment with you (a break at their place at 4♥) and all ${BOND.needs}♥. Before midnight on Friday.`;
     if (has('fact:agathaSpell')) return `You found the hourglass. Tell Agatha.`;
     if (has('fact:agathaNervous')) return `Agatha is hiding something. Spend your break at her shop.`;
     if (has('fact:kayLock')) return `Kay built a vault lock on the bait shop's back room, and she can open it. Spend your break at Agatha's shop.`;
@@ -220,7 +222,7 @@
   const breakScene = v => v.break.filter(b => b.at <= heartsOf(v) && (b.need || []).every(has)).sort((a, b) => b.at - a.at)[0];
   /* can she watch the sunrise with you? returns why not, or '' */
   function notReady(v) {
-    if (!S.seen[v.id]) return `You haven't had your moment with ${P(v).her} yet. Spend a break at ${v.place.name} when ${P(v).she}'re warmer to you.`.replace("she're", "she's");
+    if (!S.seen[v.id]) return `You haven't had your moment with ${P(v).her} yet. Spend a break at ${v.place.name} once ${P(v).she} ${P(v).has} 4♥.`;
     const n = heartsOf(v), need = needsOf(v);
     const p = P(v);
     if (n < need) return `${p.She} need${p.s} ${need}♥ (${p.she} ${p.has} ${n}).`;

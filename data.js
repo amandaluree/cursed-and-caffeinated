@@ -14,12 +14,13 @@
      'known:x'   you remember x's favourite drink (shown with a ♥ on the menu after that)
    loved.again is used instead of loved once you already know her favourite (a shorter "you remembered" moment).
    greet.first is the first time you ever sit with someone; greet.again is every time after that.
-   Everything you learn, and every heart, lasts the whole week.
+   Everything you learn, and every heart, lasts the whole week. Someone can only warm to you by one heart a night,
+   however many nice things happen, so a romance takes most of the week.
 
    Each hour, two or three regulars come in. You sit with one of them.
    A love interest (love: true) has a place for your 11 PM break. Her break scenes go up with her hearts:
    the one used is the highest "at" you've reached (and whose need you meet). The one marked beat: true is
-   "your moment". You need it, and 4♥, before she'll watch the sunrise with you. */
+   "your moment" (at 4♥). You need it, and all 5♥, before she'll watch the sunrise with you. */
 window.LC = (() => {
   const LC = {};
 
@@ -162,7 +163,7 @@ There are no other baristas.`,
       break: [
         { at: 0, title: `The Stash`, give: ['love+1'],
           text: `Pip's alley is behind the post office: one dumpster, one fire escape, one bike named Gloria. An alley cat is asleep on the seat. "That's also Gloria," Pip says. "Gloria's a good name."\n\nA blue tarp covers something lumpy in the corner. When you look at it, she steps in front of it. "That's nothing. Don't worry about it. Want a churro? I have nine."\n\nYou eat churros on the fire escape while she tells you about her fastest delivery ever (four minutes, ice chips, a werewolf in labor). When the clock starts grinding toward midnight she's still talking, and you're still listening.` },
-        { at: 3, beat: true, title: `Everything Shiny`, give: ['love+1'],
+        { at: 4, beat: true, title: `Everything Shiny`, give: ['love+1'],
           text: `This time Pip pulls the tarp off herself.\n\nUnderneath: shiny things. Bottle caps. Spoons. A doorknob. A bowling trophy from a league that broke up in 1971. "One from every place I was happy," she says. "Eleven towns. It's not much."\n\nShe digs through the pile and holds out a bottle cap, bent into a ring. "This one's from tonight. From the café. Is that weird? That's weird."\n\nIt's not weird. You put it on. She kisses you like she's in a hurry, and then again like she isn't.` },
       ],
       ending: { title: `Nine Minutes or It's Free`, kicker: `The Harpy Ending`,
@@ -191,7 +192,7 @@ There are no other baristas.`,
       break: [
         { at: 0, title: `Honest Work`, give: ['love+1'],
           text: `Ruthie's woodshop smells like cedar and machine oil. The radio's on low: Nova's show, sad songs for monsters.\n\nShe hands you a sheet of sandpaper without asking if you want it. "With the grain, doll."\n\nThere are two chairs on the bench, half built. "Who are they for?" you ask.\n\n"Haven't decided." She doesn't look up. You sand until your arms ache and the clock across the square starts grinding toward midnight, and it's the most peaceful hour you've had in Fogbottom.` },
-        { at: 3, beat: true, title: `Built to Measure`, give: ['love+1'],
+        { at: 4, beat: true, title: `Built to Measure`, give: ['love+1'],
           text: `The chairs are finished. Ruthie pulls one out for you. You sit, and it fits you exactly, like it was measured.\n\n"It was," Ruthie says. "Eyeballed you at the counter."\n\nOn the wall above the bench: photographs. The march in '79, a young Ruthie in flannel holding one end of a banner. A woman with a big laugh in the next one. "Frances," Ruthie says. "Twenty-two years. Gone nine."\n\nShe sits down in the other chair. "I'm old-fashioned, so I'll say it plain. I'd like to court you. Properly."\n\nYou say yes. She kisses your knuckles like it's a promise.` },
       ],
       ending: { title: `Built to Last`, kicker: `The Golem Ending`,
@@ -223,7 +224,7 @@ From Bea, that's practically a hug.`,
       break: [
         { at: 0, title: 'Two Hundred Stairs', give: ['fact:beaDawn', 'love+1'],
           text: 'You climb the clock tower on your break. Bea is on the ledge, wings half-open against the wind, watching the town.\n\n"You\'re the {newbie} from the café." She doesn\'t look at you. "Nobody comes up here."\n\nYou sit with her anyway. Below, every window in Fogbottom glows. She points out who lives where, and who\'s feuding with whom, and which chimney has a family of bats she\'s named after presidents. It\'s nice. It\'s really nice.\n\nThen the gears above you start to grind toward midnight.' },
-        { at: 3, need: ['rule:watched'], beat: true, title: 'Don\'t Blink', give: ['prove:watched', 'love+1'],
+        { at: 4, need: ['rule:watched'], beat: true, title: 'Don\'t Blink', give: ['prove:watched', 'love+1'],
           text: 'Bea is waiting on the ledge, very still. A statue. A dare.\n\nYou watch her. She doesn\'t move. You watch her harder. Nothing. You remember what Marigold said, and you turn away to look at the town.\n\nOne second.\n\nWhen you turn back she\'s right beside you, close enough that you can feel the cold coming off her stone and the warmth underneath it. "Told you," she says, very low.\n\nYou don\'t look away again for a long time. She doesn\'t seem to mind.' },
       ],
       ending: { title: 'Sunrise, Finally', kicker: 'The Gargoyle Ending',
@@ -256,7 +257,7 @@ She is looking directly at you.`,
       break: [
         { at: 0, title: `After Hours`, give: ['love+1'],
           text: `The library is all tall shelves and one green lamp. Mabel gives you the tour in a whisper, even though nobody else is there. She knows the number of every shelf. She apologizes to a door when she bumps it.\n\nIn the stacks she reads to you from a book about moths, very seriously, and stops every page to tell you a fact that isn't in it.\n\nWhen the clock across the square starts to grind, she looks surprised. "Oh. I talked the whole time. Sorry." She doesn't look sorry. She looks happy.` },
-        { at: 3, beat: true, title: `One Light Left`, give: ['love+1'],
+        { at: 4, beat: true, title: `One Light Left`, give: ['love+1'],
           text: `Mabel walks through the library turning off the lamps, one by one, until only the one over your table is on.\n\n"So I can find you," she says. Then she hears it and goes pink to the tips of her antennae. "That's not a metaphor. Well. It is now."\n\nShe sits down across from you, then gets up and sits next to you instead. When she kisses you, her antennae brush your forehead, soft as dust. "Sorry," she whispers. "I'm not sorry. I'm practicing not saying sorry."` },
       ],
       ending: { title: `Overdue`, kicker: `The Mothwoman Ending`,
@@ -285,7 +286,7 @@ She is looking directly at you.`,
       break: [
         { at: 0, title: `Form Check`, give: ['love+1'],
           text: `Under the Bridge is a gym built, literally, under the old stone bridge: chalk dust, iron plates, a mural of a troll flexing that Tala swears isn't her.\n\nShe watches you deadlift exactly once, tuts, and fixes your back with two fingers. Then she sits you down on a bench and hands you a banana.\n\n"When did you last eat a real meal?" You honestly don't know. She does not like that.\n\n"Who takes care of you?" she asks, which is a strange question from someone who just made you deadlift. You're still thinking about it when the clock across town starts to grind.` },
-        { at: 3, beat: true, title: `Spot Me`, give: ['love+1'],
+        { at: 4, beat: true, title: `Spot Me`, give: ['love+1'],
           text: `She closed early. The lights are low and Nova's show is on the radio.\n\nTala lies down on the mat and puts her head in your lap like she's been waiting all week to do it. "Five minutes," she says.\n\nShe's asleep in four.\n\nYou sit very still and play with her hair. When she wakes up she looks up at you, mortified, already apologizing, and you kiss her before she can finish.\n\nIt's like being held by a mountain that's decided to be gentle.` },
       ],
       ending: { title: `I've Got You`, kicker: `The Troll Ending`,
@@ -343,7 +344,7 @@ It is not a common name. She checks her watch three times before she finishes he
       break: [
         { at: 0, title: `Fifteen Minutes`, give: ['love+1'],
           text: `The roof of St. Agnes is one bench, a lot of wind, and the whole valley below. Gia is on the bench with her eyes closed. "Fifteen minutes," she says, without opening them. "Then somebody's going to be on fire."\n\nShe notices the burn on your hand from the espresso machine before you do. She takes your wrist, turns it to the light, and wraps it in gauze from her pocket, quick and careful.\n\nWhen she's done, she doesn't let go right away. Neither of you mentions it.` },
-        { at: 3, beat: true, title: `The Screwdriver`, give: ['love+1'],
+        { at: 4, beat: true, title: `The Screwdriver`, give: ['love+1'],
           text: `Gia's arm is acting up: a stuck joint, a finger that won't close. She's trying to fix it one-handed on the bench, swearing quietly in Italian.\n\nThen she stops, and holds the tiny screwdriver out to you.\n\n"Quarter turn. Clockwise. Gently." You do it. The finger closes. She looks at her hand, then at you, for a long time.\n\n"I've never let anyone hold the screwdriver," she says, and kisses you like it's the first thing all night she hasn't had to think about.` },
       ],
       ending: { title: `Off Shift`, kicker: `The Stitched Woman Ending`,
@@ -372,7 +373,7 @@ It is not a common name. She checks her watch three times before she finishes he
       break: [
         { at: 0, title: `Tune-Up`, give: ['love+1'],
           text: `The garage smells like motor oil and cold brew. Nova's show is on the radio. Kay has your bike up on the bench, and she's fixing the tire she told you about, and the brakes, and something called a derailleur you didn't know was broken.\n\nYou hand her wrenches. She tells you what each one is for. You'll forget. You don't care.\n\n"There," she says, spinning the wheel. "Good as new, buddy." She claps you on the shoulder. Her hand stays there a second longer than a buddy's would.` },
-        { at: 3, beat: true, title: `The Center of the Maze`, give: ['love+1', 'prove:maze'],
+        { at: 4, beat: true, title: `The Center of the Maze`, give: ['love+1', 'prove:maze'],
           text: `Kay takes you to the hedge maze behind the library. It's dark, and she doesn't need a flashlight. She doesn't even slow down at the turns. "Minotaur," she says, when you ask. "It's the one thing."\n\nAt the center there's a bench. Just big enough for two.\n\nYou sit. She sits. You kiss her, because somebody has to. Kay goes very still.\n\n"Oh," she says. "<em>Oh.</em> Was that a date? Have we been dating?" She thinks about it. "We've been dating for like a week, haven't we."` },
       ],
       ending: { title: `The Center of the Maze`, kicker: `The Minotaur Ending`,
@@ -404,7 +405,7 @@ It is not a common name. She checks her watch three times before she finishes he
           text: 'The KWAIL booth is a closet full of records and cobwebs at the top of the old hotel. Nova is mid-song, headphones on.\n\nShe sees you through the glass and kills the mic. "Out."\n\nYou don\'t leave. She plays a song called <em>Get Lost</em> and dedicates it to you on air. Then, when she thinks you aren\'t looking, she turns the space heater toward your chair.' },
         { at: 2, title: 'Requests', give: ['love+1'],
           text: 'This time Nova lets you in without a fight. She hands you the request line and a pair of headphones that are mostly tape.\n\nThe dead call in. A drowned sailor wants a sea shanty. A poltergeist wants something "with a beat." You take requests and she plays them, and twice your hands touch over the record crate and neither of you says anything.\n\n"You\'re okay at this," she mutters. From Nova, that\'s practically a sonnet.' },
-        { at: 3, beat: true, title: 'Off the Air', give: ['love+1'],
+        { at: 4, beat: true, title: 'Off the Air', give: ['love+1'],
           text: 'Nova puts on a long record and turns off the ON AIR light.\n\n"Every night this week I\'ve dreaded midnight," she says. "This is the first one I didn\'t want to end." She tucks a strand of hair behind your ear like she\'s been thinking about it for a while.\n\nShe kisses you, quick and cold and a little desperate, like she\'s been thinking about it all week.\n\nThe record skips. Midnight is coming.' },
       ],
       ending: { title: 'Dedicated to You', kicker: 'The Banshee Ending',
@@ -433,7 +434,7 @@ It is not a common name. She checks her watch three times before she finishes he
       break: [
         { at: 0, title: `Rowboats`, give: ['love+1'],
           text: `Morales Boat Rental is a dock, a shack, and eleven rowboats named after Lolly's exes. She rows you out in one named Gloria. "Not <em>that</em> Gloria. A different Gloria. Fogbottom has a lot of Glorias."\n\nThe lake is black glass and fog. She tells you filthy jokes about fish. She laughs at all of them herself, which makes them funnier.\n\nWhen it's time to go back she slips over the side and pushes the boat to the dock from the water, and helps you up onto the pier. She stays in the lake, arms folded on the boards, watching you go.` },
-        { at: 3, beat: true, title: `All the Way Out`, give: ['love+1', 'prove:lake'],
+        { at: 4, beat: true, title: `All the Way Out`, give: ['love+1', 'prove:lake'],
           text: `Tonight Lolly rows you back to the dock, and then, slowly, she stands up.\n\nWater runs off her. She climbs the ladder. She walks up the pier on bare feet, past the shack, past the last post, all the way out of the lake. She has to hold your arm to do it. She's shaking a little.\n\n"Twelve years I haven't come out for anybody," she says. "Don't make a thing of it."\n\nYou make a thing of it. She kisses you at the end of the pier while a bolero plays from the radio in the shack, and she doesn't go back in the water until the clock starts to grind.` },
       ],
       ending: { title: `All the Way Out`, kicker: `The Lake Monster Ending`,
@@ -480,7 +481,7 @@ It is not a common name. She checks her watch three times before she finishes he
       break: [
         { at: 0, title: `Riddles`, give: ['love+1'],
           text: `Amira's penthouse is all velvet, gold and windows. She pours you a drink you can't pronounce and proposes a game: riddles. Loser answers a question, truthfully.\n\nShe wins. She wins again. She asks what you were doing before Fogbottom, and what you're afraid of, and whether you've ever been in love, and she listens to every answer like she's going to buy it.\n\nSomewhere around the fifth riddle, you realize the questions have stopped being about winning.` },
-        { at: 3, beat: true, title: `The Answer`, give: ['love+1'],
+        { at: 4, beat: true, title: `The Answer`, give: ['love+1'],
           text: `Riddles again. This time you win. Then you win again. Then a third time.\n\nAmira sets down her glass. "I let you win," she says. "All three. I've never done that." Her ears are flat with embarrassment. "I wanted to see your face when you won."\n\nYou ask if she liked it. She kisses you instead of answering, slow and certain, like a woman who has had a very long time to decide what she wants.` },
       ],
       ending: { title: `The Answer`, kicker: `The Sphinx Ending`,
@@ -511,7 +512,7 @@ It is not a common name. She checks her watch three times before she finishes he
       break: [
         { at: 0, title: `In the Dark`, give: ['love+1'],
           text: `You sit on the bottom step in the dark. Total dark. You can't see your own hand. You can see two soft lights, a little above you, a polite distance away.\n\nHollis talks. Slowly at first, then more. They tell you every song they've heard through the floorboards since 1890, and which ones the café's customers sing along to, and which ones they sing along to, quietly, when the café is closed.\n\nWhen the clock starts to grind, the lights blink. "You stayed the whole time," Hollis says, surprised.` },
-        { at: 3, beat: true, title: `Lights On`, give: ['love+1'],
+        { at: 4, beat: true, title: `Lights On`, give: ['love+1'],
           text: `You find the light switch at the bottom of the stairs. "Can I?" you ask.\n\nA long silence. "Okay," Hollis says. "Okay. Yes."\n\nThe bulb comes on. They're tall, and soft at the edges, broad in the shoulders, made of deep indigo dark, with those two gentle eyes. Their hands are pressed over where their mouth would be. They're waiting for you to scream.\n\n"Hi," you say.\n\nHollis laughs, a sound like a cello, and kisses you. It's like being kissed by the night itself, if the night were very shy.` },
       ],
       ending: { title: `Lights On`, kicker: `The Shadow Ending`,
@@ -585,7 +586,7 @@ It is not a common name. She checks her watch three times before she finishes he
     '<b>Serve a drink.</b> Her favourite gets you more. <b>Ask one question</b> per visit. New questions open up as you learn more.',
     '<b>Rules.</b> Fogbottom runs on rules about monsters. Some are true, some are rumors. Your Rules journal stamps each one when you prove it.',
     '<b>Your break, at 11 PM.</b> Spend it with someone you\'ve met, or go somewhere you shouldn\'t.',
-    '<b>Hearts.</b> Everyone remembers you, and every ♥ lasts all week. Win someone to 4♥ and share a moment with her, and she might watch the sunrise with you.',
+    '<b>Hearts.</b> Everyone remembers you, and every ♥ lasts all week. Each person can only warm to you by one ♥ a night, so take your time. At 4♥ a break at her place becomes your moment; win her to 5♥ after that, and she might watch the sunrise with you.',
     'Find out what\'s happening to the gargoyle on the clock tower, and break the curse before Friday\'s midnight.',
   ];
 
