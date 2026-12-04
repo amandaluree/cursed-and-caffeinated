@@ -1,6 +1,6 @@
 /* Cursed & Caffeinated: all the writing. Edit text here; the engine is game.js.
 
-   Tokens: {newbie} = "new girl" / "new kid" (from the player's pronouns), {loop} = tonight's night number.
+   Tokens: {newbie} = "new girl" / "new one" (from the player's pronouns), {loop} = tonight's night number.
    A blank line in a text starts a new paragraph. <em>…</em> makes italic text.
    New prose uses `backtick strings`, so apostrophes and "quotes" need no escaping.
 
@@ -92,7 +92,7 @@ window.LC = (() => {
       id: 'dot', hour: '6 PM', name: 'Dot', full: 'Dorothea "Dot" Ankh', what: 'Mummy · retired · 3,000 years young', color: '#e3c77d', sigil: '🏺', fav: 'chai',
       peek: `Dot is reading the paper at the end of the counter, and very obviously listening to everyone.`,
       greet: {
-        1: 'A woman wrapped head to toe in linen, and a very nice cardigan, slides onto a stool.\n\n"You\'re the new {newbie}! Oh, Fogbottom\'s going to eat you alive. Figuratively. Mostly."\n\nShe leans in. "Now, mummies don\'t gossip, hon. But…"',
+        1: 'A woman wrapped head to toe in linen, and a very nice cardigan, slides onto a stool.\n\n"You\'re the {newbie}! Oh, Fogbottom\'s going to eat you alive. Figuratively. Mostly."\n\nShe leans in. "Now, mummies don\'t gossip, hon. But…"',
         '*': 'Dot settles onto her stool and tugs her cardigan straight. "You look like you\'ve seen a ghost, hon. Which one? Was it Harold? Harold\'s harmless."',
       },
       give: ['rule:gossip'],
@@ -254,7 +254,7 @@ window.LC = (() => {
       greet: {
         1: 'The temperature drops three degrees. A woman with silver hair to her waist and a leather jacket held together by safety pins drifts in. Her boots don\'t quite touch the floor.\n\nShe looks at you for too long. "Huh. New." Black nails drum the counter. "You\'ll be here a while."',
         2: 'Nova drifts in, takes one look at your face, and stops dead.\n\n"Oh, you\'re <em>kidding</em> me." She leans over the counter, eyes narrowed. "You remember. Don\'t you? Great. Fantastic. Four hundred nights alone, and now I\'ve got <em>competition</em>."',
-        '*': 'Nova drifts in and props her elbows on the counter. "Night {loop}, new {newbie}. You look tired. Join the club. We have jackets."',
+        '*': 'Nova drifts in and props her elbows on the counter. "Night {loop}, {newbie}. You look tired. Join the club. We have jackets."',
       },
       loved: { text: 'You slide over an iced hibiscus before she orders. Her eyebrows go up.\n\n"Okay. Okay, that\'s… annoyingly correct." She sips. The ice in her glass frosts over. "Don\'t get cocky. You\'re still competition."', give: ['known:nova'], first: ['love+1'] },
       other: { text: '"Hot drinks make me sneeze, and banshee sneezes break windows." She slides it back. "Learn the menu, rookie."' },
@@ -314,7 +314,7 @@ window.LC = (() => {
       id: 'marigold', hour: '10 PM', name: 'Marigold', full: 'Marigold Bogg', what: 'Swamp creature · gardener · Dot\'s wife', color: '#7cc865', sigil: '🌿', fav: 'matcha',
       peek: `Marigold squelches in with a frog in her hair.`,
       greet: {
-        1: 'Something green and dripping squelches through the door, shakes a fern off her head, and beams at you with far too many teeth.\n\n"You must be the new {newbie}! Has my wife been gossiping? She has. She always does. I\'m Marigold."',
+        1: 'Something green and dripping squelches through the door, shakes a fern off her head, and beams at you with far too many teeth.\n\n"You must be the {newbie}! Has my wife been gossiping? She has. She always does. I\'m Marigold."',
         '*': 'Marigold squelches in, beaming. "Has my wife been gossiping? She has, hasn\'t she."',
       },
       loved: { text: '"Bog matcha!" She hugs the mug. A little frog climbs out of her hair to look.\n\n"Okay, okay, a trade. Here\'s one even Dot doesn\'t know: gargoyles don\'t move while you\'re watching them. Never. So if Bea ever wants to get close to someone, she has to wait for them to look away." She sighs, delighted. "Isn\'t that the most romantic thing you\'ve ever heard?"', give: ['rule:watched', 'known:marigold'] },
