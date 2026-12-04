@@ -721,13 +721,13 @@
         </div>
       </section>`;
       if (sheet === 'drink') {
-        h += `<div class="sheet-back" data-act="closeSheet"></div>
+        h += `<div class="sheet-back" data-act="closeSheet" aria-hidden="true"></div>
           <div class="sheet" role="dialog" aria-modal="true" aria-label="Serve ${v.name} a drink">
             <div class="sheet-head"><h3>What'll it be?</h3><button class="sheet-x" data-act="closeSheet" aria-label="Close">✕</button></div>
             ${L.DRINKS.map(d => `<button class="pick drink" data-act="serve" data-id="${d.id}"><span class="d-icon">${d.icon}</span><span><b>${d.name}</b><small>${d.desc}</small>${S.known[v.id] && v.fav === d.id ? `<em class="fav">♥ ${v.name}'s favourite</em>` : ''}</span></button>`).join('')}
           </div>`;
       } else if (sheet === 'ask') {
-        h += `<div class="sheet-back" data-act="closeSheet"></div>
+        h += `<div class="sheet-back" data-act="closeSheet" aria-hidden="true"></div>
           <div class="sheet" role="dialog" aria-modal="true" aria-label="Ask ${v.name} something">
             <div class="sheet-head"><h3>Ask ${v.name}…</h3><button class="sheet-x" data-act="closeSheet" aria-label="Close">✕</button></div>
             <p class="muted small">You only have time for one.</p>

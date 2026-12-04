@@ -10,8 +10,8 @@
 @font-face { font-family: "Atkinson Hyperlegible"; src: url(fonts/AtkinsonHyperlegible-Regular.ttf); font-weight: 100 500; font-display: swap; }
 @font-face { font-family: "Atkinson Hyperlegible"; src: url(fonts/AtkinsonHyperlegible-Bold.ttf); font-weight: 600 900; font-display: swap; }
 :root {
-  --ink: #f2ecf7; --muted: #b9a9c9; --bg: #35214f; --panel: #211332; --panel2: #2c1942;
-  --slime: #b7f52b; --slime2: #d4ff7a; --purple: #7136b5; --pumpkin: #ff792b; --paper: #f3e6cf; --paper-ink: #2a1c10;
+  --ink: #f2ecf7; --muted: #cbbedb; --bg: #35214f; --panel: #211332; --panel2: #2c1942;
+  --slime: #b7f52b; --slime2: #d4ff7a; --purple: #7136b5; --pumpkin: #ff792b; --pumpkin-ink: #ffab70; --paper: #f3e6cf; --paper-ink: #2a1c10;
   --blood: #d6283c; --true: #2f8f4e; --rumor: #8a3fc0;
   --display: "Luckiest Guy", "Avenir Next Condensed", Impact, sans-serif;
   --body: "Atkinson Hyperlegible", "Avenir Next", "Segoe UI", system-ui, sans-serif;
@@ -30,11 +30,11 @@ a { color: var(--slime); }
 h1, h2, h3 { font-family: var(--display); font-weight: 800; margin: 0; }
 h2 { font-size: 32px; line-height: 1; text-transform: uppercase; letter-spacing: .01em; color: var(--slime);
   text-shadow: 2px 2px 0 #000, 0 0 18px #b7f52b44; }
-h3 { font-size: 16px; text-transform: uppercase; letter-spacing: .2em; color: var(--pumpkin); margin: 20px 0 8px; }
+h3 { font-size: 16px; text-transform: uppercase; letter-spacing: .2em; color: var(--pumpkin-ink); margin: 20px 0 8px; }
 p { margin: 0 0 12px; line-height: 1.55; }
 .muted { color: var(--muted); } .small { font-size: 16px; }
 em { color: var(--slime2); font-style: italic; }
-.kicker { text-transform: uppercase; letter-spacing: .28em; font-size: 14px; color: var(--pumpkin); margin: 0 0 6px; font-weight: 700; }
+.kicker { text-transform: uppercase; letter-spacing: .28em; font-size: 14px; color: var(--pumpkin-ink); margin: 0 0 6px; font-weight: 700; }
 
 .page { padding: calc(18px + var(--safe-top)) 18px 18px; display: flex; flex-direction: column; gap: 10px; }
 .hud + .page { padding-top: 14px; }
@@ -50,7 +50,7 @@ em { color: var(--slime2); font-style: italic; }
 .btn:disabled { opacity: .5; }
 .btn small { display: block; font-size: 16px; color: var(--muted); margin-top: 2px; }
 .btn.act { text-align: left; border-left: 5px solid var(--c, var(--slime)); }
-b.new { color: var(--pumpkin); text-transform: uppercase; font-size: 13px; letter-spacing: .12em; }
+b.new { color: var(--pumpkin-ink); text-transform: uppercase; font-size: 13px; letter-spacing: .12em; }
 
 /* toast */
 .toast { position: absolute; z-index: 30; left: 50%; top: calc(12px + var(--safe-top)); transform: translate(-50%, -150%);
@@ -116,7 +116,7 @@ h1 span::after { content: ""; position: absolute; left: 12%; right: 20%; bottom:
 .hud .when { display: flex; flex-direction: column; align-items: center; line-height: 1; background: var(--purple); border: 2px solid #000; border-radius: 10px; padding: 4px 10px; box-shadow: 2px 2px 0 #000; }
 .hud .when small { font-size: 12px; text-transform: uppercase; letter-spacing: .14em; }
 .hud .when b { font-family: var(--display); font-size: 25px; }
-.hud .clock { flex: 1; font-family: var(--display); font-weight: 800; font-size: 28px; color: var(--pumpkin); text-transform: uppercase; }
+.hud .clock { flex: 1; font-family: var(--display); font-weight: 800; font-size: 28px; color: var(--pumpkin-ink); text-transform: uppercase; }
 .music-btn { width: 44px; height: 44px; border-radius: 50%; border: 2px solid #ffffff22; background: var(--panel); display: grid; place-items: center; }
 .rules-btn { position: relative; display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 12px;
   background: var(--paper); color: var(--paper-ink); border: 2px solid #000; box-shadow: 2px 2px 0 #000; font-family: var(--display); font-weight: 800; text-transform: uppercase; }
@@ -150,7 +150,7 @@ body.hud-on .mute { display: none; }
 .line { background: var(--panel); border: 2px solid #000; border-left: 5px solid var(--c, var(--slime)); border-radius: 14px; padding: 14px 16px;
   font-size: 20px; line-height: 1.55; box-shadow: 4px 4px 0 #000; }
 .line p:last-child { margin-bottom: 0; }
-.you-did, .you-said { font-family: var(--type); font-size: 16px; color: var(--pumpkin); margin-bottom: 10px; }
+.you-did, .you-said { font-family: var(--type); font-size: 16px; color: var(--pumpkin-ink); margin-bottom: 10px; }
 .card-tag { display: block; color: var(--muted); font-size: 14px; text-transform: uppercase; letter-spacing: .14em; margin-bottom: 6px; }
 .card-stack { position: relative; }
 .card-stack .card { position: relative; z-index: 2; margin: 0; }
@@ -280,7 +280,7 @@ img.emo { height: 1.2em; width: auto; vertical-align: -.25em; }
 
 /* the week: Friday the 13th glows pumpkin in the top bar, and the finale warns it's the last chance */
 .hud .when.last { background: var(--pumpkin); color: #000; }
-.finale .last-chance { margin: 16px 0 0; text-align: center; font-family: var(--display); color: var(--pumpkin); font-size: 21px; text-transform: uppercase; letter-spacing: .04em; }
+.finale .last-chance { margin: 16px 0 0; text-align: center; font-family: var(--display); color: var(--pumpkin-ink); font-size: 21px; text-transform: uppercase; letter-spacing: .04em; }
 .ending.stone .thirteen { margin: 8px 0 4px; }
 
 /* the name tag on "Who are you?": a cream café badge you write your name on */
@@ -325,7 +325,7 @@ button.person { width: 100%; text-align: left; color: inherit; font: inherit; }
 .prof-notes li.locked { background: none; border: 2px dashed #ffffff33; color: var(--muted); font-size: 16px; }
 .prof-fav { margin: 0; font-size: 20px; }
 .prof-time li { line-height: 1.45; }
-.prof-time li.sun { color: var(--pumpkin); }
+.prof-time li.sun { color: var(--pumpkin-ink); }
 
 /* the big title drips */
 h1 { font-family: var(--spooky); letter-spacing: .02em; }
@@ -347,7 +347,7 @@ h1 span { font-size: .8em; }
 /* town festivals */
 .fest-card { background: linear-gradient(160deg, #4a2a6e, var(--panel)); border: 2px solid #000; border-radius: 18px; padding: 14px 14px 16px;
   box-shadow: 4px 4px 0 var(--pumpkin), 0 0 26px #ff792b33; margin: 6px 0 4px; }
-.fest-card h3 { margin: 2px 0 6px; color: var(--pumpkin); }
+.fest-card h3 { margin: 2px 0 6px; color: var(--pumpkin-ink); }
 .fest-card > p { margin: 0 0 12px; line-height: 1.45; }
 .fest-card > p small { display: block; color: var(--slime2); font-size: 15px; margin-top: 4px; }
 .or-go { margin-top: 18px; }
@@ -403,7 +403,7 @@ h1 span { font-size: .8em; }
 .cal-ahead { list-style: none; margin: 0; padding: 4px 16px 14px; display: flex; flex-direction: column; gap: 4px; font-size: 15px; line-height: 1.35; }
 .diary { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .diary li { background: var(--panel); border: 2px solid #000; border-radius: 12px; padding: 10px 12px; }
-.diary .d-day { display: block; font-family: var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--pumpkin); font-size: 15px; }
+.diary .d-day { display: block; font-family: var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--pumpkin-ink); font-size: 15px; }
 .diary .d-faces { display: flex; gap: 4px; margin: 6px 0; }
 .diary p { margin: 0; line-height: 1.45; }
 .portrait.xxs { width: 34px; height: 34px; border-width: 2px; } .portrait.xxs .sigil { font-size: 16px; }
@@ -439,7 +439,7 @@ h1 span { font-size: .8em; }
 .bk-person ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .bk-person li { font-size: 14px; line-height: 1.3; padding: 6px 8px; border-radius: 8px; border: 2px dashed #ffffff22; color: var(--muted); }
 .bk-person li.got { border: 2px solid #000; background: var(--panel2); color: var(--ink); font-weight: 600; }
-.bk-person li.sun { color: var(--pumpkin); }
+.bk-person li.sun { color: var(--pumpkin-ink); }
 .bk-fests { display: flex; flex-direction: column; gap: 10px; }
 .bk-fest { display: flex; gap: 12px; align-items: flex-start; background: var(--panel); border: 2px dashed #ffffff22; border-radius: 14px; padding: 10px 12px; color: var(--muted); }
 .bk-fest.got { border: 2px solid #000; color: var(--ink); box-shadow: 3px 3px 0 var(--pumpkin); }
@@ -475,3 +475,32 @@ h1 span { font-size: .8em; }
 .shelf .cover { flex: none; min-width: 0; }
 .shelf .cover img { width: 100%; height: auto; aspect-ratio: 5 / 8; }
 .shelf .cover.no-art span { height: auto; aspect-ratio: 5 / 8; }
+
+/* accessibility pass: readable sizes, contrast on the lighter purple, focus rings, calmer motion */
+.hud .when small, .tag-band small, .cal-top small { font-size: 14px; }
+.cal-days small { font-size: 13px; letter-spacing: .02em; }
+b.new, .hunch small, .afterglow small, .bk-fest small, .bk-rules li b { font-size: 14px; }
+.fest-pick .mini-hearts { font-size: 14px; color: #c6a4f2; }
+.music-btn { flex: none; }
+.shelf-link { padding: 12px 4px; }
+/* a character's own colour, lifted toward white so it reads on every purple */
+.visitor-head .who small, .pick-who small, .bk-who small, .profile-head h2 { color: color-mix(in srgb, var(--c) 62%, #fff); }
+.gain.heart { color: #ffb0c0; }
+.gain.stamp.rumor, .learned .stamped.rumor { color: #d9b0ff; }
+.cal-days li.past { opacity: .7; }
+.place.locked { opacity: .78; filter: saturate(.45); }
+.tag-band { background: #b3261e; color: #fff; }
+.tag-band b { color: #fff; }
+/* keyboard and switch-control users can see where they are */
+:focus-visible { outline: 3px solid var(--slime); outline-offset: 3px; }
+.btn.primary:focus-visible, .hud .when.on:focus-visible { outline-color: #fff; }
+.field input:focus-visible, .tag-name:focus-visible, .tag-own:focus-visible { outline: 3px solid var(--slime); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+.thirteen { color: #ff5a6c; -webkit-text-stroke: 2px #000; paint-order: stroke fill; }
+.rule-card .unproven { color: #665646; }
+.cal-days small { font-size: 14px; letter-spacing: 0; }
+.remember { background: #211332cc; }
+.tag-band { padding-left: 30px; padding-right: 30px; }
+.tag-band small { letter-spacing: .06em; white-space: nowrap; }
