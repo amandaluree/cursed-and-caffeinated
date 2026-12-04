@@ -43,6 +43,8 @@ window.LC = (() => {
     { id: 'p6', color: '#e3c77d', sigil: '🕯️' },
     { id: 'p7', color: '#3fb6a8', sigil: '🍂' },
     { id: 'p8', color: '#c87a4a', sigil: '🔮' },
+    { id: 'p9', color: '#f2e33b', sigil: '🎸' },
+    { id: 'p10', color: '#e0453a', sigil: '🎩' },
   ];
 
   LC.PROLOGUE = [
