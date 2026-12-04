@@ -1,12 +1,21 @@
 /* Cursed & Caffeinated: book-fair horror paperback. Palette (the same as ART_PROMPTS.md):
    Midnight #211332, Haunted #7136B5, Slime #B7F52B, Pumpkin #FF792B, Cream #F3E6CF.
-   iOS ships Avenir Next Condensed and American Typewriter, so no font files are needed. */
+   Fonts (free, SIL Open Font License / Apache, files in fonts/): Luckiest Guy for headings, Atkinson Hyperlegible for
+   reading, Creepster only for the big title and the midnight XIII. American Typewriter ships with iOS. */
+/* the one-weight display fonts cover every weight, so the browser never fakes a bold */
+@font-face { font-family: "Luckiest Guy"; src: url(fonts/LuckiestGuy-Regular.ttf); font-weight: 100 900; font-display: swap; }
+/* Luckiest Guy has no accented letters (ñ, é…), so those come from Lilita One, a close match */
+@font-face { font-family: "Luckiest Guy"; src: url(fonts/LilitaOne-Regular.ttf); font-weight: 100 900; font-display: swap; unicode-range: U+00C0-00FF, U+0100-017F; }
+@font-face { font-family: "Creepster"; src: url(fonts/Creepster-Regular.ttf); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url(fonts/AtkinsonHyperlegible-Regular.ttf); font-weight: 100 500; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url(fonts/AtkinsonHyperlegible-Bold.ttf); font-weight: 600 900; font-display: swap; }
 :root {
   --ink: #f2ecf7; --muted: #b9a9c9; --bg: #35214f; --panel: #211332; --panel2: #2c1942;
   --slime: #b7f52b; --slime2: #d4ff7a; --purple: #7136b5; --pumpkin: #ff792b; --paper: #f3e6cf; --paper-ink: #2a1c10;
   --blood: #d6283c; --true: #2f8f4e; --rumor: #8a3fc0;
-  --display: "Avenir Next Condensed", "Arial Narrow", "Roboto Condensed", Impact, sans-serif;
-  --body: "Avenir Next", "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+  --display: "Luckiest Guy", "Avenir Next Condensed", Impact, sans-serif;
+  --body: "Atkinson Hyperlegible", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --spooky: "Creepster", "Luckiest Guy", Impact, sans-serif;
   --type: "American Typewriter", "Courier New", monospace;
   --safe-top: env(safe-area-inset-top, 0px); --safe-bot: env(safe-area-inset-bottom, 0px);
 }
@@ -189,7 +198,7 @@ body.hud-on .mute { display: none; }
 
 /* scenes, midnight, endings */
 .story { font-size: 18px; line-height: 1.6; }
-.thirteen { font-size: 96px; text-align: center; color: var(--blood); text-shadow: 4px 4px 0 #000, 0 0 40px #d6283c88; margin: 6px 0 4px; }
+.thirteen { font-family: var(--spooky); font-weight: 400; letter-spacing: .04em; font-size: 96px; text-align: center; color: var(--blood); text-shadow: 4px 4px 0 #000, 0 0 40px #d6283c88; margin: 6px 0 4px; }
 .remember { background: #ffffff08; border: 2px solid #ffffff14; border-radius: 14px; padding: 4px 14px 12px; }
 .remember h3 { margin-top: 12px; }
 .learned { list-style: none; padding: 0; margin: 0 0 8px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.4; }
@@ -317,3 +326,9 @@ button.person { width: 100%; text-align: left; color: inherit; font: inherit; }
 .prof-fav { margin: 0; font-size: 17px; }
 .prof-time li { line-height: 1.45; }
 .prof-time li.sun { color: var(--pumpkin); }
+
+/* the big title drips */
+h1 { font-family: var(--spooky); letter-spacing: .02em; }
+h1 span { font-size: .8em; }
+/* Luckiest Guy draws every letter as a capital; uppercase keeps a word with an accent (Quiñones) matching the rest */
+.visitor-head .who b, .person b, .tag-band b, .hud .when b { text-transform: uppercase; }
