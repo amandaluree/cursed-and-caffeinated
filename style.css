@@ -215,3 +215,13 @@ body.hud-on .mute { display: none; }
 .people { display: flex; flex-direction: column; gap: 10px; }
 .person { display: flex; gap: 12px; align-items: center; background: var(--panel); border-radius: 14px; padding: 10px; border: 2px solid #000; }
 .person b { font-family: var(--display); font-size: 20px; }
+
+/* custom emoji (art/emoji/*.png): sized like the emoji they replace */
+img.emo { height: 1.2em; width: auto; vertical-align: -.25em; }
+.bond .h img.emo { height: 1em; vertical-align: -.1em; margin-right: 1px; }
+
+/* place art (art/places/*.jpg): shows once the file exists, a plain color until then */
+.counter { background: linear-gradient(180deg, #140a20f0, #140a20c8 30%, #140a20f5 75%), url(art/places/cafe.jpg) top center / cover no-repeat; min-height: 100%; }
+.place { background-size: cover; background-position: center; }
+.place-hero { width: calc(100% + 36px); margin: -14px -18px 4px; aspect-ratio: 3 / 2; object-fit: cover; object-position: center 30%; display: block;
+  -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }

@@ -40,6 +40,26 @@
   }
   const paras = text => fill(text).split(/\n\n+/).map(p => `<p>${p}</p>`).join('');
 
+  /* ---------- custom emoji: an emoji in any text becomes art/emoji/<name>.png once that file exists ----------
+     Same idea as Kiss Me, Killer's UI icons, but each one is optional: at startup we check which files are
+     there, and anything missing stays a normal emoji. Add new pairs here when you add new emoji to data.js. */
+  const EMOJI = {
+    '☕': 'coffee', '🍫': 'cocoa', '🪦': 'chai', '🧊': 'hibiscus', '🍵': 'matcha',
+    '📜': 'rules', '♥': 'heart', '♡': 'heart-empty', '🔒': 'lock', '💬': 'ask', '🧠': 'memory',
+    '🕰': 'tower', '📻': 'radio', '🪱': 'shop',
+  };
+  const haveEmoji = new Set();
+  const EMOJI_RE = new RegExp('(' + Object.keys(EMOJI).join('|') + ')️?', 'gu');
+  /* only text between tags, never inside an attribute */
+  const iconize = html => !haveEmoji.size ? html : html.replace(/>([^<]+)(?=<)/g, (m, text) => '>' + text.replace(EMOJI_RE, (e, k) =>
+    haveEmoji.has(EMOJI[k]) ? `<img class="emo" src="art/emoji/${EMOJI[k]}.png" alt="${k}">` : e));
+  let redrawSoon = null;
+  Object.values(EMOJI).forEach(name => {
+    const img = new Image();
+    img.onload = () => { haveEmoji.add(name); clearTimeout(redrawSoon); redrawSoon = setTimeout(() => (S ? render() : renderMenu()), 50); };
+    img.src = `art/emoji/${name}.png`;
+  });
+
   /* pop-ups queue, so two things learned from one line both get seen */
   const toasts = [];
   function toast(msg) {
@@ -48,7 +68,7 @@
   }
   function showToast() {
     if (!toasts.length) return;
-    $toast.innerHTML = toasts[0]; $toast.classList.add('show');
+    $toast.innerHTML = iconize('<span>' + toasts[0] + '</span>'); $toast.classList.add('show');
     setTimeout(() => { $toast.classList.remove('show'); setTimeout(() => { toasts.shift(); showToast(); }, 300); }, 2600);
   }
 
@@ -371,7 +391,7 @@
         ${F ? `<div class="hunch final"><small>You know how this ends</small>Bea needs ${BEA_NEEDS}♥ tonight (she has ${S.night.bea}). Nova needs ${NOVA_NEEDS}♥ (she has ${S.nova}). Or wake the whole town.</div>` : ''}
         <div class="places">${L.PLACES.map(p => {
           const open = placeOpen(p);
-          return `<button class="place${open ? '' : ' locked'}${F && open ? ' finale' : ''}" data-act="go" data-id="${p.id}" ${open ? '' : 'disabled'}>
+          return `<button class="place${open ? '' : ' locked'}${F && open ? ' finale' : ''}" data-act="go" data-id="${p.id}" ${open ? '' : 'disabled'} style="background-image:linear-gradient(90deg,#2c1942f2 45%,#2c194299),url(art/places/${p.id}.jpg)">
             <span class="p-icon">${open ? p.icon : '🔒'}</span>
             <span><b>${F && open ? p.finale : p.name}</b><small>${open ? (F ? p.name : p.desc) : p.locked}</small></span>
           </button>`;
@@ -381,6 +401,7 @@
 
     else if (scr === 'scene') {
       h = hud('11 PM') + `<section class="page scene">
+        <img class="place-hero" src="art/places/${S.scene.place}.jpg" alt="" onerror="this.remove()">
         <p class="kicker">✦ ${byId(L.PLACES, S.scene.place).name} ✦</p>
         <h2>${S.scene.title}</h2>
         <div class="story">${S.scene.html}</div>
@@ -455,7 +476,7 @@
       : S.screen === 'ending' ? (S.ending.id === 'friends' ? 'main' : 'love')
       : S.screen === 'scene' && S.scene.place !== 'shop' ? 'love' : 'main';
     Music.mood(mood);
-    $screen.innerHTML = h; $screen.scrollTop = y; drawMute();
+    $screen.innerHTML = iconize(h); $screen.scrollTop = y; drawMute();
     if (revealCard) {
       revealCard = false;
       const c = $screen.querySelector('.card-stack'), hd = $screen.querySelector('.hud');

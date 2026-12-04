@@ -1,0 +1,181 @@
+# Cursed & Caffeinated: art prompts for ChatGPT
+
+Every prompt is complete on its own. Copy it, paste it into ChatGPT, and save the image with the filename shown.
+Drop the finished files in the folder shown and the game uses them automatically. Until a file exists, the game shows its stand-in (an emoji or a plain color).
+
+## The look: keep it basic
+
+ChatGPT is bad at small details, so everything here is **simple on purpose**:
+
+- **Flat illustration, thick black outlines, simple shapes.** No painting, no texture, no shading beyond one flat shadow tone.
+- **Three colors per image:** black, cream, and one signature color.
+- **Plain solid background.** Nothing behind the character.
+- **Head and shoulders only** for people. No hands, no full bodies.
+- **One signature feature per character**, big and obvious. No jewelry, no patterns, no small props.
+- **No text anywhere.** No signs, no logos, no labels.
+
+## Tips
+
+- **One chat per character.** Make the first portrait there, then ask for the smiling and blushing versions in the same chat so the face stays the same.
+- **One chat for all the custom emoji**, so the set matches.
+- If ChatGPT adds detail anyway, reply: **"Simpler. Fewer lines, flat colors, no texture."**
+- If it adds text or a border, reply: **"Remove the text and the border."**
+- If it gives you the wrong shape, reply: **"Make it square"** or **"Make it tall, 2:3."**
+- The look is **flirty, never explicit**: confident, warm, fully clothed. If ChatGPT refuses a prompt, swap "flirty" for "friendly" and try again.
+
+## Sizes and where files go
+
+| What | Shape | Save as |
+|---|---|---|
+| App icon (1) | Square 1024 × 1024 | PNG at `resources/icon.png` |
+| Title screen (1) | Tall 2:3 (1024 × 1536) | `art/title.jpg` |
+| Portraits (11) | Square 1024 × 1024 | `art/regulars/<name>.jpg` |
+| Places (10) | Tall 2:3 (1024 × 1536) | `art/places/<name>.jpg` |
+| Custom emoji (~30) | Square, **transparent background** | `art/emoji/<name>.png` |
+
+ChatGPT's files are big. To shrink them for the app:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\compress-art.ps1 -From "C:\path\to\your\pngs" -To art\regulars
+```
+
+That turns every PNG in the folder into a small JPG (use it for portraits, places and the title). For the emoji, which must keep their transparent background:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\shrink-emoji.ps1 -From "C:\path\to\your\emoji" -To art\emoji
+```
+
+That keeps them as PNGs and shrinks them to 256 × 256.
+
+---
+
+## 1. App icon
+
+**`resources/icon.png`**
+> A simple flat app icon: one coffee mug in cream with a thick black outline, with a single curl of slime-green steam rising out of it in the shape of a heart. Solid deep purple background filling the whole square. Flat colors, bold shapes, no texture, no text. Square image.
+
+## 2. Title screen
+
+**`art/title.jpg`**
+> Simple flat illustration of a small-town night scene: a tall clock tower silhouette on the left, a huge pale-yellow full moon behind it, a little café on the right with one warm glowing window, and low fog across the bottom. Only black, deep purple, slime green and cream. Thick black outlines, flat shapes, no texture, no people, no text. Leave the bottom half mostly empty fog for the title. Tall vertical image, 2:3.
+
+## 3. Portraits
+
+Start every portrait chat with this **style line**, then add the character line after it:
+
+> **Style:** Simple flat illustration, head and shoulders, facing the viewer, thick black outlines, flat colors with no texture, limited palette of black, cream and [COLOR], solid dark purple background. No jewelry, no patterns, no text. Square image.
+
+Then for the expressions, in the same chat (later):
+- **`<name>-smile.jpg`**: "Same character, same style, a big warm smile."
+- **`<name>-blush.jpg`**: "Same character, same style, blushing and looking away."
+
+### The love interests
+
+**`bea.jpg`** · stone blue
+> A big butch gargoyle woman with stone-grey skin, a strong square jaw with one chip in it, short cropped hair, small stone horns, and folded stone wings behind her shoulders. She wears a plain work jacket. Steady, quiet expression.
+
+**`nova.jpg`** · ice cyan
+> A punk banshee woman with very long straight silver hair, pale skin, dark lipstick, and a black leather jacket. A faint cyan glow around her. Smirking, one eyebrow raised.
+
+**`lolly.jpg`** · lake teal
+> A fat, glamorous 56-year-old lake monster woman with teal skin, a long graceful neck, a short silver-streaked bob, and a big open laugh. She wears a simple boat-rental polo shirt.
+
+**`mabel.jpg`** · dusty lavender
+> A shy mothwoman with two big fuzzy antennae, soft lavender-grey skin, large round dark eyes, and a fluffy collar of moth fur. She wears a plain cardigan. Shy little smile, looking slightly to the side.
+
+**`roz.jpg`** · electric yellow
+> A tired, handsome woman doctor in her forties, built from stitched-together parts: a few simple stitch lines on her face and neck, one blue eye and one brown eye, dark hair in a messy bun. She wears simple scrubs, and one shoulder shows a sleek metal prosthetic arm. Dry, unimpressed expression.
+
+**`pip.jpg`** · hot pink
+> A joyful young harpy woman with bright pink feathers instead of hair, sticking up wildly, big grin, freckles. She wears a bike courier's jacket with the collar popped. Full of energy.
+
+**`hollis.jpg`** · midnight indigo
+> A tall, soft, shadowy figure made of deep indigo darkness, with no visible features except two round glowing cream eyes and the outline of broad shoulders. Gentle and a little shy, not scary.
+
+**`odessa.jpg`** · gold
+> An elegant sphinx woman with gold-brown skin, lion ears, a thick lion-like mane of dark hair, sharp gold eye makeup, and a high-collared black blouse. Cool, amused, in charge.
+
+### Side characters
+
+**`dot.jpg`** · linen gold
+> A friendly mummy woman wrapped in cream linen bandages with two warm eyes peeking out, wearing a cozy knitted cardigan. Delighted, gossipy expression.
+
+**`marigold.jpg`** · swamp green
+> A cheerful green swamp-creature woman with a big toothy smile, a fern sprouting from the top of her head, and one small frog sitting in her hair.
+
+**`agatha.jpg`** · violet
+> A small, frazzled witch in her seventies with wild grey hair under a pointed hat, round glasses, and a plain fishing vest. Worried smile.
+
+---
+
+## 4. Places
+
+Start the places chat with this style line, then add each place:
+
+> **Style:** Simple flat illustration of a place at night, thick black outlines, flat colors, no texture, limited palette of black, deep purple, cream and one accent color. No people, no text, no signs. Tall vertical image, 2:3.
+
+| File | Accent | Place |
+|---|---|---|
+| **`cafe.jpg`** | warm orange | A cozy little café counter at night: an espresso machine, a few mugs, a big window with fog outside. |
+| **`tower.jpg`** | stone blue | The top ledge of a clock tower at night, a big round clock face, the town's lights far below. |
+| **`radio.jpg`** | ice cyan | A tiny radio booth: a microphone, a stack of records, an "on air" light (just a glowing red lamp, no words). |
+| **`shop.jpg`** | violet | The back room of a bait shop with a tall hourglass in the middle, its sand glowing. |
+| **`dock.jpg`** | lake teal | A wooden dock on a misty lake under the moon, one rowboat tied up. |
+| **`library.jpg`** | dusty lavender | Tall library shelves at night lit by one small lamp. |
+| **`roof.jpg`** | electric yellow | A hospital rooftop at night with one bench and the town below. |
+| **`alley.jpg`** | hot pink | A narrow brick alley with a bicycle leaning on the wall and fairy lights. |
+| **`stairs.jpg`** | midnight indigo | The dark space under a wooden staircase, one mug on the bottom step. |
+| **`penthouse.jpg`** | gold | A grand penthouse window looking over the town, one velvet armchair. |
+
+---
+
+## 5. Custom emoji
+
+Start one chat for all of them with this **style line**:
+
+> **Style:** A single flat sticker-style icon, thick black outline, simple bold shapes, flat colors from this palette only: slime green, purple, pumpkin orange, cream, black. Centered, transparent background, no shadow, no text. Square image.
+
+Then ask for each one on its own line: **"Same style: [what]."** Save each as the filename shown, in `art/emoji/`.
+
+### Drinks
+
+| File | What | Replaces |
+|---|---|---|
+| `coffee.png` | a plain mug of black coffee with steam | ☕ |
+| `cocoa.png` | a mug of hot cocoa with three marshmallows | 🍫 |
+| `chai.png` | a mug of chai with a tiny tombstone-shaped cookie on the rim | 🪦 |
+| `hibiscus.png` | a tall glass of bright red iced tea with ice cubes | 🧊 |
+| `matcha.png` | a green mug of matcha with a tiny frog peeking over the rim | 🍵 |
+| `latte.png` | a latte with fog curling off the top | (Lolly's drink) |
+| `lavender.png` | a glass of milk with a sprig of lavender | (Mabel's drink) |
+| `espresso.png` | a tiny espresso cup with a lightning bolt of steam | (Roz's drink) |
+| `whipped.png` | a ridiculous drink piled with whipped cream and a cherry | (Pip's drink) |
+| `pourover.png` | a glass pour-over coffee maker | (Odessa's drink) |
+
+### Game icons
+
+| File | What | Replaces |
+|---|---|---|
+| `rules.png` | a rolled paper scroll tied with a green ribbon | 📜 |
+| `heart.png` | a chunky pink heart | ♥ |
+| `heart-empty.png` | the same heart, outline only, empty inside | ♡ |
+| `lock.png` | a small padlock | 🔒 |
+| `ask.png` | a speech bubble | 💬 |
+| `memory.png` | a little brain with a sparkle | 🧠 |
+| `serve.png` | a coffee cup on a saucer, seen from the side | (the Serve button) |
+| `stamp-true.png` | a round rubber-stamp mark that is just a big green check mark | (later) |
+| `stamp-rumor.png` | a round rubber-stamp mark that is just a big purple question mark | (later) |
+
+### Places
+
+| File | What | Replaces |
+|---|---|---|
+| `tower.png` | a clock tower | 🕰️ |
+| `radio.png` | an old-fashioned radio | 📻 |
+| `shop.png` | a little worm in a bucket | 🪱 |
+| `dock.png` | a rowboat | (Lolly's place) |
+| `library.png` | a stack of three books | (Mabel's place) |
+| `roof.png` | a medical cross | (Roz's place) |
+| `alley.png` | a bicycle | (Pip's place) |
+| `stairs.png` | two glowing eyes in the dark | (Hollis's place) |
+| `penthouse.png` | a tall building with one lit window at the top | (Odessa's place) |

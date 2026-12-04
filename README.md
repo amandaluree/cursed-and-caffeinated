@@ -22,7 +22,10 @@ A sapphic monster time-loop mystery for iPhone (and Android), in the spirit of t
 | `style.css` | The look: slime green, bruise purple, pumpkin orange, paperback cream. |
 | `music.js` | Live Web Audio score: café, midnight, love. Same synth as Kiss Me, Killer, new songs. |
 | `native.js` | Phone bridge (haptics, status bar). |
-| `art/` | Drop art in here and it appears: `art/title.jpg`, `art/regulars/<id>.jpg` (dot, bea, agatha, nova, marigold). Emoji stand in until then. |
+| `CAST.md` | The cast bible: all eight love interests, the side characters, the schedule and the midnight mystery. |
+| `ART_PROMPTS.md` | Copy-paste ChatGPT prompts for every image: app icon, title, portraits, places and custom emoji. |
+| `art/` | Drop art in here and it appears: `art/title.jpg`, `art/regulars/<name>.jpg`, `art/places/<name>.jpg`, `art/emoji/<name>.png`. Until a file exists the game shows an emoji or a plain color. |
+| `scripts/compress-art.ps1`, `scripts/shrink-emoji.ps1` | Shrink ChatGPT images for the app (JPG for pictures, transparent PNG for emoji). |
 
 To test in a browser: `node scripts/serve.mjs`, then open http://localhost:5174 at phone size. `LCDebug.state()` in the console shows the save.
 
