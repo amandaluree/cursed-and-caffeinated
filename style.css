@@ -370,3 +370,44 @@ h1 span { font-size: .8em; }
 
 /* sheet rows keep their full height; the sheet scrolls instead of squeezing them */
 .sheet > * { flex-shrink: 0; }
+
+/* you: tap the day in the corner */
+.hud .when { color: inherit; font: inherit; cursor: pointer; }
+.hud .when b { font-family: var(--display); }
+.hud .when.on { background: var(--slime); color: #12200a; }
+.me-head { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.me-head .portrait.lg { margin-bottom: -4px; z-index: 2; }
+.me-tag { width: min(320px, 100%); }
+.me-tag .tag-name { border-bottom: 0; margin-bottom: 0; overflow-wrap: anywhere; }
+.me-pr { margin: 0 0 12px; text-align: center; font-weight: 700; color: var(--purple); letter-spacing: .06em; }
+.calendar { margin: 22px 0 6px; background: var(--paper); color: var(--paper-ink); border: 3px solid #000; border-radius: 14px; box-shadow: 5px 5px 0 var(--pumpkin); overflow: hidden; }
+.cal-top { position: relative; background: #b3261e; color: var(--paper); border-bottom: 3px solid #000; padding: 16px 12px 8px; text-align: center; line-height: 1; }
+.cal-top b { display: block; font-family: var(--display); font-weight: 400; font-size: 34px; text-transform: uppercase; text-shadow: 2px 2px 0 #000; letter-spacing: .04em; }
+.cal-top small { display: block; margin-top: 4px; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; }
+.cal-top .ring { position: absolute; top: -8px; width: 10px; height: 22px; border-radius: 6px; background: #ccc; border: 2px solid #000; }
+.cal-top .ring:first-child { left: 26%; } .cal-top .ring:nth-child(2) { right: 26%; }
+.cal-days { list-style: none; margin: 0; padding: 10px 8px 4px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cal-days li { position: relative; display: flex; flex-direction: column; align-items: center; padding: 6px 0 4px; border-radius: 8px; border: 2px solid #2a1c1022; min-height: 74px; }
+.cal-days small { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.cal-days b { font-family: var(--display); font-weight: 400; font-size: 26px; line-height: 1.05; }
+.cal-mark { font-size: 15px; line-height: 1; min-height: 16px; }
+.cal-mark .emo { width: 16px; height: 16px; }
+.cal-days li.past { opacity: .55; }
+.cal-days li.past::after { content: "✕"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 46px; color: #b3261e; font-weight: 700; line-height: 1; }
+.cal-days li.today { border: 3px solid var(--purple); background: #7136b522; box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--purple); }
+.cal-days li.doom { background: #b3261e22; border-color: #b3261e; color: #8a1a14; }
+.cal-left { display: flex; align-items: center; gap: 12px; margin: 8px 12px 4px; padding: 10px 12px; border-top: 2px dashed #2a1c1044; }
+.cal-left b { font-family: var(--display); font-weight: 400; font-size: 54px; line-height: .9; color: #b3261e; }
+.cal-left span { line-height: 1.35; font-size: 16px; }
+.cal-left.last b { font-size: 30px; text-transform: uppercase; }
+.cal-ahead { list-style: none; margin: 0; padding: 4px 16px 14px; display: flex; flex-direction: column; gap: 4px; font-size: 15px; line-height: 1.35; }
+.diary { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.diary li { background: var(--panel); border: 2px solid #000; border-radius: 12px; padding: 10px 12px; }
+.diary .d-day { display: block; font-family: var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--pumpkin); font-size: 15px; }
+.diary .d-faces { display: flex; gap: 4px; margin: 6px 0; }
+.diary p { margin: 0; line-height: 1.45; }
+.portrait.xxs { width: 34px; height: 34px; border-width: 2px; } .portrait.xxs .sigil { font-size: 16px; }
+.me-stats { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.me-stats li { background: var(--panel); border: 2px solid #000; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; }
+.me-stats b { font-family: var(--display); font-weight: 400; font-size: 30px; color: var(--slime); line-height: 1; }
+.me-stats small { color: var(--muted); font-size: 14px; }

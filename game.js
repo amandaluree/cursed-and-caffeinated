@@ -144,6 +144,7 @@
     const firstMeet = !S.met[id];
     S.visits = S.visits || {}; S.visits[id] = (S.visits[id] || 0) + 1;
     S.night.with = id; S.met[id] = true; S.screen = 'shift';
+    const day = diaryDay(); if (!day.sat.includes(id)) day.sat.push(id);
     enterVisitor(firstMeet);
   }
   function nextNight() {
@@ -249,6 +250,7 @@
   }
   function sceneThen(sc, extraHtml, place) {
     S.scene = { title: fill(sc.title), html: paras(sc.text) + (extraHtml || ''), place };
+    diaryDay().brk = { place, title: S.scene.title, who: (byPlace(place) || {}).id || (S.night.fested || null) };
     S.screen = 'scene';
   }
   function ending(id) {
@@ -353,6 +355,12 @@
       S.profile = el.dataset.id; S.screen = 'profile'; sheet = null; N.haptic('light'); save(); render();
     },
     profileBack() { S.screen = S.pback || 'shift'; S.pback = null; save(); render(); },
+    /* tap the day in the corner: you, and your week */
+    me() {
+      if (S.screen === 'me') return A.meBack();
+      S.mback = S.screen === 'rules' ? S.back || 'shift' : S.screen; S.screen = 'me'; sheet = null; N.haptic('light'); save(); render(); window.scrollTo(0, 0);
+    },
+    meBack() { S.screen = S.mback || 'shift'; S.mback = null; save(); render(); },
     rules() { if (S.screen !== 'rules') S.back = S.screen; S.screen = 'rules'; S.rulesSeen = ruleCount() + provenCount(); sheet = null; save(); render(); },
     back() { S.screen = S.back || 'shift'; S.back = null; save(); render(); },
     again() { newRun(); S.page = L.PROLOGUE.length; startNight(); save(); render(); },
@@ -384,11 +392,12 @@
     return `<div class="bond" aria-label="${v.name}: ${n} of ${max} hearts"><span class="h">${hearts(n, max)}</span></div>`;
   }
   /* what the clock says on the screen you came from */
-  const timeOf = scr => (scr === 'shift' || scr === 'choose' ? L.HOURS[S.idx] : scr === 'midnight' ? 'Midnight' : '11 PM');
+  const timeOf = scr => (scr === 'shift' || scr === 'choose' ? L.HOURS[S.idx] : scr === 'midnight' ? 'Midnight'
+    : scr === 'me' && S.mback && S.mback !== 'me' ? timeOf(S.mback) : scr === 'rules' && S.back && S.back !== 'rules' ? timeOf(S.back) : '11 PM');
   function hud(time) {
     const n = unseenRules();
     return `<header class="hud">
-      <div class="when${isLastNight() ? ' last' : ''}" aria-label="${dayOf(S.loop).name}"><small>${dayOf(S.loop).short}</small><b>${dayOf(S.loop).date}</b></div>
+      <button class="when${isLastNight() ? ' last' : ''}${S.screen === 'me' ? ' on' : ''}" data-act="me" aria-label="${dayOf(S.loop).name}. Your week"><small>${dayOf(S.loop).short}</small><b>${dayOf(S.loop).date}</b></button>
       <div class="clock">${time}</div>
       <button class="music-btn" data-act="music">${musicIcon()}</button>
       <button class="rules-btn${S.screen === 'rules' ? ' on' : ''}" data-act="rules" ${n ? `aria-label="Rules, ${n} new"` : ''}>📜<span>Rules</span>${n && S.screen !== 'rules' ? `<em class="badge" aria-hidden="true">${n}</em>` : ''}</button>
@@ -417,6 +426,57 @@
       return '';
     }).join('');
     return items ? `<ul class="learned">${items}</ul>` : '<p class="muted">Nothing new tonight. It happens. Try somebody else\'s favourite drink, or a different question.</p>';
+  }
+
+  /* ---------- you: your name tag, the week on a calendar, and a diary of each night ---------- */
+  const FULL_MOON = 5; // Wednesday: Tess comes in as a wolf
+  const diaryDay = () => { S.diary = S.diary || {}; return (S.diary[S.loop] = S.diary[S.loop] || { sat: [], brk: null }); };
+  function mePage() {
+    const p = S.player || player, f = festival(), left = LAST - S.loop + 1;
+    const month = new Date().toLocaleString('en-US', { month: 'long' });
+    const marks = i => [i === FULL_MOON && ['🌕', 'Full moon'], i === L.FESTIVAL_NIGHT && [f.icon, f.name], i === LAST && ['💀', 'The curse comes due at midnight']].filter(Boolean);
+    const cells = L.DAYS.map((d, k) => {
+      const i = k + 1, cls = [i < S.loop && 'past', i === S.loop && 'today', i === LAST && 'doom'].filter(Boolean).join(' ');
+      return `<li class="${cls}" aria-label="${d.name}${i < S.loop ? ', done' : i === S.loop ? ', tonight' : ''}"><small>${d.short}</small><b>${d.date}</b><span class="cal-mark">${marks(i).map(m => m[0]).join('')}</span></li>`;
+    }).join('');
+    const ahead = L.DAYS.map((d, k) => [k + 1, d]).filter(([i]) => i >= S.loop && marks(i).length)
+      .map(([i, d]) => marks(i).map(([ic, t]) => `<li>${ic} <b>${d.short} ${d.date}${i === S.loop ? ' (tonight)' : ''}:</b> ${t}</li>`).join('')).join('');
+    const diary = Object.keys(S.diary || {}).map(Number).filter(i => i <= S.loop).sort((a, b) => a - b).map(i => {
+      const day = S.diary[i], d = dayOf(i), brk = day.brk, bw = brk && brk.who && vis(brk.who);
+      const where = !brk ? (i === S.loop ? 'Your break is still ahead.' : 'No break.')
+        : brk.place === f.id ? `${f.name}${bw ? `, with ${bw.name}` : ''}`
+        : `${brk.title} · ${placeOf(brk.place).name}`;
+      return `<li><small class="d-day">${d.short} ${d.date}${i === S.loop ? ' · tonight' : ''}</small>
+        <div class="d-faces">${day.sat.map(id => vis(id)).filter(Boolean).map(v => portrait(v, 'xxs')).join('')}</div>
+        <p>${day.sat.length ? `You sat with ${day.sat.map(id => shownName(vis(id))).join(', ')}.` : 'You haven\'t sat with anyone yet.'}<br><span class="muted">🌙 ${where}</span></p></li>`;
+    }).join('');
+    const nRules = ruleCount(), nProven = provenCount(), nMet = loves().filter(v => S.met[v.id]).length;
+    return `<section class="page me">
+      <div class="me-head">
+        ${me(null, 'lg')}
+        <div class="name-tag me-tag">
+          <div class="tag-band"><small>The Last Drop · Night Staff</small><b>Hello</b><span>my name is</span></div>
+          <p class="tag-name">${esc(p.name || 'hon')}</p>
+          <p class="me-pr">${esc(myPronouns(p))}</p>
+        </div>
+      </div>
+      <div class="calendar">
+        <div class="cal-top"><span class="ring"></span><span class="ring"></span><b>${month}</b><small>${L.TOWN} · ${L.CAFE}</small></div>
+        <ol class="cal-days">${cells}</ol>
+        <div class="cal-left${isLastNight() ? ' last' : ''}">${isLastNight() ? `<b>Last night</b><span>The curse comes due at midnight.</span>` : `<b>${left}</b><span>nights left, counting tonight.<br>The curse comes due at midnight on Friday the 13th.</span>`}</div>
+        ${ahead ? `<ul class="cal-ahead">${ahead}</ul>` : ''}
+      </div>
+      <h3>Your week so far</h3>
+      <ul class="diary">${diary || '<li><p class="muted">Nothing yet. Go sit with someone.</p></li>'}</ul>
+      <h3>Your notes</h3>
+      <ul class="me-stats">
+        <li><b>${nRules}</b><small>rules heard</small></li>
+        <li><b>${nProven}</b><small>proven</small></li>
+        <li><b>${nMet}</b><small>love interests met</small></li>
+        <li><b>${endingsFound()}/${loves().filter(v => v.ending).length + 1}</b><small>endings found</small></li>
+      </ul>
+      <button class="btn" data-act="meBack">← Back</button>
+    </section>`;
   }
 
   /* ---------- profiles: everything you know about someone, filling in as you go ---------- */
@@ -677,6 +737,10 @@
         ${facts.length ? `<h3>What you know</h3><ul class="learned">${facts.map(f => `<li>🧠 ${L.FACTS[f]}</li>`).join('')}</ul>` : ''}
         <button class="btn" data-act="back">← Back to work</button>
       </section>`;
+    }
+
+    else if (scr === 'me') {
+      h = hud(timeOf('me')) + mePage();
     }
 
     else if (scr === 'profile') {
