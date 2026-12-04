@@ -3,27 +3,16 @@
 Every prompt is complete on its own. Copy it, paste it into ChatGPT, and save the image with the filename shown.
 Drop the finished files in the folder shown and the game uses them automatically. Until a file exists, the game shows its stand-in (an emoji or a plain color).
 
-## Paste this first: the vibe brief
+## Paste this first: the creative brief
 
-Start each new ChatGPT chat by pasting this, before any prompt below:
-
-> I'm making art for a phone game called **Cursed & Caffeinated: A Sapphic Monster Dating Sim**. You play the night-shift barista at The Last Drop, a tiny café in a foggy little town called Fogbottom, where every regular is a monster: a gargoyle night guard, a banshee radio DJ, a harpy bike courier, a lake monster who runs the boat rental, a golem carpenter, a troll who owns the gym. It's Friday the 13th, and at midnight the clock strikes thirteen and the night starts over.
->
-> **The vibe:** 90s kids' horror paperbacks and school book fairs, but for grown-ups. Spooky-cozy, not scary. Think glow-in-the-dark slime, a full moon over a clock tower, fog, a warm café window at night. Funny, flirty and warm. The monsters are the love interests: they're charming, confident and kind, never gross or frightening.
->
-> **The people:** they're women and nonbinary people of every kind: Black, Latina, Asian, South Asian, Indigenous, white; butch, femme, masc, soft; fat, muscular, older; trans and cis. Each one is a real person first, with a real skin tone, and the monster part is just a few features (horns, wings, fins, feathers, stitches, tusks). Always keep their skin tones exactly as I describe them.
->
-> **The art style, every time:** an indie dating-sim look. The characters are attractive grown-ups with mature faces and natural proportions, never kids' cartoons or caricatures. Bold black outlines, flat colors, no shading or texture. Very few details: no jewelry, no patterns, no tiny props. Plain solid background. Never any text, letters, logos or signs in the image. Flirty is fine; explicit is not, and everyone is fully clothed.
->
-> **The palette:** Midnight #211332 (backgrounds), Haunted purple #7136B5, Slime green #B7F52B, Pumpkin orange #FF792B, Cream #F3E6CF, plus black for outlines and each character's one signature color. Skin tones are natural and never take on the palette colors.
->
-> I'll send one image request at a time. Keep every image in this same style so they all match.
+Start each new ChatGPT chat by pasting all of **[CREATIVE_BRIEF.md](CREATIVE_BRIEF.md)**, then send the prompts below one at a time. If ChatGPT starts drifting, paste the "Short version" from the end of the brief.
 
 ## Styles, by what you're making
 
 - **Portraits** (love interests, side characters, player looks): indie dating sim, with bold outlines and the palette.
 - **Custom emoji and icons:** neon monster stickers.
-- **Title screen and app icon:** a touch of retro pulp horror.
+- **Places:** retro pulp horror comic, kept to a few big shapes, no people, dark fog along the bottom for the game's text.
+- **Title screen and app icon:** the most retro-pulp-horror pieces, like a 90s horror paperback cover.
 
 ## The look: keep it basic
 
@@ -187,7 +176,7 @@ Players pick one of these on the "Who are you?" screen. They're the barista at T
 
 Start the places chat with this style line, then add each place:
 
-> **Style:** Simple flat illustration of a place at night, thick black outlines, flat colors, no texture, limited palette of black, Midnight purple (#211332), Haunted purple (#7136B5), cream (#F3E6CF) and one accent color. No people, no text, no signs. Tall vertical image, 2:3.
+> **Style:** Retro pulp horror comic illustration of a place at night: bold black ink shapes, high contrast, dramatic moonlight, fog, slightly crooked architecture, comic-book energy. Still simple: a few big shapes, no halftone or texture. Palette of black, Midnight purple (#211332), Haunted purple (#7136B5), cream (#F3E6CF) and one accent color. Main subject in the upper middle; the bottom third fades into dark fog. No people, no text, no signs. Tall vertical image, 2:3.
 
 | File | Accent | Place |
 |---|---|---|
