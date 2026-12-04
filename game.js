@@ -44,7 +44,7 @@
   /* {newbie}, {loop}; a blank line starts a new paragraph */
   function fill(text) {
     const pr = (S && S.player ? S.player : player).pr;
-    const map = { newbie: pr === 'nb' ? 'new one' : 'new girl', loop: S ? S.loop : 1 };
+    const map = { newbie: pr === 'nb' ? 'new face' : 'new girl', loop: S ? S.loop : 1 };
     return String(text || '').replace(/\{(\w+)\}/g, (m, k) => (k in map ? map[k] : m));
   }
   const paras = text => fill(text).split(/\n\n+/).map(p => `<p>${p}</p>`).join('');
@@ -351,7 +351,7 @@
         </div>
       </section>`;
     } else if (menuScreen === 'you') {
-      const PR = { f: ['She / her', 'The regulars will call you "the new girl".'], nb: ['They / them', 'The regulars will call you "the new one".'] };
+      const PR = { f: ['She / her', 'The regulars will call you "the new girl".'], nb: ['They / them', 'The regulars will call you "the new face".'] };
       h = `<section class="page you">
         <p class="kicker">Before your first shift</p>
         <h2>Who are you?</h2>

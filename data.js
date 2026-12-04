@@ -1,6 +1,6 @@
 /* Cursed & Caffeinated: all the writing. Edit text here; the engine is game.js.
 
-   Tokens: {newbie} = "new girl" / "new one" (from the player's pronouns), {loop} = tonight's night number.
+   Tokens: {newbie} = "new girl" / "new face" (from the player's pronouns), {loop} = tonight's night number.
    A blank line in a text starts a new paragraph. <em>…</em> makes italic text.
    New prose uses `backtick strings`, so apostrophes and "quotes" need no escaping.
 
