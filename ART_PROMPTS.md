@@ -3,6 +3,20 @@
 Every prompt is complete on its own. Copy it, paste it into ChatGPT, and save the image with the filename shown.
 Drop the finished files in the folder shown and the game uses them automatically. Until a file exists, the game shows its stand-in (an emoji or a plain color).
 
+## Paste this first: the vibe brief
+
+Start each new ChatGPT chat by pasting this, before any prompt below:
+
+> I'm making art for a phone game called **Cursed & Caffeinated: A Sapphic Monster Dating Sim**. You play the night-shift barista at The Last Drop, a tiny café in a foggy little town called Fogbottom, where every regular is a monster: a gargoyle night guard, a banshee radio DJ, a harpy bike courier, a lake monster who runs the boat rental, a golem carpenter, a troll who owns the gym. It's Friday the 13th, and at midnight the clock strikes thirteen and the night starts over.
+>
+> **The vibe:** 90s kids' horror paperbacks and school book fairs, but for grown-ups. Spooky-cozy, not scary. Think glow-in-the-dark slime, a full moon over a clock tower, fog, a warm café window at night. Funny, flirty and warm. The monsters are the love interests: they're charming, confident and kind, never gross or frightening.
+>
+> **The people:** they're women and nonbinary people of every kind: Black, Latina, Asian, South Asian, Indigenous, white; butch, femme, masc, soft; fat, muscular, older; trans and cis. Each one is a real person first, with a real skin tone, and the monster part is just a few features (horns, wings, fins, feathers, stitches, tusks). Always keep their skin tones exactly as I describe them.
+>
+> **The art style, every time:** simple flat illustration, like a bold sticker or a kids' book cover. Thick black outlines. Flat colors, no shading or texture. Very few details: no jewelry, no patterns, no tiny props. Plain solid background. Palette: deep night purple, slime green, pumpkin orange and cream, plus each character's one signature color. Never any text, letters, logos or signs in the image. Flirty is fine; explicit is not, and everyone is fully clothed.
+>
+> I'll send one image request at a time. Keep every image in this same style so they all match.
+
 ## The look: keep it basic
 
 ChatGPT is bad at small details, so everything here is **simple on purpose**:
