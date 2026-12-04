@@ -7,11 +7,11 @@ A sapphic monster time-loop mystery for iPhone (and Android), in the spirit of t
 ## The game
 
 - You work the night shift at **The Last Drop**, the only café in Fogbottom open after dark. It's Friday the 13th, and at midnight the clock strikes **thirteen** and the night starts over. You remember. Almost nobody else does.
-- **Two or three regulars an hour** (6 to 10 PM). You sit with one: serve her a drink (her favourite gets you more) and ask one question. Side characters: Dot (mummy), Agatha (witch), Marigold (swamp creature). Love interests so far: Bea (gargoyle), Nova (banshee), Pip (harpy), Ruthie (golem), Tala (troll), Lolly (lake monster). Mabel, Roz, Hollis, Amira and Mo are next (see CAST.md).
+- **Two or three regulars an hour** (6 to 10 PM). You sit with one: serve her a drink (her favourite gets you more) and ask one question. Side characters: Dot (mummy), Agatha (witch), Marigold (swamp creature). Love interests: Bea (gargoyle), Nova (banshee), Pip (harpy), Ruthie (golem), Tala (troll), Lolly (lake monster), Mabel (mothwoman), Gia (stitched woman), Kay (minotaur), Amira (sphinx), and Hollis (a shadow), who only turns up once you find the owner's note about the stairs.
 - **Rules.** Monster rules go in your Rules journal, then get stamped **TRUE** or **RUMOR** as you prove them. A "hunch" always says what to try next.
 - **Your break, at 11 PM:** the place of any love interest you've sat with (her scenes go up with her hearts; one of them is "your moment"), or, once you have a reason, Agatha's bait shop.
 - **Hearts.** Most love interests forget you every midnight, so they need 2♥ that night. Nova remembers every loop and needs 4♥.
-- **The finale.** Once Agatha gives you the clock's key, your break becomes the last night: whatever you've learned helps fix the clock, then you choose who to watch the sunrise with (anyone you've had your moment with and won over that night) or the whole town. Seven endings so far.
+- **The finale.** Once Agatha gives you the clock's key, your break becomes the last night: whatever you've learned helps fix the clock, then you choose who to watch the sunrise with (anyone you've had your moment with and won over that night) or the whole town. Twelve endings: one for each love interest, plus the whole town.
 
 ## Files
 

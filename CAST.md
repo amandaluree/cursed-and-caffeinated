@@ -8,15 +8,15 @@ The writing guide for everyone in Fogbottom. Eleven love interests, three side c
 
 - **All love interests are adult women** (Hollis is nonbinary and sapphic). Romance is suggestive and fades to black. Nothing explicit.
 - **Real people first, monsters second.** Everyone has a real skin tone and heritage; the monster part is *features* (horns, antennae, wings, a long neck, stitches). Hollis is the only exception: a shadow has no skin.
-- **Every trait is one part of a whole person, never the joke.** Pip is a trans woman *and* the fastest courier in the county. Roz has a prosthetic arm *and* is the best surgeon in three towns. Lolly is fat, fifty-six *and* the most desired woman in the game.
+- **Every trait is one part of a whole person, never the joke.** Pip is a trans woman *and* the fastest courier in the county. Gia has a prosthetic arm *and* is the best surgeon in three towns. Lolly is fat, fifty-six *and* the most desired woman in the game.
 - **Nobody stands in for a whole group alone.** Six women of color, two fat women, three butches with very different energy, a muscle mommy, two older women.
 - **Every love interest has:** a monster **rule** (true or rumor), a **favourite drink**, a **break location**, a **piece of the midnight mystery**, three **heart beats**, and her own **dawn ending**.
 - **Monsters are new to this game.** No werewolves, witches (as love interests), gorgons, mermaids, ghosts, vampires or nine-tails, so the game sits next to the *Rules for Sapphic Monsters* books without repeating them.
-- **Before launch:** get a paid sensitivity read, especially for Bea, Pip, Hollis, Mo, Ruthie and Tala.
+- **Before launch:** get a paid sensitivity read, especially for Bea, Pip, Hollis, Kay, Ruthie and Tala.
 
 ## Who covers what
 
-| | Bea | Nova | Lolly | Mabel | Roz | Pip | Hollis | Amira | Mo | Ruthie | Tala |
+| | Bea | Nova | Lolly | Mabel | Gia | Pip | Hollis | Amira | Kay | Ruthie | Tala |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Heritage | Black American | Irish | Mexican-American | Korean-American | Italian-American | Puerto Rican | (a shadow) | Egyptian | Indian-American | Jewish (Brooklyn) | Filipina-American |
 | Presentation | **butch / stud** | **alt femme** | **femme** | **femme** | **soft butch** | femme | **masc** | **femme** | **butch** | **butch** | **muscle mommy** |
@@ -35,11 +35,11 @@ To break the loop you need the pieces, and each love interest holds one:
 | Nova | She screams for Bea at midnight. She remembers. |
 | Lolly | She's seen Agatha hauling white sand up from the lake beach at dusk, the beach where Bea was cursed. |
 | Mabel | The library's only book on time spells, *The Held Night*, is checked out to A. Pell. Due back: 1926. |
-| Roz | Agatha comes into the ER at 11:40 every night with chest pains. Holding the night is killing her. |
+| Gia | Agatha comes into the ER at 11:40 every night with chest pains. Holding the night is killing her. |
 | Pip | She delivered the hourglass to the bait shop, and kept a shiny brass key from the crate: the clock tower key. |
 | Hollis | Shadows hear everything. Hollis heard the curse spoken in 1926, word for word: it breaks if someone stays with her until dawn. |
 | Amira | She owns the clock tower. Nobody touches it without answering her riddle. |
-| Mo | She built the vault lock on the bait shop's back room. She can open it. |
+| Kay | She built the vault lock on the bait shop's back room. She can open it. |
 | Ruthie | She rebuilt the clock's gears in 1979. She knows how to make it strike twelve. |
 | Tala | The hourglass weighs four hundred pounds. She's the only one in town who can lift it. |
 
@@ -53,7 +53,7 @@ The café is busier now: two or three people come in each hour, and you can only
 |---|---|
 | 6 PM | Dot · Pip · Ruthie |
 | 7 PM | Bea · Mabel · Tala (after closing the gym) |
-| 8 PM | Agatha · Roz (before her shift) · Mo |
+| 8 PM | Agatha · Gia (before her shift) · Kay |
 | 9 PM | Nova · Lolly |
 | 10 PM | Marigold · Amira |
 | Any time | Hollis, under the stairs, once you know to look |
@@ -101,7 +101,7 @@ The café is busier now: two or three people come in each hour, and you can only
 - **Beats:** ♥ she remembers your order before you do · ♥♥ she reads to you in the stacks by lamplight · ♥♥♥ she turns off every light in the library but yours
 - **Ending:** *Overdue.* Sunrise through the library's stained glass; she finally says it first.
 
-### 5. Dr. Rosalind "Roz" Ferrante — the stitched woman
+### 5. Dr. Gia Moretti — the stitched woman
 - **Who:** Italian-American, 40s, "assembled" in 1931 by a scientist who never asked her opinion. Night-shift ER surgeon at St. Agnes. Olive skin with visible stitch lines, one brown eye and one green, dark hair in a messy bun, a **prosthetic forearm she designed and built herself.** **Soft butch.** Dry, exhausted, brilliant, terrible at sitting down.
 - **Color:** electric yellow `#ffd23a` · **Drink:** quad espresso · **Break:** the hospital roof
 - **Rule:** "You can't make a monster love you." **TRUE**, and she knows it better than anyone. Nobody made her into who she is. She chose all of it.
@@ -138,7 +138,7 @@ The café is busier now: two or three people come in each hour, and you can only
 - **Beats:** ♥ you get her water temperature right and she *almost* smiles · ♥♥ a riddle game that turns into a flirting game · ♥♥♥ she lets you win, and then admits she let you win
 - **Ending:** *The Answer.* She gives you the deed to the café and asks you to stay.
 
-### 9. Mohini "Mo" Rao — the minotaur
+### 9. Kavya "Kay" Rao — the minotaur
 - **Who:** Indian-American (her family's Telugu), 34. Runs Rao & Daughter Auto since her dad passed. Brown skin, short curly hair, two small curved horns, a septum ring, forearms like bridge cables. **Fat butch.** Gentle giant, does every favor in town, cannot say a feeling out loud to save her life.
 - **Color:** engine red `#d64545` · **Drink:** cold brew, by the jug · **Break:** her garage, radio on
 - **Rule:** "Minotaurs can't resist a maze." **TRUE.** She built the hedge maze behind the library and redesigns it every spring.

@@ -59,16 +59,14 @@ powershell -ExecutionPolicy Bypass -File scripts\shrink-emoji.ps1 -From "C:\path
 
 That keeps them as PNGs and shrinks them to 256 × 256.
 
-## Start here: what's in the game right now
+## Start here: a good order
 
-Six of the eleven love interests are playable so far. Make these first, and every one shows up in the game the moment you drop it in:
+All eleven love interests are in the game now. Every image shows up the moment you drop it in, so a good order is:
 
 1. **App icon** and **title screen** (sections 1 and 2).
-2. **Portraits:** bea, nova, pip, ruthie, tala, lolly, then dot, agatha, marigold, then the eight player portraits (p1 to p8).
-3. **Places:** cafe, tower, radio, shop, alley, woodshop, gym, dock.
-4. **Emoji:** the first nine drinks (coffee, cocoa, chai, hibiscus, matcha, latte, whipped, eggcream, shake), all the game icons, and the places tower, radio, shop, dock, alley, gym, woodshop.
-
-Mabel, Roz, Hollis, Amira and Mo (and their places and drinks) can wait until they're written into the game.
+2. **Portraits:** the love interests (bea, nova, pip, ruthie, tala, lolly, mabel, gia, hollis, amira, kay), then dot, agatha, marigold, then the eight player portraits (p1 to p8).
+3. **Places:** cafe and shop, then each love interest's place.
+4. **Emoji:** the drinks, the game icons, then the places.
 
 ---
 
@@ -108,7 +106,7 @@ Every prompt names a **real skin tone**. If ChatGPT drifts lighter or changes it
 **`mabel.jpg`** · dusty lavender
 > A shy Korean-American mothwoman with light warm skin, straight black hair in a low ponytail, two big fuzzy lavender antennae, and a fluffy collar of pale moth fur. She wears a plain cardigan. Shy little smile, looking slightly to the side.
 
-**`roz.jpg`** · electric yellow
+**`gia.jpg`** · electric yellow
 > A tired, handsome Italian-American woman doctor in her forties with olive skin, a few simple stitch lines on her face and neck, one brown eye and one green eye, and dark hair in a messy bun. She wears simple scrubs, and one shoulder shows a sleek metal prosthetic arm. Soft butch. Dry, unimpressed expression.
 
 **`pip.jpg`** · hot pink
@@ -120,7 +118,7 @@ Every prompt names a **real skin tone**. If ChatGPT drifts lighter or changes it
 **`amira.jpg`** · gold
 > An elegant Egyptian sphinx woman with deep brown skin, lion ears, a thick dark lion-like mane of hair, sharp gold eye makeup, and a high-collared black blouse. Cool, amused, in charge.
 
-**`mo.jpg`** · engine red
+**`kay.jpg`** · engine red
 > A big, fat, butch Indian-American woman mechanic with brown skin, short curly black hair, two small curved minotaur horns, and strong arms. She wears a plain red work shirt with the sleeves rolled up. Easy, friendly half-smile.
 
 **`ruthie.jpg`** · clay terracotta
@@ -215,10 +213,10 @@ Then ask for each one on its own line: **"Same style: [what]."** Save each as th
 | `matcha.png` | a green mug of matcha with a tiny frog peeking over the rim | 🍵 |
 | `latte.png` | a latte with fog curling off the top | (Lolly's drink) |
 | `lavender.png` | a glass of milk with a sprig of lavender | (Mabel's drink) |
-| `espresso.png` | a tiny espresso cup with a lightning bolt of steam | (Roz's drink) |
+| `espresso.png` | a tiny espresso cup with a lightning bolt of steam | (Gia's drink) |
 | `whipped.png` | a ridiculous drink piled with whipped cream and a cherry | (Pip's drink) |
 | `pourover.png` | a glass pour-over coffee maker | (Amira's drink) |
-| `coldbrew.png` | a big glass jug of cold brew coffee | (Mo's drink) |
+| `coldbrew.png` | a big glass jug of cold brew coffee | (Kay's drink) |
 | `shake.png` | a giant mocha protein shake in a shaker bottle | (Tala's drink) |
 | `eggcream.png` | a tall soda-fountain glass of chocolate egg cream with a straw | (Ruthie's drink) |
 
@@ -246,10 +244,10 @@ Then ask for each one on its own line: **"Same style: [what]."** Save each as th
 | `shop.png` | a little worm in a bucket | 🪱 |
 | `dock.png` | a rowboat | (Lolly's place) |
 | `library.png` | a stack of three books | (Mabel's place) |
-| `roof.png` | a medical cross | (Roz's place) |
+| `roof.png` | a medical cross | (Gia's place) |
 | `alley.png` | a bicycle | (Pip's place) |
 | `stairs.png` | two glowing eyes in the dark | (Hollis's place) |
 | `penthouse.png` | a tall building with one lit window at the top | (Amira's place) |
-| `garage.png` | a wrench | (Mo's place) |
+| `garage.png` | a wrench | (Kay's place) |
 | `gym.png` | a dumbbell | (Tala's place) |
 | `woodshop.png` | a carpenter's hammer | (Ruthie's place) |

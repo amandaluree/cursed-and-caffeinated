@@ -62,6 +62,10 @@ window.LC = (() => {
     { id: 'whipped', name: 'Whipped Cream Tower', icon: '🍦', desc: `Technically a latte. Mostly whipped cream and sprinkles.` },
     { id: 'eggcream', name: 'Egg Cream', icon: '🥤', desc: `Milk, seltzer, chocolate syrup. No egg. No cream. Brooklyn.` },
     { id: 'shake', name: 'Mocha Protein Shake', icon: '💪', desc: `Triple shot, two scoops, shaken hard.` },
+    { id: 'lavender', name: 'Honey Lavender Milk', icon: '🪻', desc: `Warm milk, honey, a pinch of lavender. Stirred exactly eight times.` },
+    { id: 'espresso', name: 'Quad Espresso', icon: '⚡', desc: `Four shots in the smallest cup you own. Medically correct.` },
+    { id: 'pourover', name: 'Pour-Over', icon: '⚗️', desc: `Single origin, water at exactly 96°C. Somebody will check.` },
+    { id: 'coldbrew', name: 'Cold Brew by the Jug', icon: '🫙', desc: `Steeped overnight. Served by the jug, not the glass.` },
   ];
 
   /* ---------- the rules: what your journal fills with. truth: 'true' or 'rumor' ---------- */
@@ -77,6 +81,11 @@ window.LC = (() => {
     golem: { text: `A golem obeys whoever wrote the word on her brow.`, truth: 'rumor', proof: `Ruthie wrote her own, in 1977.` },
     toll: { text: `Trolls always charge a toll.`, truth: 'true', proof: `Tala's toll is one true thing. She finally told you hers.` },
     lake: { text: `Lake monsters never come all the way out of the water.`, truth: 'rumor', proof: `Lolly walked all the way out. For you.` },
+    moth: { text: `Moths can't resist a light.`, truth: 'true', proof: `Mabel's been circling the café's porch light for three weeks. It's not the pastries.` },
+    stitched: { text: `You can't make a monster love you.`, truth: 'true', proof: `Gia's maker tried. She left, and built her own arm.` },
+    maze: { text: `Minotaurs can't resist a maze.`, truth: 'true', proof: `Kay walked the hedge maze in the dark without slowing down once.` },
+    riddle: { text: `Never answer a sphinx's riddle wrong.`, truth: 'true', proof: `The last man who did was in 1951. Amira hasn't spoken to him since.` },
+    stairs: { text: `Don't look for the thing under the stairs.`, truth: 'rumor', proof: `You looked. It's lonely, not dangerous. Their name is Hollis.` },
     dawn: { text: 'A curse breaks if someone stays with her until dawn.', truth: 'true', proof: 'The sun came up. She was still there.' },
   };
 
@@ -95,6 +104,11 @@ window.LC = (() => {
     pipKey: `Pip delivered a humming crate to Agatha's shop. A little brass key fell out, and Pip kept it.`,
     ruthieGears: `Ruthie rebuilt the clock tower's gears in 1979. She swears they can't strike thirteen on their own.`,
     talaLift: `Tala carried something huge and humming into Agatha's back room. Four hundred pounds.`,
+    mabelBook: `The library's only book on time spells, The Held Night, is checked out to A. Pell. Since 1926.`,
+    giaER: `Every night at 11:40, Agatha comes into the ER with chest pains. Holding the night is wearing her out.`,
+    kayLock: `Kay built a vault lock on the bait shop's back room. She can open it.`,
+    amiraTower: `Amira owns the clock tower. Nobody touches it without answering her riddle.`,
+    hollisCurse: `Hollis heard the curse spoken in 1926: it breaks if someone stays with her until dawn.`,
     lollySand: `Agatha dug her white sand from the beach by the old willow, where Bea was cursed.`,
   };
 
@@ -217,6 +231,35 @@ window.LC = (() => {
         after: 'Every evening at seven, the bell clanks and a gargoyle ducks under the door frame. You have the cocoa ready before she asks.' },
     },
     {
+      id: 'mabel', hour: '7 PM', name: 'Mabel', full: `Mabel Cho`, what: `Mothwoman · night librarian · 29`, color: '#b7a3d9', sigil: '🦋', fav: 'lavender', love: true, bond: 'night',
+      peek: `Mabel is at the window again, pretending to look at the pastry case. She's been circling the porch light.`,
+      greet: {
+        1: `A young woman in a cardigan hovers in the doorway, comes in, goes back out, and comes in again. Two big fuzzy antennae, a soft collar of moth fur, a library lanyard. She takes the stool closest to the lamp.\n\n"Hello. Sorry. I'm Mabel. I'm here for the pastries." She is looking directly at the lamp.\n\n"People say moths can't resist a light," she adds, to nobody. "I don't know who says that."`,
+        '*': `Mabel hovers in the doorway, comes in, goes back out, comes in, and takes the stool closest to the lamp. "Hello. Sorry. I'm here for the pastries."\n\nShe is looking directly at the lamp.`,
+      },
+      give: ['rule:moth'],
+      loved: { text: `Warm milk, one spoon of honey, a pinch of lavender, stirred exactly eight times. Mabel watches every stir, and her antennae go straight up.\n\n"That's exactly it. That's exactly how I make it. Nobody makes it <em>exactly</em>." She holds the mug in both hands and doesn't drink it yet.\n\n"Thank you. I'm going to remember this."`, give: ['love+1', 'known:mabel'] },
+      other: { text: `"Oh. Thank you." She drinks it carefully, the way you eat dinner at someone else's house.\n\n"I usually have honey lavender milk," she says after a while. "Exactly the same every time. Sorry. That's not a complaint. It's information."` },
+      asks: [
+        { id: 'book', label: `Ask what she's been reading`, give: ['fact:mabelBook'],
+          text: `"Nothing, right now. I wanted <em>The Held Night</em>. It's the library's only book on time spells, and it's been checked out since 1926."\n\nHer antennae twitch. "To A. Pell. I've sent forty-one overdue notices." A pause. "That's a lot of notices. I know."` },
+        { id: 'light', again: true, label: `Ask why she always sits by the lamp`, need: ['known:mabel'], give: ['love+1', 'prove:moth'],
+          text: `Mabel goes very pink.\n\n"It's true. The rule. Moths can't resist a light." She looks at the lamp, then at you, then at her milk. "I've been circling the café's porch light for three weeks. I told myself it was the pastries. It's not the pastries."\n\nShe says it plainly, like a fact from a book. "Everyone I've ever liked called me sweet. Then they called me a lot. So now I just say it, and at least I know."` },
+        { id: 'chat', again: true, label: `Ask about the library`,
+          text: `"The Fogbottom Free Library. Open all night, because most of the patrons are nocturnal." She brightens. "Did you know there's a Dewey number for ghosts? 133.1. There's a number for everything."` },
+      ],
+      place: { id: 'library', name: `The Fogbottom Free Library`, icon: '📚', desc: `Open all night. One lamp is on.` },
+      break: [
+        { at: 0, title: `After Hours`, give: ['love+1'],
+          text: `The library is all tall shelves and one green lamp. Mabel gives you the tour in a whisper, even though nobody else is there. She knows the number of every shelf. She apologizes to a door when she bumps it.\n\nIn the stacks she reads to you from a book about moths, very seriously, and stops every page to tell you a fact that isn't in it.\n\nWhen the clock across the square starts to grind, she looks surprised. "Oh. I talked the whole time. Sorry." She doesn't look sorry. She looks happy.` },
+        { at: 2, beat: true, title: `One Light Left`, give: ['love+1'],
+          text: `Mabel walks through the library turning off the lamps, one by one, until only the one over your table is on.\n\n"So I can find you," she says. Then she hears it and goes pink to the tips of her antennae. "That's not a metaphor. Well. It is now."\n\nShe sits down across from you, then gets up and sits next to you instead. When she kisses you, her antennae brush your forehead, soft as dust. "Sorry," she whispers. "I'm not sorry. I'm practicing not saying sorry."` },
+      ],
+      ending: { title: `Overdue`, kicker: `The Mothwoman Ending`,
+        text: `Mabel unlocks the reading room at the top of the library, the one with the big stained-glass window. "It faces east," she says. "I checked. Four times."\n\nYou sit on the floor under it with a blanket and a thermos of honey lavender milk, stirred eight times. The sky goes grey, then pink, and then the sun comes through the glass, and for the first time since you met her, Mabel's wings open all the way. They're huge and dusty lavender, and the colors from the window land on them like paint.\n\nShe says it first, plain as a fact: "I love you. That's not a lot. That's just true."`,
+        after: `<em>The Held Night</em> is finally returned, forty-one notices late. Mabel waives the fine, and saves you the seat by the lamp, every night.` },
+    },
+    {
       id: 'tala', hour: '7 PM', name: 'Tala', full: `Tala Reyes`, what: `Troll · owns the gym Under the Bridge · 38`, color: '#ff7f5c', sigil: '💪', fav: 'shake', love: true, bond: 'night',
       peek: `Tala comes in with a gym bag over one shoulder and a box of donuts under the other arm.`,
       greet: {
@@ -261,11 +304,74 @@ window.LC = (() => {
           text: 'Agatha drops her spoon. Then her watch. Then very nearly the mug.\n\n"Thirteen? Don\'t be silly, dear. Witches don\'t cast spells on Friday the 13th. Terrible luck. Everyone knows that."\n\nNobody asked her about spells.' },
         { id: 'sand', label: 'Ask what all the sand is for', need: ['fact:agathaSand'], give: ['fact:agathaNervous'],
           text: '"Sand? Bait. For sand worms. Very popular." She is sweating. "In the… sand worm… community."' },
+        { id: 'book', label: `Ask about her overdue library book`, need: ['fact:mabelBook'], give: ['rule:witch13', 'fact:agathaNervous'],
+          text: `"<em>The Held Night?</em> Overdue? Me?" Agatha laughs, very high. "Must be another A. Pell. Common name."
+
+It is not a common name. She checks her watch three times before she finishes her coffee.` },
         { id: 'dawn', label: 'Tell her you found the hourglass', need: ['fact:agathaSpell'], give: ['rule:dawn', 'fact:blessing'],
           text: 'Agatha looks at you for a long moment, and all the bustle goes out of her. She sits down.\n\n"Every Friday the 13th, the curse tightens. At midnight tonight she\'d be stone for good. So I stopped midnight. Four hundred times, I\'ve stopped it."\n\nShe wipes her eyes. "The old books say a curse breaks if someone stays with her until dawn. But dawn never comes, does it? Not while I\'m holding the night." She presses a tiny brass key into your hand. "The clock\'s key. If you think you can get her there, dear… do it. I\'m so tired."' },
         { id: 'chat', again: true, label: 'Ask about the bait shop',
           text: '"Bait, tackle, minor hexes. Mostly worms. The hex side\'s a hobby." She pats the pin that says HEXES BY APPOINTMENT. "Retirement is very busy."' },
       ],
+    },
+
+    {
+      id: 'gia', hour: '8 PM', name: 'Gia', full: `Dr. Gia Moretti`, what: `Stitched woman · ER surgeon at St. Agnes`, color: '#ffd23a', sigil: '🩺', fav: 'espresso', love: true, bond: 'night',
+      peek: `Gia is in scrubs, half asleep on her feet, already reaching over the counter for the espresso machine.`,
+      greet: {
+        1: `A woman in scrubs comes in like she's been awake since the Truman administration, which she may have been. Olive skin crossed with neat stitch lines, one brown eye and one green, dark hair in a bun held up with a pen. Her left forearm is sleek matte metal.\n\n"Quad," she says. "Please. Before my shift. I'm Gia. I'm a doctor. I'm going to sit down for four minutes."\n\nShe sits. "People say you can't make a monster love you. People are right. Somebody tried."`,
+        '*': `Gia comes in wearing scrubs, sits down like it's a surgical procedure, and closes her eyes. "Quad. Please. Four minutes."`,
+      },
+      give: ['rule:stitched'],
+      loved: { text: `Four shots, no sugar, in the smallest cup you own. Gia drinks it in one go and opens both eyes, the brown one and the green one.\n\n"Oh, that's correct," she says. "That's medically correct."\n\nThen she falls asleep on the counter. You let her. At 8:04 exactly she wakes up, says "thank you" like she means it, and isn't embarrassed at all.`, give: ['love+1', 'known:gia'] },
+      other: { text: `"Mm." She drinks it. "That's a beverage."\n\nShe looks at the espresso machine with deep longing. "Four shots," she says. "For future reference. In case there's a future."` },
+      asks: [
+        { id: 'er', label: `Ask about her shift`, give: ['fact:giaER'],
+          text: `"Same as every night. Fender-bender at nine. Werewolf with a splinter at ten." She rubs her eyes. "And at 11:40, Agatha Pell. Chest pains. Every single night."\n\nShe frowns. "Her heart's fine on every test. It's just tired. Like she's been holding up something heavy for a very long time." A pause. "You can't hold a thing like that forever. Not at her age."` },
+        { id: 'made', again: true, label: `Ask who made her`, need: ['known:gia'], give: ['love+1', 'prove:stitched'],
+          text: `"A man named Albrecht, 1931. He wanted a wife, so he built one out of parts." She flexes her metal hand. "I wanted a medical degree. I got the degree."\n\n"He kept saying he'd made me, so I had to love him. That's the thing about anyone. You can't make them love you. You can only make them leave." She looks at you. "So I left. And I built this arm myself. Nobody's ever been allowed to hold the screwdriver."` },
+        { id: 'chat', again: true, label: `Ask how long she's been a doctor`,
+          text: `"Since 1958. I've set every bone in this town at least once." She considers. "I've set Pip's wing four times. She doesn't learn."` },
+      ],
+      place: { id: 'roof', name: `St. Agnes Roof`, icon: '🏥', desc: `The hospital roof. One bench. Her break's at eleven too.` },
+      break: [
+        { at: 0, title: `Fifteen Minutes`, give: ['love+1'],
+          text: `The roof of St. Agnes is one bench, a lot of wind, and the whole valley below. Gia is on the bench with her eyes closed. "Fifteen minutes," she says, without opening them. "Then somebody's going to be on fire."\n\nShe notices the burn on your hand from the espresso machine before you do. She takes your wrist, turns it to the light, and wraps it in gauze from her pocket, quick and careful.\n\nWhen she's done, she doesn't let go right away. Neither of you mentions it.` },
+        { at: 2, beat: true, title: `The Screwdriver`, give: ['love+1'],
+          text: `Gia's arm is acting up: a stuck joint, a finger that won't close. She's trying to fix it one-handed on the bench, swearing quietly in Italian.\n\nThen she stops, and holds the tiny screwdriver out to you.\n\n"Quarter turn. Clockwise. Gently." You do it. The finger closes. She looks at her hand, then at you, for a long time.\n\n"I've never let anyone hold the screwdriver," she says, and kisses you like it's the first thing all night she hasn't had to think about.` },
+      ],
+      ending: { title: `Off Shift`, kicker: `The Stitched Woman Ending`,
+        text: `"Agatha's fine, by the way," Gia says, when you find her on the hospital roof. "Her heart stopped hurting at 12:01. Like she put something down."\n\nAt six her pager goes off for shift change. Gia looks at it. Then she turns it off.\n\n"First time in twenty years," she says, "I'm not going back in."\n\nYou watch the sun come up over the valley from her bench. She makes it eleven minutes before she falls asleep on your shoulder. "Wake me if anyone's dying," she mumbles. "Otherwise, don't."`,
+        after: `Gia takes her first vacation since 1958. She spends it in the café's corner booth, asleep, holding your hand.` },
+    },
+    {
+      id: 'kay', hour: '8 PM', name: 'Kay', full: `Kavya "Kay" Rao`, what: `Minotaur · Rao & Daughter Auto · 34`, color: '#d64545', sigil: '🐂', fav: 'coldbrew', love: true, bond: 'night',
+      peek: `Kay comes in wiping grease off her hands, ducking so her horns clear the door.`,
+      greet: {
+        1: `A big woman ducks in so her horns clear the door frame. Brown skin, short curly hair, two small curved horns, a septum ring, forearms like bridge cables, a red work shirt.\n\n"Hey. Kay. Rao & Daughter Auto, across the square." She sits. The stool creaks and decides to live. "Your back tire's low, by the way. The bike out back. I'll fix it."\n\nShe will not be thanked for this. "Minotaurs can't resist a maze. That's the one true thing about me. Everything else is just cars."`,
+        '*': `Kay ducks in so her horns clear the door. "Hey. Your back tire's low. I'll fix it." She will not be thanked for this.`,
+      },
+      give: ['rule:maze'],
+      loved: { text: `You don't bother with a glass. You fill a whole jug with cold brew and slide it across.\n\nMo looks at the jug. She looks at you. "Oh, you <em>get</em> it," she says, and laughs, big and surprised. She drinks it like water after a long shift.\n\n"Okay. You're my buddy now. That's just what's happening."`, give: ['love+1', 'known:kay'] },
+      other: { text: `"Thanks, buddy." She drinks it in two swallows. "Little small, though. I'm more of a by-the-jug girl."` },
+      asks: [
+        { id: 'lock', label: `Ask about the strangest job she's ever done`, give: ['fact:kayLock'],
+          text: `"Agatha Pell. Last fall. Or every fall? Feels like it's always fall." Kay frowns. "She wanted a vault lock on the back room of the bait shop. A <em>bait shop</em>. Six tumblers, steel door, the works."\n\nShe shrugs. "I built it. I can open it. Not that I would." A pause. "Unless somebody had a really good reason."` },
+        { id: 'dream', again: true, label: `Ask what she wanted to be, before the garage`, need: ['known:kay'], give: ['love+1'],
+          text: `Kay turns the jug around in her hands.\n\n"Architect," she says, like she's confessing to something. "Got into school and everything. Then Dad got sick, and somebody had to keep the garage open."\n\nShe shrugs one huge shoulder. "I build the hedge maze behind the library every spring. Redesign it from scratch. That's my building." A long pause. "Never told anybody that. Don't know why I told you."` },
+        { id: 'chat', again: true, label: `Ask about the garage`,
+          text: `"Rao & Daughter. Dad painted the '& Daughter' on the sign the day I was born." She smiles into her jug. "I kept it. Even though it's just Daughter now."` },
+      ],
+      place: { id: 'garage', name: `Rao & Daughter Auto`, icon: '🔧', desc: `The garage door is half up. The radio's on.` },
+      break: [
+        { at: 0, title: `Tune-Up`, give: ['love+1'],
+          text: `The garage smells like motor oil and cold brew. Nova's show is on the radio. Kay has your bike up on the bench, and she's fixing the tire she told you about, and the brakes, and something called a derailleur you didn't know was broken.\n\nYou hand her wrenches. She tells you what each one is for. You'll forget. You don't care.\n\n"There," she says, spinning the wheel. "Good as new, buddy." She claps you on the shoulder. Her hand stays there a second longer than a buddy's would.` },
+        { at: 2, beat: true, title: `The Center of the Maze`, give: ['love+1', 'prove:maze'],
+          text: `Kay takes you to the hedge maze behind the library. It's dark, and she doesn't need a flashlight. She doesn't even slow down at the turns. "Minotaur," she says, when you ask. "It's the one thing."\n\nAt the center there's a bench. Just big enough for two.\n\nYou sit. She sits. You kiss her, because somebody has to. Kay goes very still.\n\n"Oh," she says. "<em>Oh.</em> Was that a date? Have we been dating?" She thinks about it. "We've been dating for like a week, haven't we."` },
+      ],
+      ending: { title: `The Center of the Maze`, kicker: `The Minotaur Ending`,
+        text: `Kay walks you back through the maze in the last of the dark, one hand in yours and one trailing along the hedge.\n\nAt the center she sits you down on the bench for two. "Watch," she says.\n\nThe sun comes up, and it hits the bench first, before the hedges, before the library, before anything else in Fogbottom. A perfect gold square, just for the two of you.\n\n"I built it that way," Kay says, very quietly. "Every spring. I never told anybody that part."`,
+        after: `Kay finally applies to architecture school, online, nights. Every spring she builds a new maze. The center always has the same bench for two.` },
     },
 
     /* ===================== 9 PM ===================== */
@@ -347,7 +453,69 @@ window.LC = (() => {
           text: '"Crawled out of the swamp in 1842 and saw a woman in linen sitting on a rock, reading. Asked her to dance."\n\nMarigold sighs happily. "She said no. Then she said yes. We got married the minute it was legal, and we were engaged a long, long time before that."' },
       ],
     },
+    {
+      id: 'amira', hour: '10 PM', name: 'Amira', full: `Amira Sterling`, what: `Sphinx · owns half of Fogbottom · ageless`, color: '#e0b040', sigil: '🦁', fav: 'pourover', love: true, bond: 'night',
+      peek: `Amira Sterling is standing in the middle of the café, looking at the walls like she's already bought them.`,
+      greet: {
+        1: `The door opens and the whole room straightens its back. A woman in a black high-collared coat: deep brown skin, gold-lined eyes, a thick dark mane, two tawny lion ears.\n\nShe doesn't sit. She surveys. "Amira Sterling. I own the building." A glance at you. "And the clock tower. And the bank. You'll want to be nice to me."\n\nA smile like a closing argument. "They say never answer a sphinx's riddle wrong. They're right."`,
+        '*': `Amira Sterling stands in the middle of the café, surveying the walls. "I own the building," she tells you, as she does every night. "Pour-over. Ninety-six degrees. I'll know."`,
+      },
+      give: ['rule:riddle'],
+      loved: { text: `You heat the water and watch the thermometer like it owes you money. Ninety-six. Not ninety-five. You pour slowly.\n\nAmira takes one sip, and closes her eyes. Something happens at the corner of her mouth that is almost, but not quite, a smile.\n\n"Ninety-six," she says. "Hm."\n\nFrom Amira, that's a standing ovation.`, give: ['love+1', 'known:amira'] },
+      other: { text: `She takes one sip and sets it down. "Ninety-one degrees. And the wrong drink."\n\n"Pour-over," she says. "Ninety-six. Write it down." She doesn't finish it.` },
+      asks: [
+        { id: 'tower', label: `Ask about the clock tower`, give: ['fact:amiraTower'],
+          text: `"Mine since 1888. I bought it because it was the tallest thing in town, and I like to see."\n\nShe tilts her head. "Agatha Pell has had the winding key since 1926. Nobody touches my clock without answering my riddle. Agatha answered it right, once. She's been very sad ever since." Her ears flick. "If someone else wanted to touch my clock, they would have to answer it too."` },
+        { id: 'riddle', again: true, label: `Ask her for a riddle`, need: ['known:amira'], give: ['love+1', 'prove:riddle'],
+          text: `"What do you call a woman who has outlived everyone she ever loved?"\n\nYou think about it. You don't answer. You just look at her.\n\nAmira's ears go back. "That's the right answer," she says quietly. "Silence. Nobody gets it." She turns her cup. "The last man who answered wrong was in 1951. I haven't spoken to him since. He's still alive. He waves."\n\n"Everyone I love, I outlive," she says. "So I buy buildings. Buildings stay."` },
+        { id: 'chat', again: true, label: `Ask why she wants the café`,
+          text: `"I already own the building. I want the <em>café</em>." She looks around at the mismatched mugs and the wobbly third stool. "It's the only place in town that stays open all night. I like places that stay."` },
+      ],
+      place: { id: 'penthouse', name: `The Penthouse`, icon: '🏙️', desc: `Above the bank. She left the door unlocked. On purpose.` },
+      break: [
+        { at: 0, title: `Riddles`, give: ['love+1'],
+          text: `Amira's penthouse is all velvet, gold and windows. She pours you a drink you can't pronounce and proposes a game: riddles. Loser answers a question, truthfully.\n\nShe wins. She wins again. She asks what you were doing before Fogbottom, and what you're afraid of, and whether you've ever been in love, and she listens to every answer like she's going to buy it.\n\nSomewhere around the fifth riddle, you realize the questions have stopped being about winning.` },
+        { at: 2, beat: true, title: `The Answer`, give: ['love+1'],
+          text: `Riddles again. This time you win. Then you win again. Then a third time.\n\nAmira sets down her glass. "I let you win," she says. "All three. I've never done that." Her ears are flat with embarrassment. "I wanted to see your face when you won."\n\nYou ask if she liked it. She kisses you instead of answering, slow and certain, like a woman who has had a very long time to decide what she wants.` },
+      ],
+      ending: { title: `The Answer`, kicker: `The Sphinx Ending`,
+        text: `Amira takes you up to the penthouse while the town keeps watch on the tower. On the table by the window is a single folded paper. "The deed to the café," she says. "It's yours."\n\nYou start to say you can't. "It's not a gift," she says. "It's a riddle. What keeps a woman like me in one place?"\n\nThe sun comes up over Fogbottom, gold on her gold. You don't answer. You just stay.\n\n"Correct," says Amira Sterling, and takes your hand.`,
+        after: `The Last Drop has a new owner, and she's the barista. Amira still comes in every night for a pour-over at ninety-six degrees, and leaves a tip that is frankly obscene.` },
+    },
+    {
+      id: 'hollis', hour: 'any', appears: ['rule:stairs'], name: 'Hollis', full: `Hollis`, what: `Shadow · lives under the back stairs`, they: true,
+      unmet: { name: `Under the stairs`, what: `Something is down there` },
+      color: '#4b3fa8', sigil: '🌑', fav: 'coffee', love: true, bond: 'night',
+      peek: `The door to the back stairs is open a crack. It's very dark under there.`,
+      greet: {
+        '*': `You take a mug and go down to the back stairs. It's dark under there. Darker than dark should be.\n\nTwo soft lights blink open. Eyes.\n\n"Oh," says a voice, low and careful. "You're looking. Nobody looks." A long shape folds itself smaller. "Please don't scream. Everyone screams."\n\nYou don't scream.\n\n"Oh," the shadow says again, softer. "I'm Hollis."`,
+      },
+      give: ['prove:stairs'],
+      loved: { text: `You pour the last of the pot, the bitter bit at the bottom that everyone else leaves, and set it on the bottom step.\n\nA long dark hand takes it. "The end of the pot," Hollis says. "That's mine. Nobody knows that's mine."\n\nTheir eyes go soft and crescent-shaped. "Thank you."`, give: ['love+1', 'known:hollis'] },
+      other: { text: `A dark hand takes the mug, very carefully. "Thank you."\n\nA sip. "I usually have what's left in the pot at closing," they say. "The bitter part. I like the bitter part."` },
+      asks: [
+        { id: 'curse', label: `Ask what they've heard down here`, give: ['fact:hollisCurse', 'rule:dawn'],
+          text: `"Shadows hear everything. That's mostly what we do." Their eyes drift up, toward the square, toward the tower.\n\n"I heard it the night it happened. 1926. The man who cursed the gargoyle said all of it out loud, because men like that like the sound of themselves." Hollis says it word for word, in a voice that isn't theirs: "<em>Stone she'll be, and stone she'll stay, unless one stays with her till day.</em>"\n\n"It breaks," Hollis says, "if somebody stays with her until dawn. Nobody ever asked me."` },
+        { id: 'scream', again: true, label: `Ask why everyone screams`, need: ['known:hollis'], give: ['love+1'],
+          text: `"I don't know. The eyes, maybe. Or the dark. Or that I'm big." They fold smaller again. "I don't want to scare anybody. I just like it under here. It's quiet, and the coffee's close."\n\nA long pause. "You didn't scream. I keep thinking about it."` },
+        { id: 'chat', again: true, label: `Ask how long they've lived here`,
+          text: `"Longer than the café. There was an under-the-stairs here before there were stairs." They seem pleased about that. "I like the café better. It smells nice."` },
+      ],
+      place: { id: 'stairs', name: `Under the Stairs`, icon: '👀', desc: `The back stairs. Lights off.` },
+      break: [
+        { at: 0, title: `In the Dark`, give: ['love+1'],
+          text: `You sit on the bottom step in the dark. Total dark. You can't see your own hand. You can see two soft lights, a little above you, a polite distance away.\n\nHollis talks. Slowly at first, then more. They tell you every song they've heard through the floorboards since 1890, and which ones the café's customers sing along to, and which ones they sing along to, quietly, when the café is closed.\n\nWhen the clock starts to grind, the lights blink. "You stayed the whole time," Hollis says, surprised.` },
+        { at: 2, beat: true, title: `Lights On`, give: ['love+1'],
+          text: `You find the light switch at the bottom of the stairs. "Can I?" you ask.\n\nA long silence. "Okay," Hollis says. "Okay. Yes."\n\nThe bulb comes on. They're tall, and soft at the edges, broad in the shoulders, made of deep indigo dark, with those two gentle eyes. Their hands are pressed over where their mouth would be. They're waiting for you to scream.\n\n"Hi," you say.\n\nHollis laughs, a sound like a cello, and kisses you. It's like being kissed by the night itself, if the night were very shy.` },
+      ],
+      ending: { title: `Lights On`, kicker: `The Shadow Ending`,
+        text: `Hollis has never seen a sunrise. Shadows don't, usually.\n\nThey come up out of the stairs for the first time in a hundred years and stand with you at the café's big front window, half behind you, holding your hand very tight.\n\nThe sky goes grey. Hollis gets a little thinner at the edges, and you hold on, and they don't fade. They just go softer, like the light is being kind about it.\n\n"Oh," Hollis says, as the gold comes across the square and through the glass and onto both of you. "Oh. It's <em>warm</em>."`,
+        after: `Hollis moves out from under the stairs, mostly. They work the café's late shift now. Customers who come in after midnight say the coffee is excellent and the barista's eyes are very beautiful.` },
+    },
   ];
+
+  /* night 2: you find the owner's note, and Hollis starts showing up in the "who do you sit with" list */
+  LC.NOTE = { give: ['rule:stairs'], toast: `📜 A note taped inside the register: "Don't look for the thing under the stairs."` };
 
   LC.HOURS = ['6 PM', '7 PM', '8 PM', '9 PM', '10 PM'];
 
@@ -366,10 +534,15 @@ window.LC = (() => {
     text: `At 11:30 you take Agatha's brass key, smash the hourglass with a rubber frog (very satisfying), and climb the clock tower to set it right.\n\nAt midnight the clock strikes twelve. Only twelve. Across town, nobody screams.\n\nWord spreads the way it always does in Fogbottom: instantly, and slightly wrong. By one in the morning half the town is on the tower stairs with thermoses and blankets, keeping Bea company until the sun comes up.`,
     /* one line for each thing you've found out, in this order */
     pieces: [
+      ['amiraTower', `Amira Sterling unlocks the clock tower herself. "No riddle tonight," she says. "I'm feeling generous. Don't get used to it."`],
       ['pipKey', `Pip turns up with the little brass key she "borrowed" from Agatha's crate. A spare, for the clock. "Just in case," she says. "I wasn't gonna keep it. Probably."`],
       ['ruthieGears', `Ruthie climbs up with her toolbox and sets the gears back the way she built them in 1979. "Twelve bells," she says. "Like God and the union intended."`],
+      ['kayLock', `Kay opens the vault door on the bait shop's back room in eleven seconds flat. "I built it," she says. "Obviously I can open it."`],
       ['talaLift', `Tala carries what's left of the hourglass out of the bait shop like a sack of flour. Four hundred pounds of glass and brass, and she doesn't even put down her donut.`],
       ['lollySand', `Lolly pours the white sand back onto the beach by the willow, where it came from, and says something to the lake in Spanish that sounds like a prayer.`],
+      ['mabelBook', `Mabel stamps <em>The Held Night</em> RETURNED, forty-one notices late, and Agatha bursts into tears and thanks her.`],
+      ['giaER', `At 11:40, for the first time in 412 nights, Agatha doesn't come into the ER. Gia finds her on the tower stairs instead and checks her pulse. "Your heart's fine," Gia says. "It just needed to put something down."`],
+      ['hollisCurse', `At the bottom of the tower stairs, where nobody looks, two soft lights blink. Hollis is keeping watch too, the only way they know how.`],
       ['novaBea', `Nova gets on the air: "Fogbottom, this is KWAIL. Everybody to the clock tower. Bring a blanket. Nobody sleeps tonight."`],
     ],
     ask: 'Dawn is coming. Who do you watch it with?',
@@ -389,7 +562,7 @@ window.LC = (() => {
 
   LC.HOWTO = [
     '<b>Every night is the same night.</b> Friday the 13th, 6 PM to midnight. At midnight, everything resets. Except you.',
-    '<b>Two or three regulars come in every hour.</b> You sit with one. Serve her a drink: her favourite gets you more.',
+    '<b>Two or three regulars come in every hour.</b> You sit with one. Some people only turn up once you know where to look. Serve her a drink: her favourite gets you more.',
     '<b>Ask one question</b> per visit. New questions open up as you learn more.',
     '<b>Rules.</b> Fogbottom runs on rules about monsters. Some are true, some are rumors. Your Rules journal stamps each one when you prove it.',
     '<b>Your break, at 11 PM.</b> Spend it with someone you\'ve met, or go somewhere you shouldn\'t.',

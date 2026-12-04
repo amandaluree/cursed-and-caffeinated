@@ -18,7 +18,15 @@
   const loves = () => L.VISITORS.filter(v => v.love);
   const heartsOf = v => (v.bond === 'keeps' ? S.keeps[v.id] : S.night.hearts[v.id]) || 0;
   const maxOf = v => BOND[v.bond].max, needsOf = v => BOND[v.bond].needs;
-  const visitorsAt = i => L.VISITORS.filter(v => v.hour === L.HOURS[i]);
+  const visitorsAt = i => L.VISITORS.filter(v => v.hour === L.HOURS[i]
+    || (v.hour === 'any' && (v.appears || []).every(has) && !(S.night.logs[v.id] || []).length));
+  /* she / they, for the few lines the engine writes about a person */
+  const P = v => (v.they ? { she: 'they', She: 'They', her: 'them', hers: 'their', s: '', has: 'have', was: 'were' }
+    : { she: 'she', She: 'She', her: 'her', hers: 'her', s: 's', has: 'has', was: 'was' });
+  /* someone you haven't met yet may go by a description instead of a name */
+  const inCount = list => list.filter(v => v.hour !== 'any').length; // who came in the door (not who was already here)
+  const shownName = v => (v.unmet && !S.met[v.id] ? v.unmet.name : v.name);
+  const shownWhat = v => (v.unmet && !S.met[v.id] ? v.unmet.what : v.what);
   const byPlace = id => loves().find(v => v.place && v.place.id === id);
   const placeOf = id => (id === L.SHOP.id ? L.SHOP : byPlace(id).place);
   const endingOf = id => (id === L.TOWN_ENDING.id ? L.TOWN_ENDING : vis(id).ending);
@@ -66,6 +74,8 @@
     '📜': 'rules', '♥': 'heart', '♡': 'heart-empty', '🔒': 'lock', '💬': 'ask', '🧠': 'memory',
     '🕰': 'tower', '📻': 'radio', '🪱': 'shop',
     '🌫': 'latte', '🍦': 'whipped', '🥤': 'eggcream', '💪': 'shake',
+    '🪻': 'lavender', '⚡': 'espresso', '⚗': 'pourover', '🫙': 'coldbrew',
+    '📚': 'library', '🏥': 'roof', '👀': 'stairs', '🏙': 'penthouse', '🔧': 'garage',
     '🌅': 'sunrise', '🚣': 'dock', '🚲': 'alley', '🔨': 'woodshop', '🏋': 'gym',
   };
   const haveEmoji = new Set();
@@ -115,7 +125,7 @@
   }
   function nextNight() {
     S.loop++; S.night = freshNight();
-    if (S.loop === 2) apply(['rule:remember', 'prove:remember']);
+    if (S.loop === 2) { apply(['rule:remember', 'prove:remember']); if (L.NOTE) { apply(L.NOTE.give); toast(L.NOTE.toast); } }
     startNight();
   }
 
@@ -167,16 +177,18 @@
     return notes;
   }
 
-  /* what to try next: shown in the Rules journal and at midnight */
+  /* the furthest step you've reached wins */
   function hunch() {
-    if (!has('rule:clock13')) return 'Dot loves to talk. Serve her something and listen.';
-    if (!has('proven:clock13')) return 'Dot swears the clock never strikes thirteen. Stay until midnight and count.';
-    if (!has('fact:agathaNervous') && has('fact:agathaSand')) return 'Agatha\'s been hauling white sand around. Ask Agatha what it\'s for.';
-    if (!has('fact:agathaClock')) return 'You heard the clock strike thirteen. Somebody in at 6 PM might know who looks after it: Dot, or Ruthie.';
-    if (!has('fact:agathaNervous')) return has('fact:agathaSand') ? 'Agatha\'s been hauling white sand around. Ask Agatha what it\'s for.' : 'Agatha winds that clock. Ask her why it struck thirteen.';
-    if (!has('fact:agathaSpell')) return 'Agatha is hiding something. Spend your break at her shop.';
-    if (!has('fact:blessing')) return 'You found the hourglass. Tell Agatha.';
-    return `You know how to end this. On your break you'll choose who to watch the sunrise with. She needs to have had her moment with you (a break at her place, when she's warm enough), and enough ♥: ${BOND.night.needs}♥ that night for most, ${BOND.keeps.needs}♥ for Nova, who remembers.`;
+    if (has('fact:blessing')) return `You know how to end this. On your break you'll choose who to watch the sunrise with. They need to have had their moment with you (a break at their place, once they're warm enough), and enough ♥: ${BOND.night.needs}♥ that night for most, ${BOND.keeps.needs}♥ for Nova, who remembers.`;
+    if (has('fact:agathaSpell')) return `You found the hourglass. Tell Agatha.`;
+    if (has('fact:agathaNervous')) return `Agatha is hiding something. Spend your break at her shop.`;
+    if (has('fact:kayLock')) return `Kay built a vault lock on the bait shop's back room, and she can open it. Spend your break at Agatha's shop.`;
+    if (has('fact:mabelBook')) return `Agatha has had a book on time spells out of the library since 1926. Ask her about it.`;
+    if (has('fact:agathaSand')) return `Agatha's been hauling white sand around. Ask Agatha what it's for.`;
+    if (has('fact:agathaClock')) return `Agatha winds that clock. Ask her why it struck thirteen.`;
+    if (!has('rule:clock13')) return `Dot loves to talk. Serve her something and listen.`;
+    if (!has('proven:clock13')) return `Dot swears the clock never strikes thirteen. Stay until midnight and count.`;
+    return `You heard the clock strike thirteen. Somebody in at 6 PM might know who looks after it: Dot, or Ruthie.`;
   }
 
   /* ---------- the counter ---------- */
@@ -198,16 +210,17 @@
 
   /* ---------- the break ---------- */
   const finaleReady = () => has('fact:blessing') && has('rule:dawn');
-  const placeOpen = p => !p.locked || has('fact:agathaNervous');
+  const placeOpen = p => !p.locked || has('fact:agathaNervous') || has('fact:kayLock');
   /* the break places: the shop, plus every love interest you've sat with */
   const breakPlaces = () => loves().filter(v => S.met[v.id] && v.place).map(v => v.place).concat(L.SHOP);
   /* her break scene: the highest "at" her hearts reach, whose need you meet */
   const breakScene = v => v.break.filter(b => b.at <= heartsOf(v) && (b.need || []).every(has)).sort((a, b) => b.at - a.at)[0];
   /* can she watch the sunrise with you? returns why not, or '' */
   function notReady(v) {
-    if (!S.seen[v.id]) return `You haven't had your moment with her yet. Spend a break at ${v.place.name} when she's warmer to you.`;
+    if (!S.seen[v.id]) return `You haven't had your moment with ${P(v).her} yet. Spend a break at ${v.place.name} when ${P(v).she}'re warmer to you.`.replace("she're", "she's");
     const n = heartsOf(v), need = needsOf(v);
-    if (n < need) return v.bond === 'keeps' ? `She needs ${need}♥ (she has ${n}).` : `She needs ${need}♥ tonight (she has ${n}). She forgot you at midnight.`;
+    const p = P(v);
+    if (n < need) return v.bond === 'keeps' ? `${p.She} need${p.s} ${need}♥ (${p.she} ${p.has} ${n}).` : `${p.She} need${p.s} ${need}♥ tonight (${p.she} ${p.has} ${n}). ${p.She} forgot you at midnight.`;
     return '';
   }
   function sceneThen(sc, extraHtml, place) {
@@ -308,7 +321,7 @@
   function bond(v, short) {
     if (!v.love) return '';
     const n = heartsOf(v), max = maxOf(v), keeps = v.bond === 'keeps';
-    const note = short ? '' : `<small>${keeps ? 'She remembers you.' : 'Tonight only. She forgets you at midnight.'}</small>`;
+    const note = short ? '' : `<small>${keeps ? `${P(v).She} remember${P(v).s} you.` : `Tonight only. ${P(v).She} forget${P(v).s} you at midnight.`}</small>`;
     return `<div class="bond${keeps ? ' nova' : ''}" aria-label="${v.name}${keeps ? '' : ' tonight'}: ${n} of ${max} hearts"><span class="h">${hearts(n, max)}</span>${note}</div>`;
   }
   function hud(time) {
@@ -418,10 +431,10 @@
       h = hud(L.HOURS[S.idx]) + `<section class="page counter choose">
         <p class="kicker">${L.HOURS[S.idx]}</p>
         <h2>Who do you sit with?</h2>
-        <p class="muted">${list.length === 2 ? 'Two' : 'Three'} regulars just came in. You've got time for one.</p>
+        <p class="muted">${['', 'One', 'Two', 'Three', 'Four', 'Five'][inCount(list)]} ${inCount(list) === 1 ? 'regular' : 'regulars'} just came in. You've got time for one.</p>
         <div class="who-list">${list.map(v => `<button class="pick-who" data-act="sit" data-id="${v.id}" style="--c:${v.color}">
           ${portrait(v, 'xs')}
-          <span class="w-text"><b>${v.name}</b><small>${v.what}</small><em>${v.peek}</em>${v.love && S.met[v.id] ? bond(v, true) : ''}</span>
+          <span class="w-text"><b>${shownName(v)}</b><small>${shownWhat(v)}</small><em>${v.peek}</em>${v.love && S.met[v.id] ? bond(v, true) : ''}</span>
         </button>`).join('')}</div>
       </section>`;
     }
@@ -436,8 +449,8 @@
         </div>
         ${cardStack(v.id)}
         <div class="actions">
-          ${served ? '' : `<button class="btn act" data-act="openSheet" data-kind="drink">☕ Serve a drink<small>Her favourite gets you more</small></button>`}
-          ${asked || !asks.length ? '' : `<button class="btn act" data-act="openSheet" data-kind="ask">💬 Ask her something<small>One question per visit${asks.some(a => !S.asked[v.id + ':' + a.id]) ? ' · <b class="new">new</b>' : ''}</small></button>`}
+          ${served ? '' : `<button class="btn act" data-act="openSheet" data-kind="drink">☕ Serve a drink<small>${P(v).She === 'They' ? 'Their' : 'Her'} favourite gets you more</small></button>`}
+          ${asked || !asks.length ? '' : `<button class="btn act" data-act="openSheet" data-kind="ask">💬 Ask ${P(v).her} something<small>One question per visit${asks.some(a => !S.asked[v.id + ':' + a.id]) ? ' · <b class="new">new</b>' : ''}</small></button>`}
           <button class="btn ${served && (asked || !asks.length) ? 'primary' : 'ghost'}" data-act="next">${nextHour ? `Next hour · ${nextHour} →` : 'Take your break · 11 PM →'}</button>
         </div>
       </section>`;
