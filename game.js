@@ -450,6 +450,19 @@
     return items ? `<ul class="learned">${items}</ul>` : '<p class="muted">Nothing new tonight. It happens. Try somebody else\'s favourite drink, or a different question.</p>';
   }
 
+  /* ---------- the bookshelf: the Rules for Sapphic Monsters books, each cover a link to the author's site ---------- */
+  function shelf(kicker) {
+    if (!(L.BOOKS || []).length) return '';
+    return `<aside class="shelf" aria-label="The Rules for Sapphic Monsters books">
+      <p class="kicker">${kicker}</p>
+      <h3>Rules for Sapphic Monsters</h3>
+      <p class="shelf-sub">Six books of sapphic monsters, by Les Beans.</p>
+      <div class="shelf-row">${L.BOOKS.map(b => `<a class="cover" href="${L.BOOKS_URL}" target="_blank" rel="noopener" aria-label="Book ${b.n}: ${esc(b.title)}, on lesbeansbooks.com">
+        <img src="art/books/book${b.n}.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('no-art')"><span>${esc(b.title)}</span></a>`).join('')}</div>
+      <a class="shelf-link" href="${L.BOOKS_URL}" target="_blank" rel="noopener">Read them at lesbeansbooks.com ›</a>
+    </aside>`;
+  }
+
   /* ---------- the scrapbook page: everything there is to find, and what you've found ---------- */
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   /* every keepsake there is, each with got / not, in the order the page shows them */
@@ -623,6 +636,7 @@
             <button class="btn ghost" data-act="howto">How to play</button>
           </div>
           ${(t => `<button class="book-btn" data-act="book"><span class="bk-icon" aria-hidden="true">📖</span><span><b>The Scrapbook</b><small>${t.got} of ${t.all} found · ${found} of ${endingTotal()} endings</small></span><span class="bk-bar" aria-hidden="true"><i style="width:${Math.round(100 * t.got / t.all)}%"></i></span></button>`)(bookTally())}
+          ${shelf('Love sapphic monsters?')}
         </div>
       </section>`;
     } else if (menuScreen === 'book') {
@@ -847,7 +861,7 @@
         <p class="endings-found">${stone ? '' : `${S.ending.fresh ? 'New ending! ' : ''}It took you ${S.loop} ${S.loop === 1 ? 'night' : 'nights'}. `}Endings found: <b>${found} / ${endingTotal()}</b></p>
         <button class="btn primary" data-act="again">${stone ? 'Start the week again' : 'Live the week again'}</button>
         <button class="btn ghost" data-act="title">Title screen</button>
-        <a class="more-books" href="https://lesbeansbooks.com/" target="_blank" rel="noopener">✦ More sapphic monsters: the <em>Rules for Sapphic Monsters</em> books ✦</a>
+        ${shelf('Loved the monsters? Read the books')}
       </section>`;
     }
 

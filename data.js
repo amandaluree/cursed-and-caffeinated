@@ -725,6 +725,18 @@ It is not a common name. She checks her watch three times before she finishes he
     text: `You don't pick one person. You pick all of them.\n\nYou run through Fogbottom banging on doors. Dot and Marigold, with a thermos. Agatha, crying and laughing. Nova, swearing, bringing a boombox. Everyone who ever got a coffee at The Last Drop, all of them climbing the tower to sit with Bea through the longest night of her life.\n\nThe clock strikes one. Then two. Somebody starts a sing-along.\n\nAt dawn, the gargoyle on the clock tower sees the sun, surrounded by every weirdo in town.`,
     after: `You didn't get the girl. You got a whole town. There are other ways this week can end, if you want to live it again…` };
 
+  /* ---------- the books: if you loved the monsters, read these. Covers are art/books/book<n>.jpg.
+     Every cover links to the author's own website (not a store), so the app never sells anything itself. ---------- */
+  LC.BOOKS_URL = 'https://lesbeansbooks.com/';
+  LC.BOOKS = [
+    { n: 1, title: `Werewolves Don't Wear Flannel` },
+    { n: 2, title: `Witches Don't Drive Subarus` },
+    { n: 3, title: `Gorgons Don't Play Softball` },
+    { n: 4, title: `Mermaids Don't Need Coveralls` },
+    { n: 5, title: `Ghosts Don't Drink IPAs` },
+    { n: 6, title: `Vampires Don't Have Houseplants` },
+  ];
+
   LC.HOWTO = [
     `<b>Profiles.</b> Tap anyone's portrait (📖) to see everything you know about them. It fills in as you get to know them.`,
     '<b>You have seven nights.</b> Saturday the 7th to Friday the 13th, 6 PM to midnight. At midnight on Friday, the curse comes due.',
