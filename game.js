@@ -32,8 +32,11 @@
   let player = loadPlayer();
 
   function loadPlayer() {
-    try { const p = JSON.parse(localStorage.getItem(PLAYER)); if (p && p.pr) return Object.assign({ name: '', look: 'p1' }, p); } catch (e) {}
-    return { pr: 'f', name: '', look: 'p1' };
+    try { const p = JSON.parse(localStorage.getItem(PLAYER)); if (p && p.pr) {
+      if (p.pr === 'st') { p.pr = 'own'; p.own = 'she/they'; } // an option that was briefly in the game
+      return Object.assign({ name: '', own: '', look: 'p1' }, p);
+    } } catch (e) {}
+    return { pr: 'f', name: '', own: '', look: 'p1' };
   }
   const savePlayer = () => localStorage.setItem(PLAYER, JSON.stringify(player));
   function save() { if (S) localStorage.setItem(SAVE, JSON.stringify(S)); }
@@ -42,7 +45,11 @@
   function foundEnding(id) { const e = loadEndings(), fresh = !e[id]; e[id] = e[id] || Date.now(); localStorage.setItem(ENDINGS, JSON.stringify(e)); return fresh; }
 
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const NAME_MAX = 16;
+  const NAME_MAX = 16, OWN_MAX = 20;
+  /* you can clock in once you have a name, and your own pronouns if you picked "Pick your own" */
+  const canClockIn = () => !!player.name.trim() && (player.pr !== 'own' || !!player.own.trim());
+  /* pronouns as shown in the Rules journal */
+  const myPronouns = p => (p.pr === 'own' ? p.own : (byId(L.PRONOUNS, p.pr) || L.PRONOUNS[0]).label.replace(' / ', '/').toLowerCase());
   /* {name}, {newbie}, {loop}; a blank line starts a new paragraph */
   function fill(text) {
     const me = S && S.player ? S.player : player, pr = byId(L.PRONOUNS, me.pr) || L.PRONOUNS[0];
@@ -216,7 +223,7 @@
   const A = {
     continue() { S = loadSave(); if (S) render(); },
     newRun() { S = null; menuScreen = 'you'; renderMenu(); },
-    begin() { player.name = (player.name || '').trim(); if (!player.name) return; savePlayer(); newRun(); render(); },
+    begin() { player.name = (player.name || '').trim(); player.own = (player.own || '').trim(); if (!canClockIn()) return; savePlayer(); newRun(); render(); },
     nextPage() { S.page++; if (S.page >= L.PROLOGUE.length) startNight(); save(); render(); },
     prevPage() { if (S.page > 0) S.page--; save(); render(); },
 
@@ -284,7 +291,7 @@
 
     title() { S = null; menuScreen = 'title'; renderMenu(); },
     howto() { S = null; menuScreen = 'howto'; renderMenu(); },
-    myPr(el) { player.pr = el.dataset.g; savePlayer(); N.haptic('light'); renderMenu(); },
+    myPr(el) { player.pr = el.dataset.g; savePlayer(); N.haptic('light'); renderMenu(); if (player.pr === 'own') { const i = document.getElementById('my-pr'); i && i.focus(); } },
     myLook(el) { player.look = el.dataset.id; savePlayer(); N.haptic('light'); renderMenu(); },
   };
 
@@ -367,11 +374,12 @@
         <label class="field"><span>Your name</span><input id="my-name" type="text" maxlength="${NAME_MAX}" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="What's on your name tag?" value="${esc(player.name)}"></label>
         <h3 class="you-h">Pronouns</h3>
         <div class="choice-row">${L.PRONOUNS.map(p => `<button class="choice ${player.pr === p.id ? 'on' : ''}" data-act="myPr" data-g="${p.id}">${p.label}</button>`).join('')}</div>
+        ${player.pr === 'own' ? `<label class="field"><span>Your pronouns</span><input id="my-pr" type="text" maxlength="${OWN_MAX}" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. she/they, xe/xem" value="${esc(player.own)}"></label>` : ''}
         <p class="muted small">The regulars will call you "the ${pr.newbie}".</p>
         <h3 class="you-h">Your look</h3>
         <div class="look-grid">${L.LOOKS.map(k => `<button class="look ${player.look === k.id ? 'on' : ''}" data-act="myLook" data-id="${k.id}" aria-label="Look ${k.id.slice(1)}">${me(k)}</button>`).join('')}</div>
         <div class="warning-label"><b>⚠ Warning</b>May cause monster crushes. Suggestive scenes fade to black.</div>
-        <button class="btn primary" data-act="begin" id="clock-in" ${player.name.trim() ? '' : 'disabled'}>Clock in</button>
+        <button class="btn primary" data-act="begin" id="clock-in" ${canClockIn() ? '' : 'disabled'}>Clock in</button>
       </section>`;
     } else if (menuScreen === 'howto') {
       h = `<section class="page">
@@ -531,7 +539,7 @@
         ${left ? `<div class="rule-card ghost"><small>${left} more ${left === 1 ? 'rule' : 'rules'} to find</small><p>???</p></div>` : ''}</div>
         <h3>The people</h3>
         <div class="people">
-          <div class="person you-card" style="--c:${(byId(L.LOOKS, S.player.look) || L.LOOKS[0]).color}">${me()}<div><b>${esc(S.player.name || 'You')}</b><small class="muted">The ${fill('{newbie}')} at The Last Drop · night ${S.loop}</small></div></div>
+          <div class="person you-card" style="--c:${(byId(L.LOOKS, S.player.look) || L.LOOKS[0]).color}">${me()}<div><b>${esc(S.player.name || 'You')}</b><small class="muted">${esc(myPronouns(S.player))} · the ${fill('{newbie}')} at The Last Drop</small></div></div>
           ${loves().filter(v => S.met[v.id]).map(v => `<div class="person" style="--c:${v.color}">${portrait(v, 'xs')}<div><b>${v.name}${S.seen[v.id] ? ' <small class="moment">✦ your moment</small>' : ''}</b>${bond(v)}</div></div>`).join('')}
         </div>
         ${facts.length ? `<h3>What you know</h3><ul class="learned">${facts.map(f => `<li>🧠 ${L.FACTS[f]}</li>`).join('')}</ul>` : ''}
@@ -589,11 +597,13 @@
   });
 
   $screen.addEventListener('input', ev => {
-    if (ev.target.id !== 'my-name') return;
-    player.name = ev.target.value.slice(0, NAME_MAX); savePlayer();
-    const b = document.getElementById('clock-in'); if (b) b.disabled = !player.name.trim();
+    if (ev.target.id === 'my-name') player.name = ev.target.value.slice(0, NAME_MAX);
+    else if (ev.target.id === 'my-pr') player.own = ev.target.value.slice(0, OWN_MAX);
+    else return;
+    savePlayer();
+    const b = document.getElementById('clock-in'); if (b) b.disabled = !canClockIn();
   });
-  $screen.addEventListener('keydown', ev => { if (ev.target.id === 'my-name' && ev.key === 'Enter') { ev.target.blur(); A.begin(); } });
+  $screen.addEventListener('keydown', ev => { if ((ev.target.id === 'my-name' || ev.target.id === 'my-pr') && ev.key === 'Enter') { ev.target.blur(); A.begin(); } });
 
   /* swipe left for the next page or a later card, right for the one before */
   let touch = null;

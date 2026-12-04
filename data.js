@@ -28,11 +28,11 @@ window.LC = (() => {
   LC.CAFE = 'The Last Drop';
 
   /* ---------- you: pronouns, and the portraits you can pick from ----------
-     newbie is what the regulars call you. A look's picture is art/player/<id>.jpg; until it exists, its sigil shows. */
+     newbie is what the regulars call you. 'own' lets players type their own pronouns. A look's picture is art/player/<id>.jpg; until it exists, its sigil shows. */
   LC.PRONOUNS = [
     { id: 'f', label: 'She / her', newbie: 'new girl' },
-    { id: 'st', label: 'She / they', newbie: 'new face' },
     { id: 'nb', label: 'They / them', newbie: 'new face' },
+    { id: 'own', label: 'Pick your own', newbie: 'new face' },
   ];
   LC.LOOKS = [
     { id: 'p1', color: '#ff8a2a', sigil: '☕' },
