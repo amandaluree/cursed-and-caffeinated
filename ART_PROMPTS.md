@@ -29,8 +29,8 @@ ChatGPT is bad at small details, so everything here is **simple on purpose**:
 |---|---|---|
 | App icon (1) | Square 1024 × 1024 | PNG at `resources/icon.png` |
 | Title screen (1) | Tall 2:3 (1024 × 1536) | `art/title.jpg` |
-| Portraits (11) | Square 1024 × 1024 | `art/regulars/<name>.jpg` |
-| Places (10) | Tall 2:3 (1024 × 1536) | `art/places/<name>.jpg` |
+| Portraits (13) | Square 1024 × 1024 | `art/regulars/<name>.jpg` |
+| Places (12) | Tall 2:3 (1024 × 1536) | `art/places/<name>.jpg` |
 | Custom emoji (~30) | Square, **transparent background** | `art/emoji/<name>.png` |
 
 ChatGPT's files are big. To shrink them for the app:
@@ -71,40 +71,48 @@ Then for the expressions, in the same chat (later):
 
 ### The love interests
 
+Every prompt names a **real skin tone**. If ChatGPT drifts lighter or changes it, reply: **"Keep her skin tone exactly as described."**
+
 **`bea.jpg`** · stone blue
-> A big butch gargoyle woman with stone-grey skin, a strong square jaw with one chip in it, short cropped hair, small stone horns, and folded stone wings behind her shoulders. She wears a plain work jacket. Steady, quiet expression.
+> A big butch Black gargoyle woman whose skin is smooth dark basalt stone, with a strong square jaw with one chip in it, a short fade haircut, two small stone horns, and folded stone wings behind her shoulders. She wears a plain work jacket. Steady, quiet expression.
 
 **`nova.jpg`** · ice cyan
-> A punk banshee woman with very long straight silver hair, pale skin, dark lipstick, and a black leather jacket. A faint cyan glow around her. Smirking, one eyebrow raised.
+> A punk Irish banshee woman with pale freckled skin, very long straight silver hair, dark lipstick, and a black leather jacket. A faint cyan glow around her. Smirking, one eyebrow raised.
 
 **`lolly.jpg`** · lake teal
-> A fat, glamorous 56-year-old lake monster woman with teal skin, a long graceful neck, a short silver-streaked bob, and a big open laugh. She wears a simple boat-rental polo shirt.
+> A fat, glamorous 56-year-old Mexican-American woman with warm brown skin, a long graceful neck like a lake monster, small teal fins behind her ears, a short silver-streaked black bob, and a big open laugh. She wears a simple boat-rental polo shirt.
 
 **`mabel.jpg`** · dusty lavender
-> A shy mothwoman with two big fuzzy antennae, soft lavender-grey skin, large round dark eyes, and a fluffy collar of moth fur. She wears a plain cardigan. Shy little smile, looking slightly to the side.
+> A shy Korean-American mothwoman with light warm skin, straight black hair in a low ponytail, two big fuzzy lavender antennae, and a fluffy collar of pale moth fur. She wears a plain cardigan. Shy little smile, looking slightly to the side.
 
 **`roz.jpg`** · electric yellow
-> A tired, handsome woman doctor in her forties, built from stitched-together parts: a few simple stitch lines on her face and neck, one blue eye and one brown eye, dark hair in a messy bun. She wears simple scrubs, and one shoulder shows a sleek metal prosthetic arm. Dry, unimpressed expression.
+> A tired, handsome Italian-American woman doctor in her forties with olive skin, a few simple stitch lines on her face and neck, one brown eye and one green eye, and dark hair in a messy bun. She wears simple scrubs, and one shoulder shows a sleek metal prosthetic arm. Soft butch. Dry, unimpressed expression.
 
 **`pip.jpg`** · hot pink
-> A joyful young harpy woman with bright pink feathers instead of hair, sticking up wildly, big grin, freckles. She wears a bike courier's jacket with the collar popped. Full of energy.
+> A joyful young Puerto Rican harpy woman with brown skin, freckles, and bright pink feathers instead of hair, sticking up wildly. Big grin. She wears a bike courier's jacket with the collar popped. Full of energy.
 
 **`hollis.jpg`** · midnight indigo
 > A tall, soft, shadowy figure made of deep indigo darkness, with no visible features except two round glowing cream eyes and the outline of broad shoulders. Gentle and a little shy, not scary.
 
-**`odessa.jpg`** · gold
-> An elegant sphinx woman with gold-brown skin, lion ears, a thick lion-like mane of dark hair, sharp gold eye makeup, and a high-collared black blouse. Cool, amused, in charge.
+**`amira.jpg`** · gold
+> An elegant Egyptian sphinx woman with deep brown skin, lion ears, a thick dark lion-like mane of hair, sharp gold eye makeup, and a high-collared black blouse. Cool, amused, in charge.
+
+**`mo.jpg`** · engine red
+> A big, fat, butch Indian-American woman mechanic with brown skin, short curly black hair, two small curved minotaur horns, and strong arms. She wears a plain red work shirt with the sleeves rolled up. Easy, friendly half-smile.
+
+**`ruthie.jpg`** · clay terracotta
+> A 67-year-old butch golem woman made of smooth warm brown clay, with close-cropped silver hair, reading glasses on a cord, and one simple Hebrew letter pressed into her forehead. She wears a plain work shirt with a carpenter's pencil behind her ear. Kind, crinkly-eyed smile.
 
 ### Side characters
 
 **`dot.jpg`** · linen gold
-> A friendly mummy woman wrapped in cream linen bandages with two warm eyes peeking out, wearing a cozy knitted cardigan. Delighted, gossipy expression.
+> A friendly Egyptian mummy woman wrapped in cream linen bandages with two warm brown eyes peeking out, wearing a cozy knitted cardigan. Delighted, gossipy expression.
 
 **`marigold.jpg`** · swamp green
 > A cheerful green swamp-creature woman with a big toothy smile, a fern sprouting from the top of her head, and one small frog sitting in her hair.
 
 **`agatha.jpg`** · violet
-> A small, frazzled witch in her seventies with wild grey hair under a pointed hat, round glasses, and a plain fishing vest. Worried smile.
+> A small, frazzled white witch in her seventies with wild grey hair under a pointed hat, round glasses, and a plain fishing vest. Worried smile.
 
 ---
 
@@ -126,6 +134,8 @@ Start the places chat with this style line, then add each place:
 | **`alley.jpg`** | hot pink | A narrow brick alley with a bicycle leaning on the wall and fairy lights. |
 | **`stairs.jpg`** | midnight indigo | The dark space under a wooden staircase, one mug on the bottom step. |
 | **`penthouse.jpg`** | gold | A grand penthouse window looking over the town, one velvet armchair. |
+| **`garage.jpg`** | engine red | A small auto garage at night, one old truck with its hood up, a toolbox, a radio on a shelf. |
+| **`woodshop.jpg`** | clay terracotta | A warm woodshop with a workbench, hand tools on a pegboard, and two handmade wooden chairs. |
 
 ---
 
@@ -150,7 +160,9 @@ Then ask for each one on its own line: **"Same style: [what]."** Save each as th
 | `lavender.png` | a glass of milk with a sprig of lavender | (Mabel's drink) |
 | `espresso.png` | a tiny espresso cup with a lightning bolt of steam | (Roz's drink) |
 | `whipped.png` | a ridiculous drink piled with whipped cream and a cherry | (Pip's drink) |
-| `pourover.png` | a glass pour-over coffee maker | (Odessa's drink) |
+| `pourover.png` | a glass pour-over coffee maker | (Amira's drink) |
+| `coldbrew.png` | a big glass jug of cold brew coffee | (Mo's drink) |
+| `eggcream.png` | a tall soda-fountain glass of chocolate egg cream with a straw | (Ruthie's drink) |
 
 ### Game icons
 
@@ -178,4 +190,6 @@ Then ask for each one on its own line: **"Same style: [what]."** Save each as th
 | `roof.png` | a medical cross | (Roz's place) |
 | `alley.png` | a bicycle | (Pip's place) |
 | `stairs.png` | two glowing eyes in the dark | (Hollis's place) |
-| `penthouse.png` | a tall building with one lit window at the top | (Odessa's place) |
+| `penthouse.png` | a tall building with one lit window at the top | (Amira's place) |
+| `garage.png` | a wrench | (Mo's place) |
+| `woodshop.png` | a carpenter's hammer | (Ruthie's place) |

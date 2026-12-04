@@ -1,19 +1,31 @@
 # Cursed & Caffeinated: cast bible
 
-The writing guide for everyone in Fogbottom. Eight love interests, three side characters, one time loop.
+The writing guide for everyone in Fogbottom. Ten love interests, three side characters, one time loop.
 
-**Status:** Bea, Nova, Dot, Marigold and Agatha are written in `data.js`. The other six are designed here and not written yet.
+**Status:** Bea, Nova, Dot, Marigold and Agatha are written in `data.js` (Bea and Nova need small updates to match this bible). The other eight are designed here and not written yet.
 
 ## The rules of the cast
 
 - **All love interests are adult women** (Hollis is nonbinary and sapphic). Romance is suggestive and fades to black. Nothing explicit.
-- **Every monster trait is one part of a whole person, never the joke.** Pip is a trans woman *and* the fastest courier in the county. Roz has a prosthetic arm *and* is the best surgeon in three towns. Lolly is fat, fifty-six *and* the most desired woman in the book.
+- **Real people first, monsters second.** Everyone has a real skin tone and heritage; the monster part is *features* (horns, antennae, wings, a long neck, stitches). Hollis is the only exception: a shadow has no skin.
+- **Every trait is one part of a whole person, never the joke.** Pip is a trans woman *and* the fastest courier in the county. Roz has a prosthetic arm *and* is the best surgeon in three towns. Lolly is fat, fifty-six *and* the most desired woman in the game.
+- **Nobody stands in for a whole group alone.** Five women of color, two fat women, two butches with very different energy, two older women.
 - **Every love interest has:** a monster **rule** (true or rumor), a **favourite drink**, a **break location**, a **piece of the midnight mystery**, three **heart beats**, and her own **dawn ending**.
 - **Monsters are new to this game.** No werewolves, witches (as love interests), gorgons, mermaids, ghosts, vampires or nine-tails, so the game sits next to the *Rules for Sapphic Monsters* books without repeating them.
+- **Before launch:** get a paid sensitivity read, especially for Bea, Pip, Hollis, Mo and Ruthie.
 
-## The midnight mystery (rework for eight)
+## Who covers what
 
-Every Friday the 13th the curse on **Bea** tightens; at midnight she'd be stone forever. **Agatha** hid an enchanted **hourglass** in her bait shop that stops midnight from coming, and has relived the night 412 times. It's killing her. **Nova** remembers every loop because banshees remember every ending.
+| | Bea | Nova | Lolly | Mabel | Roz | Pip | Hollis | Amira | Mo | Ruthie |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Heritage | Black American | Irish | Mexican-American | Korean-American | Italian-American | Puerto Rican | (a shadow) | Egyptian | Indian-American | Jewish (Brooklyn) |
+| Presentation | **butch / stud** | **alt femme** | **femme** | **femme** | **soft butch** | femme | **masc** | **femme** | **butch** | **butch** |
+| Age | looks 40 | 30s | **56** | 29 | 40s | 26 | unknown | ageless | 34 | **67** |
+| Also | | punk | **fat**, widowed | **autistic**, shy | **disabled** | **trans** | **nonbinary** | femme domme | **fat** | out since 1977 |
+
+## The midnight mystery
+
+Every Friday the 13th the curse on **Bea** tightens; at midnight she'd be stone forever. **Agatha** locked an enchanted **hourglass** in her bait shop that stops midnight from coming, and has relived the night 412 times. It's killing her. **Nova** remembers every loop because banshees remember every ending.
 
 To break the loop you need the pieces, and each love interest holds one:
 
@@ -24,23 +36,25 @@ To break the loop you need the pieces, and each love interest holds one:
 | Lolly | She's seen Agatha hauling white sand up from the lake beach at dusk, the beach where Bea was cursed. |
 | Mabel | The library's only book on time spells, *The Held Night*, is checked out to A. Pell. Due back: 1926. |
 | Roz | Agatha comes into the ER at 11:40 every night with chest pains. Holding the night is killing her. |
-| Pip | She delivered the hourglass to the bait shop. She also kept a shiny brass key from the crate: the clock tower key. |
+| Pip | She delivered the hourglass to the bait shop, and kept a shiny brass key from the crate: the clock tower key. |
 | Hollis | Shadows hear everything. Hollis heard the curse spoken in 1926, word for word: it breaks if someone stays with her until dawn. |
-| Odessa | She owns the clock tower. To stop the clock you have to answer her riddle. |
+| Amira | She owns the clock tower. Nobody touches it without answering her riddle. |
+| Mo | She built the vault lock on the bait shop's back room. She can open it. |
+| Ruthie | She rebuilt the clock's gears in 1979. She knows how to make it strike twelve. |
 
 **The finale:** you gather enough pieces, the whole town stays up with Bea, the hourglass breaks, the clock strikes twelve, and the sun rises. **Then you choose who you watch the sunrise with.** That choice is the romance ending. (If nobody's heart is high enough, you get the Whole Town ending.)
 
 ## The schedule
 
-The café is busier now: two people come in each hour, and you can only sit with one. That's what the loop is for: plan a different night.
+The café is busier now: two or three people come in each hour, and you can only sit with one. That's what the loop is for: plan a different night.
 
 | Hour | At the counter |
 |---|---|
-| 6 PM | Dot · Pip |
+| 6 PM | Dot · Pip · Ruthie |
 | 7 PM | Bea · Mabel |
-| 8 PM | Agatha · Roz (before her shift) |
+| 8 PM | Agatha · Roz (before her shift) · Mo |
 | 9 PM | Nova · Lolly |
-| 10 PM | Marigold · Odessa |
+| 10 PM | Marigold · Amira |
 | Any time | Hollis, under the stairs, once you know to look |
 | 11 PM | Your break: go to one person's place |
 | Midnight | The clock strikes thirteen |
@@ -49,8 +63,8 @@ The café is busier now: two people come in each hour, and you can only sit with
 
 ## The love interests
 
-### 1. Bea Thornbury — the gargoyle
-- **Who:** 100-something, looks forty. Night guard of the clock tower. Seven feet of granite in a work jacket. **Butch.** Stoic, dry, secretly sentimental; names the bats after presidents.
+### 1. Beatrix "Bea" Thornbury — the gargoyle
+- **Who:** Black American, born 1899, looks forty. Night guard of the clock tower. Seven feet of dark basalt in a work jacket, short fade, small horns, folded stone wings. **Butch, stud.** Stoic, dry, secretly sentimental; names the bats after presidents.
 - **Color:** stone blue `#9db1c6` · **Drink:** hot cocoa · **Break:** the clock tower
 - **Rule:** "Gargoyles don't move while you're watching." **TRUE.** She can only get close when you look away, so to be kissed you close your eyes.
 - **Rumor about her:** "Never serve a gargoyle anything hot." **RUMOR.** Cocoa is her weakness.
@@ -59,8 +73,8 @@ The café is busier now: two people come in each hour, and you can only sit with
 - **Beats:** ♥ the marshmallow mustache · ♥♥ the dare on the tower · ♥♥♥ "You know me. Somehow."
 - **Ending:** *Sunrise, Finally.* Her first sunrise in a century, wings around you both.
 
-### 2. Nova Quill — the banshee
-- **Who:** early thirties forever. Pirate-radio DJ on KWAIL, 13 on your dial. Silver hair, leather jacket held together with safety pins. **Punk femme.** Sharp tongue, sad songs.
+### 2. Niamh "Nova" Quill — the banshee
+- **Who:** Irish, from County Clare by way of a lot of bad bars; thirty-something forever. Pirate-radio DJ on KWAIL, 13 on your dial. Pale freckled skin, silver hair to her waist, leather jacket held together with safety pins. **Alt, punk femme.** Sharp tongue, sad songs. Banshees come from Irish folklore, and she'll tell you so.
 - **Color:** ice cyan `#7fd8ea` · **Drink:** iced hibiscus · **Break:** the KWAIL booth
 - **Rule:** "A banshee only screams when something ends forever." **TRUE.**
 - **Trope:** rivals to lovers. She's been alone in the loop for 412 nights and you're "competition."
@@ -68,35 +82,35 @@ The café is busier now: two people come in each hour, and you can only sit with
 - **Beats:** ♥ "annoyingly correct" · ♥♥ taking requests from the dead together · ♥♥♥ the record skips, the kiss
 - **Ending:** *Dedicated to You.* She calls the town to the square on air; you become her co-host.
 
-### 3. Lolly Morrow — the lake monster
-- **Who:** 56, widowed, runs Morrow's Boat Rental on Lake Fogbottom. Long neck, teal skin, a laugh you can hear across the water. **Fat, gorgeous, and knows it.** Swims laps at midnight. Flirts with everyone, means it with no one, until you.
-- **Color:** lake teal `#3fb6a8` · **Drink:** lake-fog latte (with a splash of something) · **Break:** the boat dock
+### 3. Dolores "Lolly" Morales — the lake monster
+- **Who:** Mexican-American, 56, widowed, runs Morales Boat Rental on Lake Fogbottom. Warm brown skin, a long graceful neck, a silver-streaked bob, a laugh you can hear across the water. **Fat, femme, gorgeous, and knows it.** Swims laps at midnight. Flirts with everyone, means it with no one, until you.
+- **Color:** lake teal `#3fb6a8` · **Drink:** lake-fog latte, café de olla style, with a splash of something · **Break:** the boat dock
 - **Rule:** "Lake monsters never come all the way out of the water." **RUMOR.** She does; she just hasn't wanted to since her wife died.
-- **Wound:** her wife Marjorie, twelve years gone. She's been "fine." She's been fine for twelve years.
+- **Wound:** her wife Marisol, twelve years gone. She's been "fine." She's been fine for twelve years.
 - **Trope:** second-chance romance. Mature, warm, funny, a little bit dangerous after one drink.
-- **Beats:** ♥ she tells you the lake's dirty jokes · ♥♥ a rowboat at midnight and she sings · ♥♥♥ she walks out of the water, all the way, for you
+- **Beats:** ♥ she tells you the lake's dirty jokes · ♥♥ a rowboat at midnight and she sings boleros · ♥♥♥ she walks out of the water, all the way, for you
 - **Ending:** *All the Way Out.* Sunrise on the dock, her feet in the water, your head on her shoulder.
 
-### 4. Mabel Ashby — the mothwoman
-- **Who:** 29. Night librarian at the Fogbottom Free Library. Big fuzzy antennae, dusty wings folded under a cardigan. **Shy femme.** Anxious, brilliant, apologizes to doors.
-- **Color:** dusty lavender `#b7a3d9` · **Drink:** honey lavender milk · **Break:** the library after hours
+### 4. Mabel Cho — the mothwoman
+- **Who:** Korean-American, 29. Night librarian at the Fogbottom Free Library. Two big fuzzy antennae, a fluffy collar of moth fur, dusty wings folded under a cardigan. **Femme, autistic, shy.** Brilliant, literal, apologizes to doors, knows the Dewey number for everything.
+- **Color:** dusty lavender `#b7a3d9` · **Drink:** honey lavender milk, exactly the same every time · **Break:** the library after hours
 - **Rule:** "Moths can't resist a light." **TRUE.** She's been circling the café's porch light for weeks and pretending she's there for the pastries.
-- **Wound:** everyone she's ever liked called her "sweet" and then left.
-- **Trope:** shy slow burn. The player does the asking; she does the noticing.
+- **Wound:** everyone she's ever liked called her "sweet," then called her "a lot," then left.
+- **Trope:** shy slow burn. Say what you mean and she'll believe you; that's the whole romance.
 - **Beats:** ♥ she remembers your order before you do · ♥♥ she reads to you in the stacks by lamplight · ♥♥♥ she turns off every light in the library but yours
 - **Ending:** *Overdue.* Sunrise through the library's stained glass; she finally says it first.
 
-### 5. Dr. Roz Ferrante — the stitched woman
-- **Who:** 40s, "assembled" in 1931 by a scientist who never asked her opinion. Night-shift ER surgeon at St. Agnes. Visible stitches, mismatched eyes, a **prosthetic forearm she designed and built herself.** Dry, exhausted, brilliant, terrible at sitting down.
+### 5. Dr. Rosalind "Roz" Ferrante — the stitched woman
+- **Who:** Italian-American, 40s, "assembled" in 1931 by a scientist who never asked her opinion. Night-shift ER surgeon at St. Agnes. Olive skin with visible stitch lines, one brown eye and one green, dark hair in a messy bun, a **prosthetic forearm she designed and built herself.** **Soft butch.** Dry, exhausted, brilliant, terrible at sitting down.
 - **Color:** electric yellow `#ffd23a` · **Drink:** quad espresso · **Break:** the hospital roof
-- **Rule:** "You can't make a monster love you." **TRUE**, and she knows it better than anyone. Nobody made her. She chose everything she is.
+- **Rule:** "You can't make a monster love you." **TRUE**, and she knows it better than anyone. Nobody made her into who she is. She chose all of it.
 - **Wound:** the man who built her wanted a wife. She wanted a medical degree. She got the degree.
 - **Trope:** grumpy and sunshine. She's the grump.
 - **Beats:** ♥ she falls asleep on the counter and you let her · ♥♥ she fixes your burned hand and doesn't let go · ♥♥♥ "I've never let anyone hold the screwdriver."
 - **Ending:** *Off Shift.* The first morning in twenty years she doesn't go back in.
 
-### 6. Pippa "Pip" Quick — the harpy
-- **Who:** 26. Bike courier, "anywhere in Fogbottom in nine minutes or it's free." Pink feathers instead of hair, talons in bike gloves. **Trans woman.** Loud, chaotic, joyful, steals anything shiny including your spoons.
+### 6. Pippa "Pip" Quiñones — the harpy
+- **Who:** Puerto Rican, 26, from the Bronx. Bike courier, "anywhere in Fogbottom in nine minutes or it's free," so everyone calls her Pip Quick. Brown skin, freckles, bright pink feathers instead of hair, talons in bike gloves. **Trans woman.** Loud, chaotic, joyful, steals anything shiny including your spoons.
 - **Color:** hot pink `#ff5fa2` · **Drink:** anything with whipped cream on it · **Break:** the back alley where she keeps her bike and her stash
 - **Rule:** "Never let a harpy near your valuables." **RUMOR.** She only takes what's shiny, and she gives it all back eventually. Mostly.
 - **Wound:** she's moved eleven times; Fogbottom is the first town that didn't make her prove anything.
@@ -105,7 +119,7 @@ The café is busier now: two people come in each hour, and you can only sit with
 - **Ending:** *Nine Minutes or It's Free.* Racing the sunrise to the top of the hill.
 
 ### 7. Hollis — the shadow under the stairs
-- **Who:** age unknown. Lives under the café's back stairs; has for longer than the café. A tall dark shape with two soft glowing eyes. **Nonbinary, masc-of-center.** Quiet, polite, afraid of being seen because being seen has never gone well.
+- **Who:** age unknown. Lives under the café's back stairs; has for longer than the café. A tall dark shape with two soft glowing eyes and the outline of broad shoulders. **Nonbinary, masc.** Quiet, polite, afraid of being seen because being seen has never gone well.
 - **Color:** midnight indigo `#4b3fa8` · **Drink:** whatever's left in the pot at closing · **Break:** under the stairs, lights off
 - **Rule:** "Don't look for the thing under the stairs." **RUMOR.** It's lonely, not dangerous.
 - **How you meet them:** Hollis only appears once you've heard the rule and decided to break it.
@@ -114,8 +128,8 @@ The café is busier now: two people come in each hour, and you can only sit with
 - **Beats:** ♥ a mug left on the bottom step, empty in the morning · ♥♥ a conversation in total darkness · ♥♥♥ you turn the light on and don't scream
 - **Ending:** *Lights On.* Hollis sees the sunrise from the café window for the first time, with you.
 
-### 8. Odessa Sterling — the sphinx
-- **Who:** ancient, impeccably preserved. Owns half of Fogbottom, including the café's building and the clock tower. Lion ears, gold eye makeup, a voice like a closing argument. **Femme, and fully in charge.** Speaks in riddles when she's dodging and in perfect sentences when she's angry.
+### 8. Amira Sterling — the sphinx
+- **Who:** Egyptian, ancient, impeccably preserved; took the name Sterling in 1888 because it sounded like money. Owns half of Fogbottom, including the café's building and the clock tower. Deep brown skin, lion ears, a thick dark mane, sharp gold eye makeup, a voice like a closing argument. **Femme, and fully in charge.** Speaks in riddles when she's dodging and in perfect sentences when she's angry. A real, specific, powerful woman, never an exotic prop.
 - **Color:** gold `#e0b040` · **Drink:** pour-over, water at exactly 96°C, she'll know · **Break:** her penthouse above the bank
 - **Rule:** "Never answer a sphinx's riddle wrong." **TRUE.** She doesn't eat people anymore. She just never speaks to them again.
 - **Wound:** everyone she's ever loved, she's outlived. So she buys buildings instead.
@@ -123,12 +137,30 @@ The café is busier now: two people come in each hour, and you can only sit with
 - **Beats:** ♥ you get her water temperature right and she *almost* smiles · ♥♥ a riddle game that turns into a flirting game · ♥♥♥ she lets you win, and then admits she let you win
 - **Ending:** *The Answer.* She gives you the deed to the café and asks you to stay.
 
+### 9. Mohini "Mo" Rao — the minotaur
+- **Who:** Indian-American (her family's Telugu), 34. Runs Rao & Daughter Auto since her dad passed. Brown skin, short curly hair, two small curved horns, a septum ring, forearms like bridge cables. **Fat butch.** Gentle giant, does every favor in town, cannot say a feeling out loud to save her life.
+- **Color:** engine red `#d64545` · **Drink:** cold brew, by the jug · **Break:** her garage, radio on
+- **Rule:** "Minotaurs can't resist a maze." **TRUE.** She built the hedge maze behind the library and redesigns it every spring.
+- **Wound:** she stayed to keep the garage open, and never let herself want anything bigger than Fogbottom.
+- **Trope:** friends to lovers. She treats you like her buddy right up until she very much doesn't.
+- **Beats:** ♥ she fixes your bike for free and refuses to be thanked · ♥♥ she walks you through the maze; the center has a bench for two · ♥♥♥ "Oh. *Oh.* Was that a date? Have we been dating?"
+- **Ending:** *The Center of the Maze.* Sunrise on the bench at the middle of the maze she built.
+
+### 10. Ruth "Ruthie" Adler — the golem
+- **Who:** Jewish, from Brooklyn, 67. Retired union carpenter. Made of river clay, warm brown and a little cracked at the knuckles, close-cropped silver hair, reading glasses on a cord, a Hebrew word pressed into her brow. **Older butch.** Came out in 1977, marched in every Pride since, holds doors, brings flowers, calls you "doll" and means it respectfully.
+- **Color:** clay terracotta `#c87a4a` · **Drink:** an egg cream, which she insists the café learn to make properly · **Break:** her woodshop
+- **Rule:** "A golem obeys whoever wrote the word on her brow." **RUMOR.** She wrote it herself, in 1977.
+- **Wound:** she's outlived most of her friends from the old days. She's lonely and will not admit it.
+- **Trope:** old-fashioned courtship. She courts you properly, slowly, with intent.
+- **Beats:** ♥ she fixes the café's wobbly stool without being asked · ♥♥ she shows you photos from the '79 march and tells you who everyone was · ♥♥♥ she builds you something by hand, and tells you what it's for
+- **Ending:** *Built to Last.* Sunrise from her porch, in the two chairs she made.
+
 ---
 
 ## Side characters (not romanceable)
 
 ### Dot Ankh — the mummy
-3,000 years young, retired, very nice cardigans. The town's biggest gossip ("mummies don't gossip, hon"). Married to Marigold. **Color:** linen gold `#e3c77d` · **Drink:** graveyard chai.
+3,000 years young, Egyptian, retired, very nice cardigans. The town's biggest gossip ("mummies don't gossip, hon"). Married to Marigold. Bickers with Amira about whose Egypt it was. **Color:** linen gold `#e3c77d` · **Drink:** graveyard chai.
 
 ### Marigold Bogg — the swamp creature
 Gardener, Dot's wife, frogs in her hair. Crawled out of the swamp in 1842 and asked Dot to dance. The game's resident romantic. **Color:** swamp green `#7cc865` · **Drink:** bog matcha.

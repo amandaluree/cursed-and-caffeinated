@@ -87,16 +87,16 @@ window.LC = (() => {
     {
       id: 'bea', hour: '7 PM', name: 'Bea', full: 'Beatrix "Bea" Thornbury', what: 'Gargoyle · clock tower night guard', color: '#9db1c6', sigil: '🗿', fav: 'cocoa', bond: 'night',
       greet: {
-        1: 'The bell over the door clanks. In walks seven feet of granite in a work jacket, wings folded tight, a ring of keys on her belt. Broad shoulders. A chipped jaw. She has to duck under the door frame.\n\n"Evening." Her voice is gravel in a slow river. She doesn\'t sit. She looms, politely.',
+        1: 'The bell over the door clanks. In walks seven feet of dark basalt in a work jacket, wings folded tight, a ring of keys on her belt. Broad shoulders. A chipped jaw. She has to duck under the door frame.\n\n"Evening." Her voice is gravel in a slow river. She doesn\'t sit. She looms, politely.',
         '*': 'Bea ducks under the door frame, brushes fog off her wings, and gives you a short nod. "Evening."\n\nShe has no idea she\'s met you before. That stings more than it should.',
       },
-      loved: { text: 'You slide the steaming mug across. Bea stares at it like it might bite.\n\n"Everyone in this town thinks I\'ll crack." She wraps both stone hands around it and closes her eyes, and something in her face goes soft and very old. "Haven\'t had cocoa since 1925."\n\nShe drinks it in one go and leaves a marshmallow mustache on solid granite. You don\'t mention it. You\'re a professional.', give: ['prove:hot', 'bea+1', 'known:bea'] },
+      loved: { text: 'You slide the steaming mug across. Bea stares at it like it might bite.\n\n"Everyone in this town thinks I\'ll crack." She wraps both stone hands around it and closes her eyes, and something in her face goes soft and very old. "Haven\'t had cocoa since 1925."\n\nShe drinks it in one go and leaves a marshmallow mustache on solid basalt. You don\'t mention it. You\'re a professional.', give: ['prove:hot', 'bea+1', 'known:bea'] },
       other: { text: '"…Thanks." She drinks it without a word. She\'s polite. She\'s also clearly somewhere else, glancing at the clock tower through the fogged-up window.' },
       asks: [
         { id: 'tower', again: true, label: 'Ask what she guards up there', give: ['fact:beaDawn'],
           text: '"The clock. The town. Mostly the pigeons, from each other."\n\nA pause. "You can see the whole valley from the top. Every light in every window. Everything except the sunrise." Her jaw works. "I\'m stone by then."' },
         { id: 'watched', again: true, label: 'Ask if gargoyles really freeze when watched', need: ['rule:watched'], give: ['bea+1', 'fact:towerInvite'],
-          text: 'Bea\'s mouth twitches. It might be the start of a grin. It\'s hard to tell, on granite.\n\n"Come up the tower on your break," she says, "and find out."\n\nShe ducks out into the fog before you can decide whether that was a dare or a date.' },
+          text: 'Bea\'s mouth twitches. It might be the start of a grin. It\'s hard to tell, on basalt.\n\n"Come up the tower on your break," she says, "and find out."\n\nShe ducks out into the fog before you can decide whether that was a dare or a date.' },
         { id: 'curse', again: true, label: 'Ask about her curse', need: ['fact:beaCurse'], give: ['bea+1'],
           text: 'She goes quiet for a long time.\n\n"Turned down the wrong man in 1926. He said if I loved stone so much, I could be it." She turns the mug in her big hands. "Agatha\'s tried every spell she has. Nothing sticks."\n\nA beat. "She tries too hard, Agatha. Always did."' },
       ],
