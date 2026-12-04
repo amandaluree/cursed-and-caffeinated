@@ -41,7 +41,7 @@ ChatGPT is bad at small details, so everything here is **simple on purpose**:
 | App icon (1) | Square 1024 × 1024 | PNG at `resources/icon.png` |
 | Title screen (1) | Tall 2:3 (1024 × 1536) | `art/title.jpg` |
 | Portraits (14) | Square 1024 × 1024 | `art/regulars/<name>.jpg` |
-| Your portraits (9) | Square 1024 × 1024 | `art/player/p1.jpg` … `p9.jpg` |
+| Your portraits (10) | Square 1024 × 1024 | `art/player/p1.jpg` … `p10.jpg` |
 | Places (13) | Tall 2:3 (1024 × 1536) | `art/places/<name>.jpg` |
 | Custom emoji (~30) | Square, **transparent background** | `art/emoji/<name>.png` |
 
@@ -64,7 +64,7 @@ That keeps them as PNGs and shrinks them to 256 × 256.
 All eleven love interests are in the game now. Every image shows up the moment you drop it in, so a good order is:
 
 1. **App icon** and **title screen** (sections 1 and 2).
-2. **Portraits:** the love interests (bea, nova, pip, ruthie, tala, lolly, mabel, gia, hollis, amira, kay), then dot, agatha, marigold, then the nine player portraits (p1 to p9).
+2. **Portraits:** the love interests (bea, nova, pip, ruthie, tala, lolly, mabel, gia, hollis, amira, kay), then dot, agatha, marigold, then the ten player portraits (p1 to p10).
 3. **Places:** cafe and shop, then each love interest's place.
 4. **Emoji:** the drinks, the game icons, then the places.
 
@@ -184,6 +184,11 @@ Players pick one of these on the "Who are you?" screen. They're the barista at T
 > A butch white woman barista in her thirties with lightly freckled skin and a proud dirty-blond mullet, short and spiky on top, long at the back, with a small silver hoop in one ear. She wears a plain black café apron over a white t-shirt with the sleeves rolled up, a pen tucked behind her ear. Cocky, friendly grin.
 
 If ChatGPT makes the hair a shag or a bob, reply: **"A real mullet: short on the top and sides, long at the back."**
+
+**`p10.jpg`** · engine red
+> A Black stud woman barista in her late twenties with dark brown skin and a crisp low fade, short tight curls on top with a sharp line-up, and a small gold chain at her neck. She wears a plain black café apron over a crisp red button-up shirt with the collar open and the sleeves rolled to the elbow. Smooth, confident half-smile.
+
+If ChatGPT softens her, reply: **"More masculine: a stud. Squarer jaw, sharper fade, button-up worn like a gentleman."**
 
 ---
 
