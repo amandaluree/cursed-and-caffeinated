@@ -1,17 +1,17 @@
 # Cursed & Caffeinated
 
-*One night. Five monsters. It keeps happening.*
+*One night. A café full of monsters. It keeps happening.*
 
 A sapphic monster time-loop mystery for iPhone (and Android), in the spirit of the *Rules for Sapphic Monsters* books: book-fair horror for grown-ups. Built the same way as Kiss Me, Killer and Swoonfolk: a plain web game wrapped with Capacitor 9 and built in the cloud by Codemagic, so no Mac is needed.
 
 ## The game
 
 - You work the night shift at **The Last Drop**, the only café in Fogbottom open after dark. It's Friday the 13th, and at midnight the clock strikes **thirteen** and the night starts over. You remember. Almost nobody else does.
-- **Five regulars**, one an hour (6 to 10 PM): Dot (mummy), Bea (gargoyle), Agatha (witch), Nova (banshee), Marigold (swamp creature). Serve each a drink (their favourite gets you better gossip) and ask one question.
+- **Two or three regulars an hour** (6 to 10 PM). You sit with one: serve her a drink (her favourite gets you more) and ask one question. Side characters: Dot (mummy), Agatha (witch), Marigold (swamp creature). Love interests so far: Bea (gargoyle), Nova (banshee), Pip (harpy), Ruthie (golem), Tala (troll), Lolly (lake monster). Mabel, Roz, Hollis, Amira and Mo are next (see CAST.md).
 - **Rules.** Monster rules go in your Rules journal, then get stamped **TRUE** or **RUMOR** as you prove them. A "hunch" always says what to try next.
-- **Your break, at 11 PM:** the clock tower (Bea), the radio booth (Nova), or, once you have a reason, Agatha's bait shop.
-- **Hearts.** Bea forgets you every midnight, so she has to be won over every night. Nova remembers every loop.
-- **Three endings:** Bea, Nova, or the whole town. The quickest finish takes 3 nights.
+- **Your break, at 11 PM:** the place of any love interest you've sat with (her scenes go up with her hearts; one of them is "your moment"), or, once you have a reason, Agatha's bait shop.
+- **Hearts.** Most love interests forget you every midnight, so they need 2♥ that night. Nova remembers every loop and needs 4♥.
+- **The finale.** Once Agatha gives you the clock's key, your break becomes the last night: whatever you've learned helps fix the clock, then you choose who to watch the sunrise with (anyone you've had your moment with and won over that night) or the whole town. Seven endings so far.
 
 ## Files
 

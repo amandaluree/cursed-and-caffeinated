@@ -225,3 +225,23 @@ img.emo { height: 1.2em; width: auto; vertical-align: -.25em; }
 .place { background-size: cover; background-position: center; }
 .place-hero { width: calc(100% + 36px); margin: -14px -18px 4px; aspect-ratio: 3 / 2; object-fit: cover; object-position: center 30%; display: block;
   -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+
+/* choosing who to sit with, when two or three come in at once */
+.who-list { display: flex; flex-direction: column; gap: 12px; }
+.pick-who { display: flex; gap: 14px; align-items: flex-start; text-align: left; padding: 14px; border-radius: 16px; border: 2px solid #000; border-left: 6px solid var(--c); background: var(--panel2); box-shadow: 4px 4px 0 #000; }
+.pick-who .portrait.xs { margin-top: 2px; }
+.pick-who .w-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pick-who b { font-family: var(--display); font-size: 22px; text-transform: uppercase; line-height: 1; }
+.pick-who small { color: var(--c); font-size: 13px; font-weight: 600; }
+.pick-who em { font-style: normal; font-size: 15px; color: var(--ink, #f3e6c8); opacity: .85; margin-top: 4px; }
+.pick-who .bond .h, .place .bond .h { font-size: 16px; }
+.place .bond { margin-top: 4px; }
+
+/* the finale */
+.finale h3 { font-family: var(--display); font-size: 22px; text-transform: uppercase; margin: 18px 0 10px; }
+.pieces { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-direction: column; gap: 8px; }
+.pieces li { background: #ffffff0d; border-left: 3px solid var(--slime); padding: 8px 12px; border-radius: 6px; }
+.place.sunrise { border-left: 6px solid var(--c, var(--pumpkin)); }
+.place.sunrise .portrait.xs { flex: none; }
+.finale .btn.ghost { margin-top: 14px; }
+.moment { font-family: var(--body); font-size: 12px; color: var(--slime); text-transform: none; font-weight: 600; margin-left: 4px; }
