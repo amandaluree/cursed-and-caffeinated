@@ -636,7 +636,6 @@
             <button class="btn ghost" data-act="howto">How to play</button>
           </div>
           ${(t => `<button class="book-btn" data-act="book"><span class="bk-icon" aria-hidden="true">📖</span><span><b>The Scrapbook</b><small>${t.got} of ${t.all} found · ${found} of ${endingTotal()} endings</small></span><span class="bk-bar" aria-hidden="true"><i style="width:${Math.round(100 * t.got / t.all)}%"></i></span></button>`)(bookTally())}
-          ${shelf('Love sapphic monsters?')}
         </div>
       </section>`;
     } else if (menuScreen === 'book') {
