@@ -29,8 +29,8 @@ ChatGPT is bad at small details, so everything here is **simple on purpose**:
 |---|---|---|
 | App icon (1) | Square 1024 × 1024 | PNG at `resources/icon.png` |
 | Title screen (1) | Tall 2:3 (1024 × 1536) | `art/title.jpg` |
-| Portraits (13) | Square 1024 × 1024 | `art/regulars/<name>.jpg` |
-| Places (12) | Tall 2:3 (1024 × 1536) | `art/places/<name>.jpg` |
+| Portraits (14) | Square 1024 × 1024 | `art/regulars/<name>.jpg` |
+| Places (13) | Tall 2:3 (1024 × 1536) | `art/places/<name>.jpg` |
 | Custom emoji (~30) | Square, **transparent background** | `art/emoji/<name>.png` |
 
 ChatGPT's files are big. To shrink them for the app:
@@ -103,6 +103,11 @@ Every prompt names a **real skin tone**. If ChatGPT drifts lighter or changes it
 **`ruthie.jpg`** · clay terracotta
 > A 67-year-old butch golem woman made of smooth warm brown clay, with close-cropped silver hair, reading glasses on a cord, and one simple Hebrew letter pressed into her forehead. She wears a plain work shirt with a carpenter's pencil behind her ear. Kind, crinkly-eyed smile.
 
+**`tala.jpg`** · coral
+> A tall, very muscular Filipina-American troll woman in her late thirties with warm brown skin, broad strong shoulders and arms, two small tusks, pointed ears, and black hair in a high ponytail. She wears a plain coral tank top. Warm, protective, confident smile.
+
+If ChatGPT makes her less muscular, reply: **"Much more muscular: a bodybuilder's shoulders and arms."**
+
 ### Side characters
 
 **`dot.jpg`** · linen gold
@@ -135,6 +140,7 @@ Start the places chat with this style line, then add each place:
 | **`stairs.jpg`** | midnight indigo | The dark space under a wooden staircase, one mug on the bottom step. |
 | **`penthouse.jpg`** | gold | A grand penthouse window looking over the town, one velvet armchair. |
 | **`garage.jpg`** | engine red | A small auto garage at night, one old truck with its hood up, a toolbox, a radio on a shelf. |
+| **`gym.jpg`** | coral | A gym tucked under an old stone bridge at night: a weight rack, a bench, one hanging lamp. |
 | **`woodshop.jpg`** | clay terracotta | A warm woodshop with a workbench, hand tools on a pegboard, and two handmade wooden chairs. |
 
 ---
@@ -162,6 +168,7 @@ Then ask for each one on its own line: **"Same style: [what]."** Save each as th
 | `whipped.png` | a ridiculous drink piled with whipped cream and a cherry | (Pip's drink) |
 | `pourover.png` | a glass pour-over coffee maker | (Amira's drink) |
 | `coldbrew.png` | a big glass jug of cold brew coffee | (Mo's drink) |
+| `shake.png` | a giant mocha protein shake in a shaker bottle | (Tala's drink) |
 | `eggcream.png` | a tall soda-fountain glass of chocolate egg cream with a straw | (Ruthie's drink) |
 
 ### Game icons
@@ -192,4 +199,5 @@ Then ask for each one on its own line: **"Same style: [what]."** Save each as th
 | `stairs.png` | two glowing eyes in the dark | (Hollis's place) |
 | `penthouse.png` | a tall building with one lit window at the top | (Amira's place) |
 | `garage.png` | a wrench | (Mo's place) |
+| `gym.png` | a dumbbell | (Tala's place) |
 | `woodshop.png` | a carpenter's hammer | (Ruthie's place) |

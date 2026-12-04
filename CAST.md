@@ -1,27 +1,27 @@
 # Cursed & Caffeinated: cast bible
 
-The writing guide for everyone in Fogbottom. Ten love interests, three side characters, one time loop.
+The writing guide for everyone in Fogbottom. Eleven love interests, three side characters, one time loop.
 
-**Status:** Bea, Nova, Dot, Marigold and Agatha are written in `data.js` (Bea and Nova need small updates to match this bible). The other eight are designed here and not written yet.
+**Status:** Bea, Nova, Dot, Marigold and Agatha are written in `data.js` (Bea and Nova need small updates to match this bible). The other nine are designed here and not written yet.
 
 ## The rules of the cast
 
 - **All love interests are adult women** (Hollis is nonbinary and sapphic). Romance is suggestive and fades to black. Nothing explicit.
 - **Real people first, monsters second.** Everyone has a real skin tone and heritage; the monster part is *features* (horns, antennae, wings, a long neck, stitches). Hollis is the only exception: a shadow has no skin.
 - **Every trait is one part of a whole person, never the joke.** Pip is a trans woman *and* the fastest courier in the county. Roz has a prosthetic arm *and* is the best surgeon in three towns. Lolly is fat, fifty-six *and* the most desired woman in the game.
-- **Nobody stands in for a whole group alone.** Five women of color, two fat women, two butches with very different energy, two older women.
+- **Nobody stands in for a whole group alone.** Six women of color, two fat women, three butches with very different energy, a muscle mommy, two older women.
 - **Every love interest has:** a monster **rule** (true or rumor), a **favourite drink**, a **break location**, a **piece of the midnight mystery**, three **heart beats**, and her own **dawn ending**.
 - **Monsters are new to this game.** No werewolves, witches (as love interests), gorgons, mermaids, ghosts, vampires or nine-tails, so the game sits next to the *Rules for Sapphic Monsters* books without repeating them.
-- **Before launch:** get a paid sensitivity read, especially for Bea, Pip, Hollis, Mo and Ruthie.
+- **Before launch:** get a paid sensitivity read, especially for Bea, Pip, Hollis, Mo, Ruthie and Tala.
 
 ## Who covers what
 
-| | Bea | Nova | Lolly | Mabel | Roz | Pip | Hollis | Amira | Mo | Ruthie |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Heritage | Black American | Irish | Mexican-American | Korean-American | Italian-American | Puerto Rican | (a shadow) | Egyptian | Indian-American | Jewish (Brooklyn) |
-| Presentation | **butch / stud** | **alt femme** | **femme** | **femme** | **soft butch** | femme | **masc** | **femme** | **butch** | **butch** |
-| Age | looks 40 | 30s | **56** | 29 | 40s | 26 | unknown | ageless | 34 | **67** |
-| Also | | punk | **fat**, widowed | **autistic**, shy | **disabled** | **trans** | **nonbinary** | femme domme | **fat** | out since 1977 |
+| | Bea | Nova | Lolly | Mabel | Roz | Pip | Hollis | Amira | Mo | Ruthie | Tala |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Heritage | Black American | Irish | Mexican-American | Korean-American | Italian-American | Puerto Rican | (a shadow) | Egyptian | Indian-American | Jewish (Brooklyn) | Filipina-American |
+| Presentation | **butch / stud** | **alt femme** | **femme** | **femme** | **soft butch** | femme | **masc** | **femme** | **butch** | **butch** | **muscle mommy** |
+| Age | looks 40 | 30s | **56** | 29 | 40s | 26 | unknown | ageless | 34 | **67** | 38 |
+| Also | | punk | **fat**, widowed | **autistic**, shy | **disabled** | **trans** | **nonbinary** | femme domme | **fat** | out since 1977 | **muscular**, caretaker |
 
 ## The midnight mystery
 
@@ -41,6 +41,7 @@ To break the loop you need the pieces, and each love interest holds one:
 | Amira | She owns the clock tower. Nobody touches it without answering her riddle. |
 | Mo | She built the vault lock on the bait shop's back room. She can open it. |
 | Ruthie | She rebuilt the clock's gears in 1979. She knows how to make it strike twelve. |
+| Tala | The hourglass weighs four hundred pounds. She's the only one in town who can lift it. |
 
 **The finale:** you gather enough pieces, the whole town stays up with Bea, the hourglass breaks, the clock strikes twelve, and the sun rises. **Then you choose who you watch the sunrise with.** That choice is the romance ending. (If nobody's heart is high enough, you get the Whole Town ending.)
 
@@ -51,7 +52,7 @@ The café is busier now: two or three people come in each hour, and you can only
 | Hour | At the counter |
 |---|---|
 | 6 PM | Dot · Pip · Ruthie |
-| 7 PM | Bea · Mabel |
+| 7 PM | Bea · Mabel · Tala (after closing the gym) |
 | 8 PM | Agatha · Roz (before her shift) · Mo |
 | 9 PM | Nova · Lolly |
 | 10 PM | Marigold · Amira |
@@ -154,6 +155,15 @@ The café is busier now: two or three people come in each hour, and you can only
 - **Trope:** old-fashioned courtship. She courts you properly, slowly, with intent.
 - **Beats:** ♥ she fixes the café's wobbly stool without being asked · ♥♥ she shows you photos from the '79 march and tells you who everyone was · ♥♥♥ she builds you something by hand, and tells you what it's for
 - **Ending:** *Built to Last.* Sunrise from her porch, in the two chairs she made.
+
+### 11. Tala Reyes — the troll
+- **Who:** Filipina-American, 38. Owns Under the Bridge, the gym beneath the old stone bridge, and coaches the town's kids' wrestling team for free. Warm brown skin, six foot four, shoulders like a doorframe, small tusks, pointed ears, black hair in a high ponytail. **Muscle mommy.** Protective, warm, bossy about breakfast, calls you "sweetheart," and will absolutely pick you up to make a point.
+- **Color:** coral `#ff7f5c` · **Drink:** a triple-shot mocha protein shake the size of your head · **Break:** the gym under the bridge
+- **Rule:** "Trolls charge a toll to cross their bridge." **TRUE.** Her toll is one true thing about yourself. She remembers every one.
+- **Wound:** she takes care of everyone. Nobody has ever taken care of her, and she doesn't know how to let them.
+- **Trope:** the caretaker gets cared for. She looks after you all night; the romance is you looking after her.
+- **Beats:** ♥ she lifts the espresso machine one-handed to fix the plug behind it · ♥♥ she teaches you to deadlift, then makes you eat a real meal · ♥♥♥ she falls asleep with her head in your lap and lets herself
+- **Ending:** *Spot Me.* She carries you to the top of the bridge so you can see the sunrise first.
 
 ---
 
