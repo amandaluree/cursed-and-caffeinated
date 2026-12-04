@@ -63,6 +63,24 @@
   function loadSave() { try { const s = JSON.parse(localStorage.getItem(SAVE)); return s && s.v === 3 ? s : null; } catch (e) { return null; } }
   function loadEndings() { try { return JSON.parse(localStorage.getItem(ENDINGS)) || {}; } catch (e) { return {}; } }
   function foundEnding(id) { const e = loadEndings(), fresh = !e[id]; e[id] = e[id] || Date.now(); localStorage.setItem(ENDINGS, JSON.stringify(e)); return fresh; }
+  /* the scrapbook: everything you've found in any week, kept across every week you play.
+     kinds: met (people), favs (favourite drinks), scenes ('id:at' break scenes), fests ('fest:id', 'fest:kiss', 'fest:sneak'), rules (proven) */
+  const BOOK = 'lc-book-v1';
+  function loadBook() { try { return JSON.parse(localStorage.getItem(BOOK)) || {}; } catch (e) { return {}; } }
+  function keep(kind, id, loud) {
+    const b = loadBook(); b[kind] = b[kind] || {};
+    if (b[kind][id]) return;
+    b[kind][id] = Date.now(); localStorage.setItem(BOOK, JSON.stringify(b));
+    if (loud) toast('📖 New in your scrapbook');
+  }
+  /* fill the scrapbook in from a week in progress (weeks played before the scrapbook existed, too) */
+  function bookFrom(s) {
+    if (!s) return;
+    Object.keys(s.met || {}).forEach(id => keep('met', id));
+    Object.keys(s.known || {}).forEach(id => keep('favs', id));
+    Object.keys(s.rules || {}).filter(id => s.rules[id].proven).forEach(id => keep('rules', id));
+    L.VISITORS.forEach(v => (v.break || []).forEach(b => ((s.memories || {})[v.id] || []).includes(b.title) && keep('scenes', v.id + ':' + b.at)));
+  }
 
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const NAME_MAX = 16, OWN_MAX = 20;
@@ -143,7 +161,7 @@
   function sit(id) {
     const firstMeet = !S.met[id];
     S.visits = S.visits || {}; S.visits[id] = (S.visits[id] || 0) + 1;
-    S.night.with = id; S.met[id] = true; S.screen = 'shift';
+    S.night.with = id; S.met[id] = true; S.screen = 'shift'; keep('met', id);
     const day = diaryDay(); if (!day.sat.includes(id)) day.sat.push(id);
     enterVisitor(firstMeet);
   }
@@ -181,7 +199,7 @@
       } else if (k === 'prove') {
         if (!S.rules[x]) S.rules[x] = { n: ruleCount() + 1, by: by || null, proven: false };
         if (!S.rules[x].proven) {
-          S.rules[x].proven = true; S.night.learned.push(g);
+          S.rules[x].proven = true; S.night.learned.push(g); keep('rules', x);
           notes += `<div class="gain stamp ${L.RULES[x].truth}">Rule #${S.rules[x].n} stamped <b>${stampWord(x)}</b></div>`;
           toast(`Rule #${S.rules[x].n}: <b>${stampWord(x)}</b>`); N.haptic('heavy');
         }
@@ -197,7 +215,7 @@
         S.keeps[v.id] = (S.keeps[v.id] || 0) + 1;
         notes += `<div class="gain heart">♥ ${v.name} warms to you</div>`;
       } else if (k === 'known') {
-        S.known[x] = true;
+        S.known[x] = true; keep('favs', x);
       }
     });
     return notes;
@@ -317,6 +335,7 @@
         if (b.beat) S.seen[v.id] = true;
         S.memories = S.memories || {}; const mem = (S.memories[v.id] = S.memories[v.id] || []);
         if (!mem.includes(b.title)) mem.push(b.title);
+        keep('scenes', v.id + ':' + b.at, true);
         sceneThen(b, apply(b.give, v.id), id);
       }
       N.haptic('medium'); save(); render();
@@ -328,6 +347,7 @@
       if (S.night.warmed) delete S.night.warmed[v.id]; // a festival is worth one more ♥, even if she already warmed to you tonight
       S.memories = S.memories || {}; const mem = (S.memories[v.id] = S.memories[v.id] || []);
       if (!mem.includes(f.name)) mem.push(f.name);
+      keep('fests', f.id + ':' + v.id, true);
       const who = t => t.replace(/\{who\}/g, v.name);
       sceneThen({ title: f.name, text: [who(f.text), (L.FEST_LINES || {})[v.id], who(f.close)].filter(Boolean).join('\n\n') }, apply(['love+1'], v.id), f.id);
       S.scene.fest = v.id;
@@ -341,6 +361,7 @@
       S.scene.html += `<div class="you-did">${kind === 'kiss' ? '💋 You kiss' : '🌙 You sneak off with'} ${v.name}.</div>` + paras(f[kind].replace(/\{who\}/g, v.name));
       const mem = S.memories[v.id], note = kind === 'kiss' ? `A kiss at ${f.name}` : `Snuck off from ${f.name}`;
       if (!mem.includes(note)) mem.push(note);
+      keep('fests', f.id + ':' + kind, true);
       N.haptic('medium'); save(); render();
     },
     toMidnight() {
@@ -367,6 +388,7 @@
 
     title() { S = null; menuScreen = 'title'; renderMenu(); },
     howto() { S = null; menuScreen = 'howto'; renderMenu(); },
+    book() { S = null; menuScreen = 'book'; renderMenu(); window.scrollTo(0, 0); },
     myPr(el) { player.pr = el.dataset.g; savePlayer(); N.haptic('light'); renderMenu(); if (player.pr === 'own') { const i = document.getElementById('my-pr'); i && i.focus(); } },
     myLook(el) { player.look = el.dataset.id; savePlayer(); N.haptic('light'); renderMenu(); },
   };
@@ -426,6 +448,68 @@
       return '';
     }).join('');
     return items ? `<ul class="learned">${items}</ul>` : '<p class="muted">Nothing new tonight. It happens. Try somebody else\'s favourite drink, or a different question.</p>';
+  }
+
+  /* ---------- the scrapbook page: everything there is to find, and what you've found ---------- */
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  /* every keepsake there is, each with got / not, in the order the page shows them */
+  function bookEntries() {
+    const b = loadBook(), ends = loadEndings(), has = (k, id) => !!(b[k] || {})[id];
+    const people = loves().map(v => ({ v, met: has('met', v.id), items: [
+      { k: 'fav', got: has('favs', v.id) },
+      ...(v.break || []).map(br => ({ k: 'scene', br, got: has('scenes', v.id + ':' + br.at) })),
+      ...(v.ending ? [{ k: 'end', got: !!ends[v.id] }] : []),
+    ] }));
+    const fests = L.FESTIVALS.map(f => ({ f, who: loves().filter(v => has('fests', f.id + ':' + v.id)), kiss: has('fests', f.id + ':kiss'), sneak: has('fests', f.id + ':sneak') }));
+    const rules = Object.keys(L.RULES).map(id => ({ id, got: has('rules', id) }));
+    return { people, town: !!ends[L.TOWN_ENDING.id], fests, rules };
+  }
+  function bookTally() {
+    const e = bookEntries();
+    const items = [].concat(...e.people.map(p => p.items)).map(i => i.got).concat(e.town, e.fests.map(x => x.who.length > 0), e.rules.map(r => r.got));
+    return { got: items.filter(Boolean).length, all: items.length };
+  }
+  function bookPage() {
+    bookFrom(loadSave());
+    const e = bookEntries(), t = bookTally(), now = festNow();
+    const person = ({ v, met, items }) => {
+      const p = P(v), n = items.filter(i => i.got).length, done = n === items.length;
+      const line = i => {
+        if (i.k === 'fav') { const d = byId(L.DRINKS, v.fav); return i.got ? `<li class="got">${d.icon} ${d.name}</li>` : `<li>🔒 ${p.She === 'They' ? 'Their' : 'Her'} favourite drink</li>`; }
+        if (i.k === 'scene') return i.got ? `<li class="got">✦ ${i.br.title}</li>`
+          : `<li>🔒 ${i.br.beat ? 'Your moment: a' : 'A'} break at ${v.place.name}${i.br.at ? ` at ${i.br.at}♥` : ''}${i.br.need ? `, once you know ${p.her} rule` : ''}</li>`;
+        return i.got ? `<li class="got sun">🌅 ${v.ending.title}</li>` : `<li>🔒 Watch the sunrise together</li>`;
+      };
+      return `<div class="bk-person${done ? ' done' : ''}${met ? '' : ' unmet'}" style="--c:${v.color}">
+        <div class="bk-who">${portrait(v, 'xs', done ? 'blush' : n ? 'smile' : '')}<div><b>${met ? v.name : '???'}</b><small>${met ? v.what.split(' · ')[0] : 'Not met yet'}</small></div><span class="bk-n">${done ? '★' : `${n}/${items.length}`}</span></div>
+        <ul>${items.map(line).join('')}</ul>
+      </div>`;
+    };
+    const fest = ({ f, who, kiss, sneak }) => {
+      const when = `${MONTHS[f.months[0]]}–${MONTHS[f.months[1]]}`, on = f.id === now.id;
+      return `<div class="bk-fest${who.length ? ' got' : ''}">
+        <span class="bk-f-icon">${who.length ? f.icon : '🔒'}</span>
+        <div><b>${f.name}</b><small>${when}${on ? ' · <em>on now</em>' : ''}</small>
+        <p>${who.length ? `You went with ${who.map(v => v.name).join(', ')}.${kiss ? ' 💋' : ''}${sneak ? ' 🌙' : ''}` : on ? 'On this season. Take someone on Thursday.' : `Comes round in ${when}. Play then to find it.`}</p></div>
+      </div>`;
+    };
+    return `<section class="page book">
+      <p class="kicker">Kept behind the register</p>
+      <h2>The Scrapbook</h2>
+      <p class="muted">Everything you've found, in every week you've worked. Some things only happen with the right person, on the right night, or at the right time of year. Play again to fill it in.</p>
+      <div class="bk-total"><b>${t.got}<small> / ${t.all}</small></b><span class="bk-bar"><i style="width:${Math.round(100 * t.got / t.all)}%"></i></span></div>
+      <h3>Your sweethearts</h3>
+      <p class="muted small">For each one: a favourite drink, every break scene, and a sunrise.</p>
+      <div class="bk-people">${e.people.slice().sort((a, b) => b.items.filter(i => i.got).length - a.items.filter(i => i.got).length || b.met - a.met).map(person).join('')}</div>
+      <h3>Everybody</h3>
+      <div class="bk-fest${e.town ? ' got' : ''}"><span class="bk-f-icon">${e.town ? '🌅' : '🔒'}</span><div><b>${e.town ? L.TOWN_ENDING.title : 'The whole town'}</b><p>${e.town ? 'You watched the sunrise with all of Fogbottom.' : 'Break the curse, and choose the whole town.'}</p></div></div>
+      <h3>Festivals</h3>
+      <p class="muted small">One a season, by the real calendar. 💋 a kiss, 🌙 snuck off.</p>
+      <div class="bk-fests">${e.fests.map(fest).join('')}</div>
+      <h3>Rules proven</h3>
+      <ul class="bk-rules">${e.rules.map(r => r.got ? `<li class="got ${L.RULES[r.id].truth}"><b>${stampWord(r.id)}</b> ${L.RULES[r.id].text}</li>` : `<li>🔒 ???</li>`).join('')}</ul>
+      <button class="btn" data-act="title">← Title screen</button>
+    </section>`;
   }
 
   /* ---------- you: your name tag, the week on a calendar, and a diary of each night ---------- */
@@ -525,6 +609,7 @@
     let h = '';
     if (menuScreen === 'title') {
       const saved = loadSave(), live = saved && saved.screen !== 'ending', found = endingsFound();
+      bookFrom(saved);
       h = `<section class="title-screen">
         <div class="title-art" aria-hidden="true"><div class="moon"></div><div class="tower"><i></i></div><div class="fog"></div></div>
         <div class="title-inner">
@@ -537,9 +622,11 @@
             <button class="btn ${live ? '' : 'primary'}" data-act="newRun">${live ? 'Start over' : 'Open the café'}</button>
             <button class="btn ghost" data-act="howto">How to play</button>
           </div>
-          <p class="endings-found">Endings found: <b>${found} / ${endingTotal()}</b></p>
+          ${(t => `<button class="book-btn" data-act="book"><span class="bk-icon" aria-hidden="true">📖</span><span><b>The Scrapbook</b><small>${t.got} of ${t.all} found · ${found} of ${endingTotal()} endings</small></span><span class="bk-bar" aria-hidden="true"><i style="width:${Math.round(100 * t.got / t.all)}%"></i></span></button>`)(bookTally())}
         </div>
       </section>`;
+    } else if (menuScreen === 'book') {
+      h = bookPage();
     } else if (menuScreen === 'you') {
       h = `<section class="page you">
         <p class="kicker">Before your first shift</p>
@@ -566,7 +653,7 @@
         <button class="btn primary" data-act="title">Got it</button>
       </section>`;
     }
-    const back = { you: 'title', howto: 'title' }[menuScreen];
+    const back = { you: 'title', howto: 'title', book: 'title' }[menuScreen];
     if (back) h = h.replace(/^\s*<section class="page[^"]*"[^>]*>/, m => m + `<div class="menu-bar"><button class="back-arrow" data-act="${back}" aria-label="Back"><span aria-hidden="true">‹</span> Back</button></div>`);
     paint(h, 'menu:' + menuScreen);
   }

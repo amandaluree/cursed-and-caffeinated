@@ -411,3 +411,44 @@ h1 span { font-size: .8em; }
 .me-stats li { background: var(--panel); border: 2px solid #000; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; }
 .me-stats b { font-family: var(--display); font-weight: 400; font-size: 30px; color: var(--slime); line-height: 1; }
 .me-stats small { color: var(--muted); font-size: 14px; }
+
+/* the scrapbook */
+.book-btn { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 12px; width: 100%; margin-top: 16px; padding: 12px 14px;
+  background: var(--paper); color: var(--paper-ink); border: 3px solid #000; border-radius: 14px; box-shadow: 4px 4px 0 var(--purple); text-align: left; font: inherit; }
+.book-btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--purple); }
+.book-btn .bk-icon { font-size: 34px; grid-row: span 2; }
+.book-btn b { display: block; font-family: var(--display); font-weight: 400; font-size: 22px; text-transform: uppercase; letter-spacing: .03em; line-height: 1; }
+.book-btn small { display: block; font-size: 14px; margin-top: 3px; }
+.bk-bar { display: block; height: 10px; border-radius: 99px; background: #2a1c1022; border: 2px solid #000; overflow: hidden; }
+.bk-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--slime), var(--slime2)); }
+.bk-total { display: flex; align-items: center; gap: 14px; margin: 14px 0 6px; }
+.bk-total b { font-family: var(--display); font-weight: 400; font-size: 44px; color: var(--slime); line-height: 1; white-space: nowrap; }
+.bk-total b small { font-size: 22px; color: var(--muted); }
+.bk-total .bk-bar { flex: 1; height: 14px; background: var(--panel); }
+.bk-people { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.bk-person { background: var(--panel); border: 2px solid #000; border-left: 5px solid var(--c); border-radius: 14px; padding: 10px 12px; }
+.bk-person.done { box-shadow: 0 0 0 2px var(--c), 0 0 18px color-mix(in srgb, var(--c) 45%, transparent); }
+.bk-who { display: flex; align-items: center; gap: 12px; }
+.bk-who .portrait.xs { width: 56px; height: 56px; }
+.bk-who b { display: block; font-family: var(--display); font-weight: 400; font-size: 21px; text-transform: uppercase; line-height: 1; }
+.bk-who small { color: var(--c); font-size: 14px; font-weight: 600; }
+.bk-n { margin-left: auto; font-family: var(--display); font-size: 20px; color: var(--muted); }
+.bk-person.done .bk-n { color: var(--c); font-size: 26px; }
+.bk-person.unmet .portrait img { filter: brightness(0) saturate(0); opacity: .55; }
+.bk-person.unmet .portrait .sigil { filter: brightness(0); opacity: .4; }
+.bk-person ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.bk-person li { font-size: 14px; line-height: 1.3; padding: 6px 8px; border-radius: 8px; border: 2px dashed #ffffff22; color: var(--muted); }
+.bk-person li.got { border: 2px solid #000; background: var(--panel2); color: var(--ink); font-weight: 600; }
+.bk-person li.sun { color: var(--pumpkin); }
+.bk-fests { display: flex; flex-direction: column; gap: 10px; }
+.bk-fest { display: flex; gap: 12px; align-items: flex-start; background: var(--panel); border: 2px dashed #ffffff22; border-radius: 14px; padding: 10px 12px; color: var(--muted); }
+.bk-fest.got { border: 2px solid #000; color: var(--ink); box-shadow: 3px 3px 0 var(--pumpkin); }
+.bk-f-icon { font-size: 30px; line-height: 1; }
+.bk-fest b { display: block; font-family: var(--display); font-weight: 400; font-size: 18px; text-transform: uppercase; line-height: 1.1; color: var(--ink); }
+.bk-fest small { font-size: 13px; } .bk-fest small em { color: var(--slime); font-style: normal; font-weight: 700; }
+.bk-fest p { margin: 4px 0 0; font-size: 15px; line-height: 1.4; }
+.bk-rules { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.bk-rules li { font-size: 15px; line-height: 1.35; padding: 8px 10px; border-radius: 10px; border: 2px dashed #ffffff22; color: var(--muted); }
+.bk-rules li.got { border: 2px solid #000; background: var(--panel); color: var(--ink); }
+.bk-rules li b { font-family: var(--display); font-weight: 400; font-size: 13px; padding: 2px 6px; border-radius: 6px; margin-right: 4px; }
+.bk-rules li.true b { background: var(--slime); color: #12200a; } .bk-rules li.rumor b { background: var(--purple); color: #fff; }
