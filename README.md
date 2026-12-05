@@ -39,7 +39,7 @@ To test in a browser: `node scripts/serve.mjs`, then open http://localhost:5174 
 ## Getting it onto TestFlight
 
 1. `npm install`, then `npx cap add ios` (and `npx cap add android`) to create the native projects.
-2. Put a 1024×1024 icon at `resources/icon.png`, then run `npm run icons`.
+2. The icon is `resources/icon.png` (1024×1024, no transparency: Apple rejects icons with an alpha channel). It is already copied into the iOS project, along with a matching launch splash. If you change it, run `npm run icons`.
 3. In App Store Connect, create the app named **Cursed & Caffeinated** (subtitle: *Sapphic Monster Dating Sim*) with bundle id `com.cursedandcaffeinated.app`, and paste its Apple ID into `codemagic.yaml`. (Under the icon on the home screen it says just "Cursed", from `appName` in `capacitor.config.json`, because iOS cuts long names off.)
 4. Push to a private GitHub repo, connect it in Codemagic (same account and App Store Connect key as Kiss Me, Killer), and run **iOS → TestFlight**.
 
