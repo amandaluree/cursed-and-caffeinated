@@ -1,8 +1,9 @@
 // Captures App Store screenshots at 1320x2868 (440x956 CSS px at 3x) via headless Chrome + CDP.
-// Usage: node scripts/app-store-shots.mjs <game folder> <out folder> [shot numbers, e.g. 2,5]
+// Usage: [SIZE=402x874] node scripts/app-store-shots.mjs <game folder> <out folder> [shot numbers, e.g. 2,5]
 import { spawn } from 'node:child_process';
 import { writeFileSync, mkdirSync } from 'node:fs';
 const [game, out, only] = process.argv.slice(2);
+const [W, Ht] = (process.env.SIZE || '440x956').split('x').map(Number); // CSS px at 3x: 440x956 = 6.9" (1320x2868), 402x874 = 6.3" (1206x2622)
 mkdirSync(out, { recursive: true });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -20,7 +21,7 @@ ws.addEventListener('message', e => { const m = JSON.parse(e.data); if (m.id && 
 const cdp = (method, params = {}) => new Promise(r => { const id = ++n; wait[id] = r; ws.send(JSON.stringify({ id, method, params })); });
 const js = async expr => { const r = await cdp('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true }); if (r.result.exceptionDetails) throw new Error(expr + '\n' + JSON.stringify(r.result.exceptionDetails)); return r.result.result.value; };
 
-await cdp('Emulation.setDeviceMetricsOverride', { width: 440, height: 956, deviceScaleFactor: 3, mobile: true });
+await cdp('Emulation.setDeviceMetricsOverride', { width: W, height: Ht, deviceScaleFactor: 3, mobile: true });
 await cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
 await cdp('Page.enable');
 const load = async () => { await cdp('Page.navigate', { url: 'http://127.0.0.1:5174/' }); await sleep(2500); };
