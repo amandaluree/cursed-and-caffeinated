@@ -17,7 +17,7 @@ workflows:
         distribution_type: app_store
         bundle_identifier: com.cursedandcaffeinated.app
       vars:
-        APP_STORE_APPLE_ID: 0000000000   # TODO: the new app's Apple ID from App Store Connect
+        APP_STORE_APPLE_ID: 6843185023   # Cursed & Caffeinated in App Store Connect
     scripts:
       # Capacitor 9's CLI needs Node 24+. Installed with retries, instead of the environment's node: key,
       # whose single download attempt once failed a Kiss Me, Killer build.
