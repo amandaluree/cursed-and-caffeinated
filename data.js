@@ -74,6 +74,145 @@ window.LC = (() => {
     { id: 'coldbrew', name: 'Cold Brew by the Jug', icon: '🫙', desc: `Steeped overnight. Served by the jug, not the glass.` },
   ];
 
+  /* ---------- making the drink (brew.js) ----------
+     kind: which steps it takes (art: steam + latte art, shot: pull, circles: pour in circles, steep: tea timer,
+     topping: pour + toppings, tower: pour + whipped cream spiral, shake: pour + shake)
+     cup: mug, glass, teacup or shake (art/cups/<cup>.png once it exists); color: the drink; foam: the top, if it has one */
+  LC.BREW = {
+    coffee: { kind: 'shot', cup: 'mug', color: '#2a170c' },
+    cocoa: { kind: 'topping', cup: 'mug', color: '#5a3420' },
+    chai: { kind: 'art', cup: 'mug', color: '#b8743d', foam: '#f1dcc0' },
+    hibiscus: { kind: 'shake', cup: 'glass', color: '#c2183b', foam: '#e8506a' },
+    matcha: { kind: 'art', cup: 'mug', color: '#7fae3c', foam: '#dcefb4' },
+    latte: { kind: 'art', cup: 'mug', color: '#b98a5c', foam: '#efe0c8' },
+    whipped: { kind: 'tower', cup: 'shake', color: '#c99a6a' },
+    eggcream: { kind: 'shake', cup: 'glass', color: '#5e3c28', foam: '#efe4d6' },
+    shake: { kind: 'shake', cup: 'shake', color: '#7a5038', foam: '#b0876a' },
+    lavender: { kind: 'art', cup: 'mug', color: '#cdb8e8', foam: '#f4eefb' },
+    espresso: { kind: 'shot', cup: 'teacup', color: '#3b2314', foam: '#b8783c' },
+    pourover: { kind: 'circles', cup: 'glass', color: '#3a1f0e' },
+    caramel: { kind: 'art', cup: 'mug', color: '#c08048', foam: '#f2dcbc' },
+    cider: { kind: 'topping', cup: 'mug', color: '#c77d2a' },
+    bloodorange: { kind: 'shake', cup: 'glass', color: '#d9401f', foam: '#f07a52' },
+    tea: { kind: 'steep', cup: 'teacup', color: '#c58a3e' },
+    coldbrew: { kind: 'circles', cup: 'glass', color: '#24130a' },
+  };
+  /* latte art you can pour: the first two from the start, the rest earned with Perfect pours (count = Perfect pours needed) */
+  LC.ART_UNLOCKS = [['heart', 0], ['leaf', 0], ['moon', 2], ['bat', 4], ['tentacle', 7], ['skull', 10]];
+
+  /* how each regular reacts to how well you made it, whatever the drink: perfect, good, messy,
+     and heart (when you pour them a heart in latte art and it isn't messy). Shown above their usual drink line. */
+  LC.BREW_LINES = {
+    dot: {
+      perfect: `Dot holds the cup up to the light like a jeweller. "Hon, I've had drinks poured for pharaohs that looked worse than this. Much worse. One of them had a beetle in it."`,
+      good: `"Lovely, hon," Dot says, already halfway into a story about a priest she used to know, and drinks without looking.`,
+      messy: `Dot peers into the cup. "Well. It's very modern." She drinks it anyway. She's been buried with worse.`,
+      heart: `Dot sees the heart and pats your hand. "Oh, you're sweet. Marigold's going to hear about this, and she's going to be <em>thrilled</em> for me."`,
+    },
+    marigold: {
+      perfect: `Marigold beams, all leaves and mud. "Oh, that's lovely. Like a fern unrolling."`,
+      good: `"Thank you, petal," Marigold says, and drips a little pond water on the counter, which she apologizes for every time.`,
+      messy: `Marigold peers at it fondly. "Looks like my compost," she says. "That's a compliment. My compost is gorgeous."`,
+      heart: `Marigold sees the heart and giggles. "Don't let Dot see," she whispers. "She'll be jealous. Actually, do let her see. It'll do her good."`,
+    },
+    agatha: {
+      perfect: `Agatha squints at the cup. "Hm. Good hands, dear," she says. "You'd make a decent witch. Don't."`,
+      good: `Agatha grunts her approval and stirs it three times counterclockwise, for luck.`,
+      messy: `"That," Agatha says, "looks like a hex I botched in 1964." She drinks it anyway.`,
+      heart: `Agatha looks at the heart, then up at you, sharp as a tack. "Flirting with a woman my age, dear," she says. "Bold. Foolish. Keep it up."`,
+    },
+    pip: {
+      perfect: `Pip gasps like you've handed her a diamond. "Okay, that's GORGEOUS. That's going in my stash. Not the cup. The memory. Also maybe the cup."`,
+      good: `"Ayy, look at you!" Pip takes it in both gloves and gulps a third of it before you've even let go.`,
+      messy: `Pip tilts her head at the cup, then at you. "It's giving crime scene. I love it. Never change."`,
+      heart: `Pip sees the heart, goes as pink as her feathers, and very carefully takes a photo of it before she drinks. "No reason," she says. "Archival purposes."`,
+    },
+    ruthie: {
+      perfect: `Ruthie looks it over the way she'd check a joint. "Square, plumb and level," she says. "That's good work, doll. Somebody taught you right."`,
+      good: `Ruthie nods once. "Honest work," she says, which from her is a medal.`,
+      messy: `Ruthie peers over her reading glasses. "Measure twice, pour once, doll." She drinks every drop anyway.`,
+      heart: `Ruthie sees the heart and takes her glasses off, slowly, like she wants to see it properly. "Well," she says. "Nobody's poured me one of those since 1979." She doesn't stop smiling for a while.`,
+    },
+    bea: {
+      perfect: `Bea studies the cup for a long moment, stone still. "That's craftsmanship," she says at last. "I know craftsmanship. I live on a building."`,
+      good: `Bea nods once, which for Bea is a standing ovation.`,
+      messy: `Bea looks at the cup. Then at you. "It's fine," she says, in the voice she uses for pigeons.`,
+      heart: `Bea sees the heart and doesn't move at all, which is a gargoyle thing, except that the tips of her ears have gone warm. "Don't watch me drink this," she says. You look away. When you look back, the cup is empty and she's smiling.`,
+    },
+    mabel: {
+      perfect: `Mabel's antennae lift. "The proportions are perfect," she says, completely sincere. "I'd catalogue this. 641.877, coffee. With a gold star."`,
+      good: `"Thank you," Mabel says, and turns the cup exactly a quarter turn before she drinks, like always.`,
+      messy: `Mabel studies the cup carefully. "It's different from usual," she says. Then, quickly: "Different is okay. I'm practicing different."`,
+      heart: `Mabel stares at the heart. Her antennae go straight up. "Is that on purpose?" she asks. "You can tell me. I'm bad at knowing." You tell her it's on purpose. Her wings rustle under her cardigan for a full minute.`,
+    },
+    tala: {
+      perfect: `Tala whistles. "Look at that form, sweetheart. Textbook. I'd put you on the team."`,
+      good: `"Good stuff," Tala says, and checks you've eaten something today before she'll drink it.`,
+      messy: `Tala laughs, big and warm. "Hey, everybody fumbles a rep. You're still keeping me hydrated. That counts."`,
+      heart: `Tala sees the heart and goes very quiet for someone six foot four. "Nobody does stuff like this for me," she says. She holds the cup in both hands like it might get away.`,
+    },
+    gia: {
+      perfect: `Gia inspects it with surgeon's eyes. "Clean margins. Steady hands," she says. "I'd let you close."`,
+      good: `Gia drinks half of it standing up. "Adequate," she says, and from her that's a compliment.`,
+      messy: `Gia looks at the cup the way she looks at a bad X-ray. "I've seen worse," she says. "Usually on a gurney."`,
+      heart: `Gia looks at the heart for a long second. "Anatomically, that's wrong," she says. Then, quieter: "I like it better than the real thing." She doesn't drink it right away. She lets it sit there a while.`,
+    },
+    kay: {
+      perfect: `Kay holds it up and whistles. "That's a clean job. Like a fresh tune-up." She grins. "You do good work, pal."`,
+      good: `"Hits the spot," Kay says, and knocks her knuckles twice on the counter, which is how she says thank you.`,
+      messy: `Kay snorts. "Looks like my shop floor," she says. "Runs fine, though. That's what matters."`,
+      heart: `Kay sees the heart and goes red to the tips of her horns. "Ha," she says. "Ha. That's. Huh." She drinks it very fast and doesn't make eye contact for a while.`,
+    },
+    nova: {
+      perfect: `Nova raises an eyebrow. "Annoyingly good," she says. "Now I have to say so on air, and I hate it."`,
+      good: `Nova takes it without looking up from her setlist. "Fine," she says. "Better than fine. Don't tell anyone."`,
+      messy: `Nova looks at the cup. "Is this a cry for help? Because I can play you something sad."`,
+      heart: `Nova looks at the heart. Then at you. "Bold move, dedicating a drink to me without asking," she says. But she drinks it slowly, and she doesn't hide the smile fast enough.`,
+    },
+    lolly: {
+      perfect: `Lolly laughs, low and delighted. "Ay, look at you. Pretty <em>and</em> talented? Somebody should keep an eye on you."`,
+      good: `"Mm. That's nice," Lolly says, and winks at you over the rim.`,
+      messy: `Lolly looks at the cup and laughs so hard the windows rattle. "Oh, honey. It's ugly. I love it."`,
+      heart: `Lolly sees the heart and puts a hand over her own. "Careful," she says softly. "An old woman could take that seriously." For once, she isn't laughing.`,
+    },
+    amira: {
+      perfect: `Amira inspects the cup, unhurried. "Precise," she says. "I've had worse from people I paid a great deal more."`,
+      good: `"Acceptable," Amira says. Coming from her, it's practically a contract.`,
+      messy: `Amira regards the cup. "A riddle," she says. "What is brown, and should not be?" She drinks it anyway. She isn't wasteful.`,
+      heart: `Amira sees the heart and is silent long enough that you start to worry. "A declaration," she says at last, "in foam." She drinks it slowly. "Answered," she adds, and doesn't explain.`,
+    },
+    hollis: {
+      perfect: `From the dark under the stairs comes a soft, impressed hum. "It's beautiful," Hollis says. "I can see it from here. I see better in the dark."`,
+      good: `"Thank you," Hollis says, very politely, and a long shadowy hand takes the cup like it's something precious.`,
+      messy: `Hollis is quiet for a moment. "It's warm," they say kindly. "That's the important part."`,
+      heart: `The two soft lights under the stairs blink, slowly. "That's for me?" Hollis asks. "Nobody's ever… That's for me." The cup goes back into the dark very carefully, like it might break.`,
+    },
+    isla: {
+      perfect: `Isla whistles through her teeth. "Look at that. Steady as a flat sea," she says. "You've good hands, you."`,
+      good: `"Lovely," Isla says, and wheels a little closer to the counter to drink it.`,
+      messy: `Isla looks at it and grins. "Looks like the North Sea in a gale," she says. "I'm from there. I like it."`,
+      heart: `Isla sees the heart and laughs, surprised, a bit pink under the freckles. "Oh, you're trouble," she says. "Good trouble. The kind I'd swim out for."`,
+    },
+    tess: {
+      perfect: `Tess grins and signs something quick and emphatic, then writes it on a napkin for you: PERFECT. 10/10. GOOD DOG. She crosses out DOG and writes HUMAN.`,
+      good: `Tess gives you a thumbs up and a crooked grin, and wraps both hands around the cup.`,
+      messy: `Tess looks at the cup and tilts her head exactly like a puppy. Then she laughs, silently, and drinks it anyway.`,
+      heart: `Tess sees the heart and goes still. She points at it, then at herself, eyebrows up: <em>for me?</em> You nod. She presses her hand flat to her chest and keeps it there.`,
+    },
+    jo: {
+      perfect: `Jo holds the cup up like an Oscar. "Darling, that's a <em>close-up</em>," she says. "Somebody fix the lighting. We have a star."`,
+      good: `"Lovely, darling," Jo says, and drinks with her little finger out, the way they did in 1931.`,
+      messy: `Jo looks at it and sighs theatrically. "Every picture has a blooper reel, darling. This one's ours."`,
+      heart: `Jo sees the heart, and her fangs show, just a little, in a smile she can't help. "Oh, darling," she says. "In my day, that's how you told a girl. Then you waited ninety years for her to notice."`,
+    },
+    vivian: {
+      perfect: `Vivian makes a small note on her clipboard. "Exceeds expectations," she says. "I don't write that often. Ask anyone. Actually, don't."`,
+      good: `"Satisfactory," Vivian says, and ticks a box.`,
+      messy: `Vivian regards the cup. "I've filed paperwork on smaller disasters," she says, and drinks it anyway.`,
+      heart: `Vivian looks at the heart, then very deliberately caps her pen. "That's not on my list," she says. A pause. "I'm adding it to my list."`,
+    },
+  };
+
   /* ---------- the rules: what your journal fills with. truth: 'true' or 'rumor' ---------- */
   LC.RULES = {
     gossip: { text: 'Mummies don\'t gossip.', truth: 'rumor', proof: 'Dot told you this, then gossiped for ten straight minutes.' },
@@ -786,7 +925,7 @@ It is not a common name. She checks her watch three times before she finishes he
     `<b>Profiles.</b> Tap anyone's portrait (📖) to see everything you know about them. It fills in as you get to know them.`,
     '<b>You have seven nights.</b> Saturday the 7th to Friday the 13th, 6 PM to midnight. At midnight on Friday, the curse comes due.',
     '<b>Two or three regulars come in every hour.</b> You sit with one. Some people only turn up once you know where to look.',
-    '<b>Serve a drink.</b> Her favourite gets you more. <b>Ask one question</b> per visit. New questions open up as you learn more.',
+    '<b>Serve a drink.</b> Her favourite gets you more. Then make it yourself: steam, pour, shake, and trace latte art on the foam with your finger. A Perfect drink makes an impression, and a heart in the foam says something. (Rather skip it? Turn on <b>Quick serve</b> below.) <b>Ask one question</b> per visit. New questions open up as you learn more.',
     '<b>Rules.</b> Fogbottom runs on rules about monsters. Some are true, some are rumors. Your Rules journal stamps each one when you prove it.',
     '<b>Your break, at 11 PM.</b> Spend it with someone you\'ve met, or go somewhere you shouldn\'t.',
     '<b>Hearts.</b> Everyone remembers you, and every ♥ lasts all week. Each person can only warm to you by one ♥ a night, so take your time. At 4♥ a break at her place becomes your moment; win her to 5♥ after that, and she might watch the sunrise with you.',

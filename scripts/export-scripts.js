@@ -35,6 +35,11 @@ function visitorDoc(v) {
   if (v.loved.again) h += tag('loved.again') + `<p><b>Every time after that</b></p>` + paras(v.loved.again.text);
   if (v.loved.together) h += tag('loved.together') + `<p><b>Once you are together</b></p>` + paras(v.loved.together.text);
   if (v.other) h += tag('other') + `<p><b>Any other drink</b></p>` + paras(v.other.text);
+  const bl = (L.BREW_LINES || {})[id];
+  if (bl) {
+    h += `<h2>How well you made it</h2><p><i>Shown above the drink line when you serve ${v.they ? 'them' : 'her'} anything: Perfect, Good or Messy, or the heart line when you pour ${v.they ? 'them' : 'her'} a heart in latte art.</i></p>`;
+    for (const k of ['perfect', 'good', 'messy', 'heart']) h += block('brew.' + k, bl[k]);
+  }
   if (v.asks && v.asks.length) {
     h += `<h2>Things you can ask</h2>`;
     for (const a of v.asks) h += line('asks.' + a.id + '.label', a.label) + block('asks.' + a.id + '.text', a.text);

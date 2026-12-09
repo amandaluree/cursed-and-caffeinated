@@ -48,6 +48,7 @@
   let sheet = null;        // an open bottom sheet: 'drink' | 'ask'
   let cardAt = null;       // which conversation card is showing (null = the newest)
   let revealCard = false, lastView = '';
+  let striking = false; // the clock just struck: XIII shakes the screen
   let menuScreen = 'title';
   let player = loadPlayer();
 
@@ -164,6 +165,7 @@
     const firstMeet = !S.met[id];
     S.visits = S.visits || {}; S.visits[id] = (S.visits[id] || 0) + 1;
     S.night.with = id; S.met[id] = true; S.screen = 'shift'; keep('met', id);
+    arriving = true; if (vis(id).hour !== 'any') fx('bell'); // the bell over the door (Hollis and Vivian are already here)
     const day = diaryDay(); if (!day.sat.includes(id)) day.sat.push(id);
     enterVisitor(firstMeet);
   }
@@ -203,7 +205,7 @@
         if (!S.rules[x].proven) {
           S.rules[x].proven = true; S.night.learned.push(g); keep('rules', x);
           notes += `<div class="gain stamp ${L.RULES[x].truth}">Rule #${S.rules[x].n} stamped <b>${stampWord(x)}</b></div>`;
-          toast(`Rule #${S.rules[x].n}: <b>${stampWord(x)}</b>`); N.haptic('heavy');
+          toast(`Rule #${S.rules[x].n}: <b>${stampWord(x)}</b>`); N.haptic('heavy'); fx('stamp');
         }
       } else if (k === 'fact' && !S.facts[x]) {
         S.facts[x] = true; S.night.learned.push(g);
@@ -216,6 +218,7 @@
         S.night.warmed[v.id] = true;
         S.keeps[v.id] = (S.keeps[v.id] || 0) + 1;
         notes += `<div class="gain heart">♥ ${v.name} warms to you</div>`;
+        popHeart = v.id; fx('pop'); N.haptic('medium');
       } else if (k === 'known') {
         S.known[x] = true; keep('favs', x);
       }
@@ -239,6 +242,7 @@
 
   /* ---------- the counter ---------- */
   const here = () => vis(S.night.with);
+  let arriving = false; // she just walked in: her portrait slides in on the next screen
   let dealCard = false; // only a brand-new card slides in; re-renders (opening a menu) leave it still
   function addCard(id, html) { (S.night.logs[id] = S.night.logs[id] || []).push(html); cardAt = null; revealCard = true; dealCard = true; }
   /* the first time you meet someone she says hello; after that, she says hi again */
@@ -252,6 +256,46 @@
     }
   }
   const asksFor = v => v.asks.filter(a => (a.again || !S.asked[v.id + ':' + a.id]) && (a.need || []).every(has));
+
+  /* ---------- making and serving a drink ---------- */
+  const fx = name => window.Sfx && Sfx.play(name);
+  const QUICK = 'lc-quick-v1', BREWS = 'lc-brew-v1';
+  const quickServe = () => localStorage.getItem(QUICK) === 'on';
+  /* Perfect pours, counted across every week: they earn new latte art */
+  function loadBrews() { try { return JSON.parse(localStorage.getItem(BREWS)) || {}; } catch (e) { return {}; } }
+  const artShapes = () => (L.ART_UNLOCKS || [['heart', 0]]).filter(([, n]) => (loadBrews().perfect || 0) >= n).map(([k]) => k);
+  /* the drink menu: her favourite and five others, shuffled, the same six for the whole visit */
+  function menuFor(v) {
+    S.night.menu = S.night.menu || {};
+    if (!S.night.menu[v.id]) {
+      const others = L.DRINKS.map(d => d.id).filter(id => id !== v.fav).sort(() => Math.random() - .5).slice(0, 5);
+      S.night.menu[v.id] = others.concat(v.fav).sort(() => Math.random() - .5);
+      save();
+    }
+    return S.night.menu[v.id].map(id => byId(L.DRINKS, id)).filter(Boolean);
+  }
+  function serveDrink(v, d, made) {
+    const loved = d.id === v.fav, q = made.quality, how = (L.BREW_LINES || {})[v.id] || {};
+    /* her favourite: the first time it's a discovery, after that she's glad you remembered */
+    /* once you've had your moment together, she flirts about it */
+    const r = !loved ? v.other : S.known[v.id] && S.seen[v.id] && v.loved.together ? v.loved.together : S.known[v.id] && v.loved.again ? v.loved.again : v.loved;
+    S.night.served[v.id] = d.id;
+    /* how well you made it: a heart in the foam says something, and a perfect one can win a ♥ on its own */
+    const heart = made.shape === 'heart' && q !== 'messy' && how.heart;
+    const said = made.skipped ? '' : heart ? how.heart : how[q] || '';
+    S.night.face = S.night.face || {};
+    S.night.face[v.id] = q === 'messy' ? '' : heart ? 'blush' : q === 'perfect' || loved ? 'smile' : '';
+    if (!made.skipped && q === 'perfect') {
+      const before = artShapes().length, b = loadBrews(); b.perfect = (b.perfect || 0) + 1; localStorage.setItem(BREWS, JSON.stringify(b));
+      const now = artShapes(); if (now.length > before) { const k = now[now.length - 1], sh = Brew.SHAPES[k]; toast(`${sh.icon} New latte art: <b>${sh.name}</b>`); }
+    }
+    const gives = (r.give || []).concat(r === v.loved ? r.first || [] : []).concat(heart && q === 'perfect' && !loved ? ['love+1'] : []);
+    const notes = apply(gives, v.id);
+    const badge = made.skipped ? '' : ` <span class="q-badge q-${q}">${{ perfect: '✦ Perfect', good: 'Good', messy: 'Messy' }[q]}</span>`;
+    addCard(v.id, `<div class="you-did">${d.icon} You serve ${v.name} ${/^[AEIOU]/.test(d.name) ? 'an' : 'a'} ${d.name}.${badge}</div>` + (said ? `<p class="reacts">${fill(said)}</p>` : '') + paras(r.text) + notes);
+    if (made.skipped) fx('clink');
+    N.haptic(loved ? 'medium' : 'light'); save(); render();
+  }
 
   /* ---------- the break ---------- */
   const finaleReady = () => has('fact:blessing') && has('rule:dawn');
@@ -287,19 +331,18 @@
     nextPage() { S.page++; if (S.page >= L.PROLOGUE.length) startNight(); save(); render(); },
     prevPage() { if (S.page > 0) S.page--; save(); render(); },
 
-    openSheet(el) { sheet = el.dataset.kind; render(); const b = document.querySelector('.sheet button.pick'); b && b.focus(); },
+    openSheet(el) { sheet = el.dataset.kind; fx('swish'); render(); const b = document.querySelector('.sheet button.pick'); b && b.focus(); },
     closeSheet() { sheet = null; render(); },
+    /* pick a drink, make it (the mini-game in brew.js, unless Quick serve is on), then serve it */
     serve(el) {
       const v = here(); sheet = null;
-      if (S.night.served[v.id]) return render();
-      const d = byId(L.DRINKS, el.dataset.id), loved = d.id === v.fav;
-      /* her favourite: the first time it's a discovery, after that she's glad you remembered */
-      /* once you've had your moment together, she flirts about it */
-      const r = !loved ? v.other : S.known[v.id] && S.seen[v.id] && v.loved.together ? v.loved.together : S.known[v.id] && v.loved.again ? v.loved.again : v.loved;
-      S.night.served[v.id] = d.id;
-      const notes = apply((r.give || []).concat(r === v.loved ? r.first || [] : []), v.id);
-      addCard(v.id, `<div class="you-did">${d.icon} You serve ${v.name} a ${d.name}.</div>` + paras(r.text) + notes);
-      N.haptic(loved ? 'medium' : 'light'); save(); render();
+      if (S.night.served[v.id] || window.Brew && Brew.open()) return render();
+      const d = byId(L.DRINKS, el.dataset.id), how = (L.BREW || {})[d.id];
+      render();
+      if (quickServe() || !how || !window.Brew) return serveDrink(v, d, { quality: 'good', skipped: true });
+      const k = EMOJI[String(d.icon).replace('️', '')], pic = k && haveEmoji.has(k) ? `<img class="emo" src="art/emoji/${k}.png" alt="">` : d.icon;
+      Brew.run({ drink: Object.assign({}, d, { icon: pic }), kind: how.kind, cup: how.cup, color: how.color, foam: how.foam, who: v, shapes: artShapes(),
+        onDone: r => { if (here() === v && !S.night.served[v.id]) serveDrink(v, d, r); } });
     },
     ask(el) {
       const v = here(); sheet = null;
@@ -369,9 +412,9 @@
       N.haptic('medium'); save(); render();
     },
     toMidnight() {
-      if (isLastNight()) { ending(L.STONE_ENDING.id); save(); return render(); } // Friday, midnight, and the curse wasn't broken
+      if (isLastNight()) { ending(L.STONE_ENDING.id); fx('gong'); striking = true; save(); return render(); } // Friday, midnight, and the curse wasn't broken
       if (S.loop === 1) apply(['rule:clock13', 'prove:clock13']);
-      S.screen = 'midnight'; N.haptic('heavy'); save(); render();
+      S.screen = 'midnight'; N.haptic('heavy'); fx('gong'); striking = true; save(); render();
     },
     nextNight() { nextNight(); save(); render(); },
 
@@ -394,6 +437,8 @@
     howto() { S = null; menuScreen = 'howto'; renderMenu(); },
     book() { S = null; menuScreen = 'book'; renderMenu(); window.scrollTo(0, 0); },
     myPr(el) { player.pr = el.dataset.g; savePlayer(); N.haptic('light'); renderMenu(); if (player.pr === 'own') { const i = document.getElementById('my-pr'); i && i.focus(); } },
+    sfx() { window.Sfx && Sfx.toggle(); N.haptic('light'); S ? render() : renderMenu(); },
+    quick() { localStorage.setItem(QUICK, quickServe() ? 'off' : 'on'); N.haptic('light'); fx('clink'); S ? render() : renderMenu(); },
     myLook(el) { player.look = el.dataset.id; savePlayer(); N.haptic('light'); renderMenu(); },
   };
 
@@ -405,17 +450,18 @@
     return `<div class="portrait ${cls}" style="--c:${v.color}"><span class="sigil">${v.sigil}</span><img src="${src}" alt="" onerror="${onerr}"></div>`;
   }
   /* at the counter she smiles once you've served her favourite or warmed her up tonight */
-  const faceAt = v => ((S.night.warmed || {})[v.id] || S.night.served[v.id] === v.fav ? 'smile' : '');
+  const faceAt = v => { const f = (S.night.face || {})[v.id]; return f != null ? f : (S.night.warmed || {})[v.id] || S.night.served[v.id] === v.fav ? 'smile' : ''; };
   /* your own portrait: one of LC.LOOKS */
   function me(look, cls = 'xs') {
     const k = look || byId(L.LOOKS, (S && S.player ? S.player : player).look) || L.LOOKS[0];
     return `<div class="portrait ${cls}" style="--c:${k.color}"><span class="sigil">${k.sigil}</span><img src="art/player/${k.id}.jpg" alt="" onerror="this.remove()"></div>`;
   }
-  const hearts = (n, max) => '♥'.repeat(n) + '♡'.repeat(Math.max(0, max - n));
+  const hearts = (n, max, pop) => (pop && n ? '♥'.repeat(n - 1) + '<i class="pop">♥</i>' : '♥'.repeat(n)) + '♡'.repeat(Math.max(0, max - n));
+  let popHeart = null; // who just won a heart: their newest one pops in on the next screen
   function bond(v) {
     if (!v.love) return '';
     const n = heartsOf(v), max = maxOf(v);
-    return `<div class="bond" aria-label="${v.name}: ${n} of ${max} hearts"><span class="h">${hearts(n, max)}</span></div>`;
+    return `<div class="bond" aria-label="${v.name}: ${n} of ${max} hearts"><span class="h">${hearts(n, max, popHeart === v.id)}</span></div>`;
   }
   /* what the clock says on the screen you came from */
   const timeOf = scr => (scr === 'shift' || scr === 'choose' ? L.HOURS[S.idx] : scr === 'midnight' ? 'Midnight'
@@ -576,8 +622,18 @@
         <li><b>${nMet}</b><small>love interests met</small></li>
         <li><b>${endingsFound()}/${loves().filter(v => v.ending).length + 1}</b><small>endings found</small></li>
       </ul>
+      ${settings()}
       <button class="btn" data-act="meBack">← Back</button>
     </section>`;
+  }
+
+  /* sound effects and Quick serve: on your page, and under How to play */
+  function settings() {
+    const sw = (act, on, label, sub) => `<button class="switch" data-act="${act}" role="switch" aria-checked="${on}"><span><b>${label}</b><small>${sub}</small></span><i aria-hidden="true">${on ? 'On' : 'Off'}</i></button>`;
+    return `<h3>Settings</h3><div class="settings">
+      ${sw('sfx', !!(window.Sfx && Sfx.on()), 'Sound effects', 'The door bell, pouring, steaming, the clock. Separate from the music.')}
+      ${sw('quick', quickServe(), 'Quick serve', 'Skip making the drinks: every drink comes out Good. The story is the same.')}
+    </div>`;
   }
 
   /* ---------- profiles: everything you know about someone, filling in as you go ---------- */
@@ -667,6 +723,7 @@
       h = `<section class="page">
         <h2>How to play</h2>
         <ol class="howto">${L.HOWTO.map(x => `<li>${x}</li>`).join('')}</ol>
+        ${settings()}
         <button class="btn primary" data-act="title">Got it</button>
       </section>`;
     }
@@ -713,7 +770,7 @@
       const v = here(), served = S.night.served[v.id], asked = S.night.asked[v.id], asks = asksFor(v);
       const nextHour = L.HOURS[S.idx + 1];
       h = hud(v.hour) + `<section class="page counter" style="--c:${v.color}">
-        <div class="visitor-head">
+        <div class="visitor-head${arriving ? ' arrive' : ''}">
           <button class="portrait-btn" data-act="profile" data-id="${v.id}" aria-label="${v.name}'s profile">${portrait(v, 'sm', faceAt(v))}<span class="p-badge" aria-hidden="true">📖</span></button>
           <div class="who"><small>${v.what}</small><b>${v.full}</b>${bond(v)}</div>
         </div>
@@ -728,7 +785,7 @@
         h += `<div class="sheet-back" data-act="closeSheet" aria-hidden="true"></div>
           <div class="sheet" role="dialog" aria-modal="true" aria-label="Serve ${v.name} a drink">
             <div class="sheet-head"><h3>What'll it be?</h3><button class="sheet-x" data-act="closeSheet" aria-label="Close">✕</button></div>
-            ${L.DRINKS.map(d => `<button class="pick drink" data-act="serve" data-id="${d.id}"><span class="d-icon">${d.icon}</span><span><b>${d.name}</b><small>${d.desc}</small>${S.known[v.id] && v.fav === d.id ? `<em class="fav">♥ ${v.name}'s favourite</em>` : ''}</span></button>`).join('')}
+            ${menuFor(v).map(d => `<button class="pick drink" data-act="serve" data-id="${d.id}"><span class="d-icon">${d.icon}</span><span><b>${d.name}</b><small>${d.desc}</small>${S.known[v.id] && v.fav === d.id ? `<em class="fav">♥ ${v.name}'s favourite</em>` : ''}</span></button>`).join('')}
           </div>`;
       } else if (sheet === 'ask') {
         h += `<div class="sheet-back" data-act="closeSheet" aria-hidden="true"></div>
@@ -803,7 +860,7 @@
       const m = L.MIDNIGHT, left = LAST - S.loop, next = dayOf(S.loop + 1);
       h = hud('Midnight') + `<section class="page midnight">
         <p class="kicker">✦ Midnight ✦</p>
-        <h2 class="thirteen">XIII</h2>
+        <h2 class="thirteen${striking ? ' strike' : ''}">XIII</h2>
         <div class="story">${paras(m[S.loop] || m['*'])}${S.loop > 1 && has('fact:novaBea') ? `<p><em>${m.knows}</em></p>` : ''}</div>
         <div class="remember">
           <h3>What you learned tonight</h3>
@@ -855,7 +912,7 @@
       const e = endingOf(S.ending.id), found = endingsFound(), stone = S.ending.id === L.STONE_ENDING.id;
       const her = S.ending.id === L.TOWN_ENDING.id || stone ? null : vis(S.ending.id);
       h = `<section class="page ending ${S.ending.id}">
-        ${stone ? '<h2 class="thirteen">XIII</h2>' : `<div class="pair">${me(null, 'sm')}<span class="pair-h">♥</span>${her ? portrait(her, 'sm', 'blush') : '<div class="portrait sm" style="--c:#ffd23a"><span class="sigil">🌅</span></div>'}</div>`}
+        ${stone ? `<h2 class="thirteen${striking ? ' strike' : ''}">XIII</h2>` : `<div class="pair">${me(null, 'sm')}<span class="pair-h">♥</span>${her ? portrait(her, 'sm', 'blush') : '<div class="portrait sm" style="--c:#ffd23a"><span class="sigil">🌅</span></div>'}</div>`}
         <p class="kicker">✦ ${e.kicker} ✦</p>
         <h2>${e.title}</h2>
         <div class="story">${paras(e.text)}</div>
@@ -880,6 +937,8 @@
       : S.screen === 'scene' && S.scene.place !== 'shop' ? 'love' : 'main';
     Music.mood(mood);
     $screen.innerHTML = iconize(h); $screen.scrollTop = y; drawMute();
+    if (striking) { document.querySelector('.phone').classList.remove('quake'); void document.body.offsetWidth; document.querySelector('.phone').classList.add('quake'); }
+    arriving = false; popHeart = null; striking = false;
     if (revealCard) {
       revealCard = false;
       const c = $screen.querySelector('.card-stack'), hd = $screen.querySelector('.hud');

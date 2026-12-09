@@ -44,6 +44,7 @@ ChatGPT is bad at small details, so everything here is **simple on purpose**:
 | Your portraits (10) | Square 1024 × 1024 | `art/player/p1.jpg` … `p10.jpg` |
 | Places (13) | Tall 2:3 (1024 × 1536) | `art/places/<name>.jpg` |
 | Custom emoji (~30) | Square, **transparent background** | `art/emoji/<name>.png` |
+| Brewing cups (4) | Square, **transparent background** | `art/cups/<name>.png` (768 × 768) |
 
 ChatGPT's files are big. To shrink them for the app:
 
@@ -296,3 +297,33 @@ Then ask for each one on its own line: **"Same style: [what]."** Save each as th
 | `garage.png` | a wrench | (Kay's place) |
 | `gym.png` | a dumbbell | (Tala's place) |
 | `woodshop.png` | a carpenter's hammer | (Ruthie's place) |
+
+---
+
+## 6. Brewing cups (the drink mini-game)
+
+When you serve a drink you make it yourself: you pour, steam, stir and draw latte art on the foam. The cup is seen from **directly above**, and the game draws the coffee, milk and your latte art inside it, so each cup needs an **empty, plain inside**.
+
+Start one chat for all four with this **style line**:
+
+> **Style:** A single flat sticker-style illustration of a drinking vessel seen from directly above (a perfect top-down view, looking straight down into it), thick black outline, simple bold shapes, flat colors from this palette only: Haunted purple #7136B5, Cream #F3E6CF, Pumpkin orange #FF792B, Slime green #B7F52B, black. The opening is a perfect circle in the exact center of the image, about half the image wide, and the inside is completely empty and filled with one flat dark brown (#3A2418), with nothing in it: no drink, no foam, no reflections. Transparent background, no shadow, no text. Square image.
+
+Then ask for each one: **"Same style: [what]."** Save each in `art/cups/`.
+
+| File | What |
+|---|---|
+| `mug.png` | a chunky cream diner mug with a thick handle sticking out to the right, and a purple stripe around the rim |
+| `glass.png` | a tall clear drinking glass: just a thick round rim with a pale cream glass edge, no handle |
+| `teacup.png` | a dainty cream teacup with a small handle on the right, sitting on a round purple saucer with a pumpkin-orange edge |
+| `shake.png` | a wide soda-fountain milkshake glass with a fluted rim and a slime-green bendy straw leaning on the right edge (the straw must not cover the inside) |
+
+**If ChatGPT puts a drink in the cup**, reply: **"Empty the cup. The inside is one flat dark brown color, nothing else."**
+**If it tilts the view**, reply: **"Straight down from above, so the rim is a perfect circle."**
+
+Shrink them to 768 × 768 (bigger than the emoji, because the cup fills the screen), keeping the transparent background:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\shrink-emoji.ps1 -From "C:\path\to\your\cups" -To art\cups -Size 768
+```
+
+Until these exist, the game draws plain cups in code, so it's fine to add them later. If the drink doesn't sit neatly inside the rim once they're in, tell Claude: the size of the inside circle is one number per cup.
