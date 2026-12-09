@@ -271,11 +271,13 @@ window.Brew = (() => {
   /* ---------- drawing ---------- */
   /* the cup art's inside circle is a quarter of the picture's width; the code-drawn cups are roomier */
   const ART_INNER = { mug: .25, glass: .25, teacup: .25, shake: .255 };
-  const liquidR = () => W * ((cupArt[opts.cup] ? ART_INNER : INNER)[opts.cup] || .3);
+  /* each picture has empty space around the cup: zoom in as far as its widest part (the mug's handle, the straw) allows */
+  const ART_ZOOM = { mug: 1.02, glass: 1.4, teacup: 1.16, shake: 1.13 };
+  const liquidR = () => W * (cupArt[opts.cup] ? ART_INNER[opts.cup] * ART_ZOOM[opts.cup] : INNER[opts.cup] || .3);
   function drawCup() {
     const cx = W / 2, cy = W / 2, R = liquidR(), art = cupArt[opts.cup];
     g.clearRect(0, 0, W, W);
-    if (art) { g.drawImage(art, 0, 0, W, W); return; }
+    if (art) { const s = W * ART_ZOOM[opts.cup]; g.drawImage(art, (W - s) / 2, (W - s) / 2, s, s); return; }
     g.lineWidth = 5; g.strokeStyle = '#000';
     if (opts.cup === 'teacup') { g.fillStyle = '#7136b5'; circle(cx, cy, R * 1.65); g.fill(); g.stroke(); g.fillStyle = '#ff792b'; circle(cx, cy, R * 1.65); g.lineWidth = 9; g.strokeStyle = '#ff792b'; g.stroke(); g.lineWidth = 5; g.strokeStyle = '#000'; circle(cx, cy, R * 1.72); g.stroke(); }
     if (opts.cup === 'mug' || opts.cup === 'teacup') { g.fillStyle = '#f3e6cf'; g.beginPath(); g.ellipse(cx + R * 1.38, cy, R * .42, R * .3, 0, 0, Math.PI * 2); g.fill(); g.stroke(); g.fillStyle = opts.cup === 'teacup' ? '#7136b5' : '#35214f'; g.beginPath(); g.ellipse(cx + R * 1.4, cy, R * .2, R * .12, 0, 0, Math.PI * 2); g.fill(); g.stroke(); }

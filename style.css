@@ -520,7 +520,7 @@ b.new, .hunch small, .afterglow small, .bk-fest small, .bk-rules li b { font-siz
 .brew-head h3 img.emo { height: 1.1em; vertical-align: -.2em; }
 .brew-skip { flex: none; min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 2px solid #ffffff2a; background: #ffffff10; color: var(--muted); font-size: 15px; }
 .brew-stage { position: relative; display: flex; justify-content: center; align-items: center; margin: 4px 0; }
-.brew-stage canvas { width: min(300px, 76vw); height: min(300px, 76vw); touch-action: none; }
+.brew-stage canvas { width: min(360px, 88vw, 44vh); height: min(360px, 88vw, 44vh); touch-action: none; }
 .gauge { position: absolute; left: 2px; top: 8%; bottom: 8%; width: 22px; border: 3px solid #000; border-radius: 12px; background: #160d22; overflow: hidden; display: none; }
 .brew.gauge-on .gauge { display: block; }
 .gauge .zone { position: absolute; left: 0; right: 0; background: #b7f52b66; border-top: 2px solid var(--slime); border-bottom: 2px solid var(--slime); }
