@@ -269,7 +269,9 @@ window.Brew = (() => {
   }
 
   /* ---------- drawing ---------- */
-  const liquidR = () => W * (INNER[opts.cup] || .3);
+  /* the cup art's inside circle is a quarter of the picture's width; the code-drawn cups are roomier */
+  const ART_INNER = { mug: .25, glass: .25, teacup: .25, shake: .255 };
+  const liquidR = () => W * ((cupArt[opts.cup] ? ART_INNER : INNER)[opts.cup] || .3);
   function drawCup() {
     const cx = W / 2, cy = W / 2, R = liquidR(), art = cupArt[opts.cup];
     g.clearRect(0, 0, W, W);
