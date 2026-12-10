@@ -32,11 +32,14 @@
   const shownName = v => (v.unmet && !S.met[v.id] ? v.unmet.name : v.name);
   const shownWhat = v => (v.unmet && !S.met[v.id] ? v.unmet.what : v.what);
   const byPlace = id => loves().find(v => v.place && v.place.id === id);
-  const placeOf = id => (id === L.SHOP.id ? L.SHOP : L.STORM && id === L.STORM.id ? L.STORM : byId(L.FESTIVALS, id) || byPlace(id).place);
+  const placeOf = id => (id === L.SHOP.id ? L.SHOP : L.STORM && id === L.STORM.id ? L.STORM : L.MEETING && id === L.MEETING.id ? L.MEETING : byId(L.FESTIVALS, id) || byPlace(id).place);
   /* the storm night: the power's out, nobody leaves, and your break is in the café with someone you sat with tonight */
   const stormNight = () => !!(L.STORM && S && S.loop === L.STORM.night);
   const stormTonight = () => stormNight() && !S.night.stormed;
   const stormWith = () => loves().filter(v => diaryDay().sat.includes(v.id));
+  /* the town meeting: on your break, someone at Town Hall says a clue you haven't found */
+  const meetingTonight = () => !!(L.MEETING && S && S.loop === L.MEETING.night && !S.night.met);
+  const meetingClue = () => Object.keys(L.MEETING_SPEECH).find(f => !S.facts[f]);
   /* this season's festival, by the real month; a week keeps the one it started with */
   const festNow = () => L.FESTIVALS.find(f => f.months.includes(new Date().getMonth())) || L.FESTIVALS[0];
   const festival = () => (S && byId(L.FESTIVALS, S.fest)) || festNow();
@@ -197,8 +200,8 @@
     const firstMeet = !S.met[id];
     S.visits = S.visits || {}; S.visits[id] = (S.visits[id] || 0) + 1;
     S.night.with = id; S.met[id] = true; S.screen = 'shift'; keep('met', id);
-    arriving = true; if (vis(id).hour !== 'any') fx('bell');
-    if (stormNight()) setTimeout(() => fx('thunder'), 900); // and the storm outside // the bell over the door (Hollis and Vivian are already here)
+    arriving = true; if (vis(id).hour !== 'any') fx('bell'); // the bell over the door (Hollis and Vivian are already here)
+    if (stormNight()) setTimeout(() => fx('thunder'), 900); // and the storm outside
     const day = diaryDay(); if (!day.sat.includes(id)) day.sat.push(id);
     enterVisitor(firstMeet);
   }
@@ -395,7 +398,7 @@
   }
   function sceneThen(sc, extraHtml, place) {
     S.scene = { title: fill(sc.title), html: paras(sc.text) + (extraHtml || ''), place };
-    diaryDay().brk = { place, title: S.scene.title, who: (byPlace(place) || {}).id || S.night.fested || S.night.stormed || null };
+    diaryDay().brk = { place, title: S.scene.title, who: (byPlace(place) || {}).id || S.night.fested || S.night.stormed || S.night.met || null };
     S.screen = 'scene';
   }
   function ending(id) {
@@ -495,6 +498,23 @@
         sceneThen({ title: T.title, text: [who(T.text), (L.STORM_LINES || {})[v.id], who(T.close)].filter(Boolean).join('\n\n') }, apply(['love+1'], v.id), T.id);
         S.scene.storm = v.id;
       }
+      N.haptic('medium'); save(); render();
+    },
+    meeting(el) {
+      const T = L.MEETING, v = el.dataset.id && vis(el.dataset.id);
+      if (!meetingTonight() || (v && !stormWith().includes(v))) return;
+      S.night.met = v ? v.id : 'alone';
+      const who = t => (v ? festFill(t, v) : ''), clue = meetingClue(), gives = [];
+      if (!S.facts.agathaClock) gives.push('fact:agathaClock');
+      if (clue) gives.push('fact:' + clue);
+      if (v) {
+        if (S.night.warmed) delete S.night.warmed[v.id]; // like the festival and the storm, worth one more ♥
+        gives.push('love+1');
+        S.memories = S.memories || {}; const mem = (S.memories[v.id] = S.memories[v.id] || []);
+        if (!mem.includes(T.title)) mem.push(T.title);
+      }
+      const text = [T.text.replace('{with}', who(T.with)), !S.facts.agathaClock && T.clock, clue ? L.MEETING_SPEECH[clue] : T.nothing, T.close, who(T.closeWith)].filter(Boolean).join('\n\n');
+      sceneThen({ title: T.title, text }, apply(gives, v && v.id), T.id);
       N.haptic('medium'); save(); render();
     },
     stormKiss() {
@@ -688,7 +708,7 @@
   function mePage() {
     const p = S.player || player, f = festival(), left = LAST - S.loop + 1;
     const now = new Date(), mName = (k, o) => new Date(now.getFullYear(), now.getMonth() + k, 1).toLocaleString('en-US', { month: o || 'long' });
-    const marks = i => [i === FULL_MOON && ['🌕', 'Full moon'], i === L.FESTIVAL_NIGHT && [f.icon, f.name], L.STORM && i === L.STORM.night && [L.STORM.icon, 'A storm (the power goes out)'], i === LAST && ['💀', 'The curse comes due at midnight']].filter(Boolean);
+    const marks = i => [i === FULL_MOON && ['🌕', 'Full moon'], i === L.FESTIVAL_NIGHT && [f.icon, f.name], L.STORM && i === L.STORM.night && [L.STORM.icon, 'A storm (the power goes out)'], L.MEETING && i === L.MEETING.night && [L.MEETING.icon, 'Town meeting about the clock'], i === LAST && ['💀', 'The curse comes due at midnight']].filter(Boolean);
     const cells = L.DAYS.map((d, k) => {
       const i = k + 1, cls = [i < S.loop && 'past', i === S.loop && 'today', i === LAST && 'doom'].filter(Boolean).join(' ');
       return `<li class="${cls}${d.m && d.date === 1 ? ' new-month' : ''}" aria-label="${d.name}${i < S.loop ? ', done' : i === S.loop ? ', tonight' : ''}"><small>${d.m && d.date === 1 ? mName(1, 'short') : d.short}</small><b>${d.date}</b><span class="cal-mark">${marks(i).map(m => m[0]).join('')}</span></li>`;
@@ -699,7 +719,7 @@
       const day = S.diary[i], d = dayOf(i), brk = day.brk, bw = brk && brk.who && vis(brk.who);
       const where = !brk ? (i === S.loop ? 'Your break is still ahead.' : 'No break.')
         : brk.place === f.id ? `${f.name}${bw ? `, with ${bw.name}` : ''}`
-        : `${brk.title} · ${placeOf(brk.place).name}`;
+        : `${brk.title} · ${placeOf(brk.place).name}${bw && [L.STORM, L.MEETING].some(e => e && e.id === brk.place) ? `, with ${bw.name}` : ''}`;
       return `<li><small class="d-day">${d.short} ${d.date}${i === S.loop ? ' · tonight' : ''}</small>
         <div class="d-faces">${day.sat.map(id => vis(id)).filter(Boolean).map(v => portrait(v, 'xxs')).join('')}</div>
         <p>${day.sat.length ? `You sat with ${day.sat.map(id => shownName(vis(id))).join(', ')}.` : 'You haven\'t sat with anyone yet.'}<br><span class="muted">🌙 ${where}</span></p></li>`;
@@ -870,6 +890,7 @@
       h = hud(L.HOURS[S.idx]) + `<section class="page counter choose">
         <p class="kicker">${L.HOURS[S.idx]}</p>
         <h2>Who do you sit with?</h2>
+        ${L.MEETING && S.loop === L.MEETING.night ? `<p class="fest-banner">${L.MEETING.icon} ${L.MEETING.banner}</p>` : ''}
         ${stormNight() ? `<p class="fest-banner storm-banner">${L.STORM.icon} ${L.STORM.banner}</p>` : ''}
         ${S.loop === L.FESTIVAL_NIGHT ? `<p class="fest-banner">${festival().icon} Tonight is ${festival().name}. Ask someone on your break.</p>` : ''}
         <p class="muted">${['', 'One', 'Two', 'Three', 'Four', 'Five'][inCount(list)]} ${inCount(list) === 1 ? 'regular' : 'regulars'} just came in. You've got time for one.</p>
@@ -932,6 +953,15 @@
             ${portrait(v, 'xs')}<b>${v.name}</b><span class="mini-hearts" aria-hidden="true">${'♥'.repeat(heartsOf(v))}${'♡'.repeat(maxOf(v) - heartsOf(v))}</span></button>`).join('')}</div>` : ''}
           <button class="btn ghost" data-act="storm">Ride it out on your own</button>
         </div>` : ''}
+        ${meetingTonight() ? `<div class="fest-card meeting-card">
+          <p class="kicker">${L.MEETING.icon} Tonight only</p>
+          <h3>${L.MEETING.title}</h3>
+          <p>${L.MEETING.pick}</p>
+          ${stormWith().length ? `<div class="fest-pick">${stormWith().map(v => `<button data-act="meeting" data-id="${v.id}" style="--c:${v.color}" aria-label="Go with ${v.name}">
+            ${portrait(v, 'xs')}<b>${v.name}</b><span class="mini-hearts" aria-hidden="true">${'♥'.repeat(heartsOf(v))}${'♡'.repeat(maxOf(v) - heartsOf(v))}</span></button>`).join('')}</div>` : ''}
+          <button class="btn ghost" data-act="meeting">Go on your own</button>
+        </div>
+        <h3 class="or-go">Or go somewhere</h3>` : ''}
         <div class="places">${(stormNight() ? [] : breakPlaces()).map(p => {
           const open = placeOpen(p), v = byPlace(p.id);
           return `<button class="place${open ? '' : ' locked'}" data-act="go" data-id="${p.id}" ${open ? '' : 'disabled'} style="background-image:linear-gradient(90deg,#2c1942f2 45%,#2c194299),url(art/places/${p.id}.jpg)">
@@ -990,6 +1020,7 @@
           ${learnedList(S.night.learned)}
           <p class="resets">${left === 1 ? 'Tomorrow is Friday the 13th. Last chance.' : `${left} nights until Friday the 13th.`}</p>
         </div>
+        ${L.MEETING && S.loop === L.MEETING.night - 1 ? `<div class="fest-poster"><small>${L.MEETING.icon} Taped to the café door</small>${L.MEETING.warn}</div>` : ''}
         ${L.STORM && S.loop === L.STORM.night - 1 ? `<div class="fest-poster"><small>${L.STORM.icon} On the radio</small>${L.STORM.warn}</div>` : ''}
         ${S.loop === L.FESTIVAL_NIGHT - 1 ? `<div class="fest-poster"><small>${festival().icon} Posted on every lamppost</small>${festival().announce} Take someone on your break.</div>` : ''}
         ${casePanel(false)}

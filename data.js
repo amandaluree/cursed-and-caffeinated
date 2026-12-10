@@ -982,6 +982,40 @@ She sniffs. "It took me forty years to get the spell right, but he's a weatherva
     vivian: `Route 13 isn't running. Vivian has her clipboard on her knee and nothing to write on it: nobody in Fogbottom is due tonight, not in this. "Storms are always slow," she says, quietly, like a confession. "Everyone stays in." She sets the clipboard face down on the table. You have never once seen her do that.`
   };
 
+  /* ---------- the town meeting: one night in the last week, about the clock ----------
+     On your break you can go to Town Hall instead of somewhere else, with someone you sat with tonight (worth an extra ♥) or alone.
+     Someone stands up and tells the whole room a clue you haven't found yet: the first missing one, in the order of SPEECH.
+     If you didn't know who winds the clock, you find that out too. The night before, a flyer is up at midnight.
+     Its picture, if you make one, is art/places/meeting.jpg. */
+  LC.MEETING = {
+    night: 24, id: 'meeting', icon: '🔔', name: 'Town Hall', title: 'The Town Meeting',
+    warn: `EMERGENCY TOWN MEETING. Monday, 11 PM, Town Hall. Topic: WHAT IS WRONG WITH THE CLOCK. All residents welcome. Living or otherwise.`,
+    banner: `There's a town meeting about the clock tonight, at 11, at Town Hall. You could go on your break.`,
+    pick: `An emergency meeting about the clock. Half the town will be there, and somebody always says too much. <small>Bring someone and it's worth an extra ♥.</small>`,
+    text: `Town Hall is packed. Every folding chair is taken, and the ones at the back are taken twice: Dot is sitting on Marigold, who doesn't seem to mind. Nova has a microphone taped to the podium and is broadcasting the whole thing live.\n\n{with}Amira bangs a gavel she clearly brought from home. "This meeting is called to order. The subject is the clock. It struck thirteen again last night, and Mrs. Abernathy fainted into the pie table." She looks at her notes. "Again."\n\nFor a while it goes the way town meetings go. Somebody wants a committee. Somebody else wants the committee to have a smaller committee. A man from the lake complains about the ducks.`,
+    with: `{who} saved you a seat near the front, with {her} coat on it. "I got popcorn," {she} whisper{s}, and hand{s} you half.\n\n`,
+    clock: `"Who even winds that thing?" somebody shouts from the back, and Ruthie answers before Amira can. "Agatha Pell. Every night, since 1926. Since the year Bea was cursed."\n\nEveryone turns to look at Agatha, in the last row. She's already standing. She's already gone.`,
+    nothing: `Nobody says anything you didn't already know. But you watch the room while they talk, and you notice who keeps glancing at the window, at the clock tower, at the time. Almost everybody.`,
+    close: `At ten to midnight Amira bangs the gavel again. "No committee. No vote. We'll meet again if there's a Fogbottom left to meet in." Nobody laughs.\n\nOutside, the clock tower is lit up against the fog, ticking. You can hear it from here. You don't think you could before.`,
+    closeWith: `On the steps outside, {who} stops and looks up at the clock tower with you. "Four days," {she} say{s}. Then {her} hand finds yours in the dark, and stays there.`,
+  };
+  LC.MEETING_SPEECH = {
+    amiraTower: `Amira stands, and the hall goes quiet without being asked. "For anyone who has forgotten: I own the clock tower. I bought it in 1927, for a riddle and a dollar." She looks around the room. "Nobody touches my clock without answering me first. Nobody has tried in a very long time."`,
+    pipKey: `Pip puts her hand up, then her whole wing. "Okay, so, not to make this about me, but I delivered a crate to the bait shop last month and it was humming, and a little brass key fell out, and I kept it." Everyone stares. "Finders keepers! It's a law! Ask Ruthie!"`,
+    ruthieGears: `Ruthie stands up slow, with her hat in her hands. "I rebuilt every gear in that tower in '79," she says. "Took me all summer. There's no way it strikes thirteen on its own. Not my gears. Somebody's making it do that."`,
+    kayLock: `Kay doesn't stand. She just says, loud, from the back: "Somebody paid me cash to put a vault lock on the back room at the bait shop. Bank-grade. On a bait shop." She shrugs. "I built it. I can open it. Just saying."`,
+    talaLift: `Tala crosses her arms. "Since we're sharing. I carried something into the back of the bait shop last spring. Huge. Humming. Four hundred pounds, easy." She frowns at the floor. "It was warm. Through the crate. Like it was alive."`,
+    lollySand: `Lolly leans in from the doorway, too long to fit in a chair. "Ay, and the sand! Somebody's been digging up my beach by the old willow, buckets at a time." Her voice drops. "That's where it happened, you know. Where Bea was cursed."`,
+    mabelBook: `Mabel raises her hand and keeps it up until Amira nods at her. "There's one book in the library on time spells," she says, very fast. "The Held Night. It's been checked out since 1926. To A. Pell." She sits down, pink to the antennae. "It's very overdue."`,
+    giaER: `Gia stands, still in her scrubs. "I'll say what nobody else will. Agatha Pell comes into my ER every night at 11:40 with chest pains. Every night. Her heart's fine." She sits back down. "Something's wearing her out."`,
+    hollisCurse: `The shadow under the back of the stage gets deeper, and everyone near it shuffles their chairs away. Hollis's voice comes up out of it, soft. "I was there, in 1926. Under the willow. I heard the curse spoken. It breaks if someone stays with her until dawn." The shadow goes still. "Nobody ever has."`,
+    islaVest: `Isla rolls up to the front. "Every night at three, Agatha comes into The Suds and empties her vest pockets into my sink. Sand. Fine white sand, every single night." She holds up a jar of it. "I've been saving it. I don't know why. It felt important."`,
+    tessMoon: `Tess holds up her notepad and lets the people near her read it out: <em>Full moon was the 27th. I was a wolf all night, and I could hear it. The ticking. From the clock tower, all night, too fast.</em>`,
+    joMovies: `Jo sweeps to her feet. "Darlings. The Rialto has run a midnight picture every night since 1926, and nobody has ever once fallen asleep in it." She lowers her voice. "I never knew why that mattered. I'm starting to think somebody arranged it."`,
+    vivianList: `Vivian doesn't stand. She just turns a page on her clipboard. "For the record," she says, to the whole room. "Bea is on my list. Midnight, Friday the 13th." Somebody gasps. "If the curse breaks before then, the paperwork is void. I would not mind."`,
+    novaBea: `Nova stands up, and her voice cracks on the first word. "You all hear me scream at midnight. Every night." She swallows. "Banshees scream for an ending. It's Bea. At midnight on Friday the 13th, the curse takes her for good."`
+  };
+
   /* if Friday's midnight comes and the curse isn't broken */
   LC.STONE_ENDING = { id: 'stone', title: 'Stone Cold Morning', kicker: 'Out of Time',
     text: `Friday the 13th. Midnight.\n\nThe clock strikes thirteen, the last time it ever will. Across town Nova screams, long and silver, and doesn't stop for a long time.\n\nIn the morning there's a new statue on the clock tower ledge: a gargoyle, wings half open, looking out over the town like she's waiting for someone.\n\nDot leaves a chai at the foot of the tower. Agatha doesn't open the shop. And every evening at seven, out of habit, you make a hot cocoa that nobody comes in for.`,

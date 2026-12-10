@@ -236,6 +236,12 @@ Start the places chat with this style line, then add each place:
 |---|---|---|
 | **`storm.jpg`** | candle orange | The same cozy little café at night with the power out: the counter and espresso machine lit only by a row of candles, rain streaming down the big window, a fork of lightning outside over a dark town. |
 
+**The town meeting** (optional; same style; shown on the meeting break scene):
+
+| File | Accent | Place |
+|---|---|---|
+| **`meeting.jpg`** | brass yellow | A small-town hall at night, seen from the back of the room: rows of empty folding chairs, a podium with a gavel and an old radio microphone, and through the tall windows behind it, the lit clock tower in the fog. |
+
 ---
 
 ## 5. Custom emoji
