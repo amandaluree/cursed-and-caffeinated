@@ -8,4 +8,5 @@ ios/App/build/
 android/.gradle/
 android/app/build/
 android/build/
-android/local.properties
+android/local.properties# Chrome profile the screenshot script uses
+appstore/.chrome-prof/
