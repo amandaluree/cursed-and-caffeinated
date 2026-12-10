@@ -39,6 +39,8 @@ window.Sfx = (() => {
     bell() { const t = now(); [[1568, 0], [1976, .13]].forEach(([f, dt]) => { tone('sine', f, t + dt, .004, .22, 1.1); tone('sine', f * 2.76, t + dt, .004, .05, .5); }); },
     /* a cup set down on the counter */
     clink() { const t = now(); tone('sine', 2637, t, .002, .18, .25); tone('sine', 3951, t + .002, .002, .08, .18); noise(t, .05, 'highpass', 5000, .7, .08, .002); },
+    /* sugar in the tip jar: two bright little coin pings */
+    coin() { const t = now(); tone('square', 1976, t, .002, .05, .07); tone('square', 2637, t + .075, .002, .05, .28); },
     /* a heart pops in */
     pop() { const t = now(); tone('sine', 520, t, .005, .25, .16, 1100); tone('triangle', 1320, t + .06, .004, .08, .2); },
     /* a perfect drink: a little rising sparkle */

@@ -641,3 +641,40 @@ body.storm::after { content: ''; position: fixed; inset: 0; pointer-events: none
 .storm-banner { box-shadow: 3px 3px 0 #7fd8ea; }
 .storm-card { background: linear-gradient(160deg, #1d2a44, var(--panel)); }
 .storm-card .btn.ghost { margin-top: 12px; width: 100%; }
+
+/* the tip jar: sugar, shown as a coin */
+.jar { display: inline-flex; align-items: center; gap: 4px; flex: none; min-height: 34px; padding: 0 10px 0 7px; border-radius: 999px;
+  background: #ffd23a1f; border: 2px solid #ffd23a66; color: #ffe27a; font-family: var(--display); font-size: 18px; line-height: 1; }
+.jar .emo { width: 20px; height: 20px; }
+.jar.pop { animation: jar-pop .5s ease-out; }
+.jar.big { font-size: 22px; min-height: 40px; margin-right: 6px; vertical-align: middle; }
+@keyframes jar-pop { 0% { transform: scale(1); } 35% { transform: scale(1.25) rotate(-6deg); background: #ffd23a55; } 100% { transform: scale(1); } }
+.hud .clock { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 400px) { .hud { gap: 6px; } .hud .clock { font-size: 23px; } .hud .jar { gap: 2px; padding: 0 7px 0 4px; font-size: 15px; min-height: 30px; } .hud .jar .emo { width: 17px; height: 17px; } .rules-btn { padding: 0 9px; } }
+.gain.tip { color: #ffe27a; background: #ffd23a14; } .gain.tip.none { color: var(--muted); background: #ffffff08; }
+.gain.gift { color: #ffb0c0; }
+.jar-line { font-size: 16px; color: #ffe27a; }
+.me-jar p { line-height: 1.5; }
+.pocket { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 6px; }
+.pocket li { background: var(--panel); border-radius: 10px; padding: 8px 12px; }
+.pocket small { color: var(--muted); }
+
+/* the Fog Market's stalls */
+.market { margin: 10px 0 6px; }
+.market-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.market-top h3 { margin: 0; }
+.stall { background: var(--panel); border: 2px solid #000; border-radius: 16px; padding: 12px; margin: 12px 0; box-shadow: 3px 3px 0 #000; }
+.stall h4 { margin: 0 0 4px; font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 19px; color: var(--pumpkin-ink); letter-spacing: .02em; }
+.stall-keeper { margin: 0 0 10px; color: var(--muted); font-size: 16px; line-height: 1.4; }
+.gift { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid #ffffff14; }
+.gift .g-icon { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 26px; background: #ffffff0d; border-bottom: 3px solid var(--c); }
+.gift .g-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.gift .g-text small { color: var(--muted); font-size: 15px; line-height: 1.35; }
+.gift .g-text em { font-style: normal; font-size: 14px; color: var(--c); color: color-mix(in srgb, var(--c) 55%, #fff); }
+.gift .buy { flex: none; min-width: 64px; min-height: 44px; padding: 0 10px; border-radius: 12px; border: 2px solid #000; box-shadow: 2px 2px 0 #000;
+  background: #ffd23a; color: #2a1a00; font-family: var(--display); font-size: 17px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+.gift .buy .emo { width: 18px; height: 18px; }
+.gift .buy:active { transform: translate(2px, 2px); box-shadow: none; }
+.gift .buy:disabled { background: #ffffff14; color: var(--muted); box-shadow: none; border-color: #ffffff22; }
+.gift.got .buy:disabled { background: var(--slime); color: #12200a; opacity: 1; }
+.gift-give { border-color: #ffd23a; }

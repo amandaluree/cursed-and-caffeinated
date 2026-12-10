@@ -32,7 +32,7 @@
   const shownName = v => (v.unmet && !S.met[v.id] ? v.unmet.name : v.name);
   const shownWhat = v => (v.unmet && !S.met[v.id] ? v.unmet.what : v.what);
   const byPlace = id => loves().find(v => v.place && v.place.id === id);
-  const placeOf = id => (id === L.SHOP.id ? L.SHOP : L.STORM && id === L.STORM.id ? L.STORM : L.MEETING && id === L.MEETING.id ? L.MEETING : byId(L.FESTIVALS, id) || byPlace(id).place);
+  const placeOf = id => (id === L.SHOP.id ? L.SHOP : L.STORM && id === L.STORM.id ? L.STORM : L.MEETING && id === L.MEETING.id ? L.MEETING : L.MARKET && id === L.MARKET.id ? L.MARKET : byId(L.FESTIVALS, id) || byPlace(id).place);
   /* the storm night: the power's out, nobody leaves, and your break is in the café with someone you sat with tonight */
   const stormNight = () => !!(L.STORM && S && S.loop === L.STORM.night);
   const stormTonight = () => stormNight() && !S.night.stormed;
@@ -46,6 +46,18 @@
   };
   const isUpset = v => !!(v && S.night.upset === v.id);
   const meetingClue = () => Object.keys(L.MEETING_SPEECH).find(f => !S.facts[f]);
+  /* the tip jar, and the Fog Market: Sunday nights from the second week. On opening night you can bring someone. */
+  const sugar = () => S.sugar || 0;
+  const pocket = () => (S.pocket = S.pocket || []);
+  const marketNight = () => !!(L.MARKET && S && L.MARKET.nights.includes(S.loop));
+  const marketOpening = () => !!(L.MARKET && S && S.loop === L.MARKET.nights[0]);
+  const marketTonight = () => marketNight() && !S.night.marketed;
+  const owned = g => pocket().includes(g.id) || !!(S.given || {})[g.id];
+  const giftFor = v => (L.GIFTS || []).find(g => g.for === v.id && pocket().includes(g.id));
+  /* "a Shade Fern", "the Lily Perfume" */
+  const bare = g => g.name.replace(/^(A|An) /, '');
+  const giftName = g => (/^(A|An) /.test(g.name) ? g.name[0].toLowerCase() + g.name.slice(1) : 'the ' + g.name);
+  let popJar = false; // sugar just went in or out: the jar bounces on the next screen
   /* this season's festival, by the real month; a week keeps the one it started with */
   const festNow = () => L.FESTIVALS.find(f => f.months.includes(new Date().getMonth())) || L.FESTIVALS[0];
   const festival = () => (S && byId(L.FESTIVALS, S.fest)) || festNow();
@@ -142,11 +154,12 @@
     '🌅': 'sunrise', '🚣': 'dock', '🚲': 'alley', '🔨': 'woodshop', '🏋': 'gym',
     '🍮': 'caramel', '🍎': 'cider', '🍊': 'bloodorange', '🫖': 'tea',
     '🫧': 'laundromat', '🐾': 'clinic', '🎬': 'theater', '🚌': 'bus',
+    '🪙': 'coin', '🧺': 'market', '🎁': 'gift',
   };
   const haveEmoji = new Set();
   /* a custom icon by name, or the fallback until its file exists */
   const icon = (name, fallback) => (haveEmoji.has(name) ? `<img class="emo" src="art/emoji/${name}.png" alt="">` : fallback);
-  const EXTRA_ICONS = ['serve', 'stamp-true', 'stamp-rumor'];
+  const EXTRA_ICONS = ['serve', 'stamp-true', 'stamp-rumor', 'jar'];
   const EMOJI_RE = new RegExp('(' + Object.keys(EMOJI).join('|') + ')️?', 'gu');
   /* only text between tags, never inside an attribute */
   const iconize = html => !haveEmoji.size ? html : html.replace(/>([^<]+)(?=<)/g, (m, text) => '>' + text.replace(EMOJI_RE, (e, k) =>
@@ -380,7 +393,18 @@
       const now = artShapes(); if (now.length > before) { const k = now[now.length - 1], sh = Brew.SHAPES[k]; toast(`${sh.icon} New latte art: <b>${sh.name}</b>`); }
     }
     const gives = (r.give || []).concat(r === v.loved ? r.first || [] : []).concat(heart && q === 'perfect' && !loved ? ['love+1'] : []);
-    const notes = apply(gives, v.id);
+    /* the tip jar: sugar for every drink that wasn't a mess, a little more for her favourite or a heart */
+    const T = L.TIPS || {};
+    let tip = made.skipped ? T.good || 0 : T[q] || 0;
+    if (tip) tip += (loved ? T.fav || 0 : 0) + (heart ? T.heart || 0 : 0);
+    let tipNote = '';
+    if (tip) {
+      S.sugar = sugar() + tip; popJar = true; setTimeout(() => fx('coin'), 450);
+      if (!S.tipped && L.TIP_FIRST) toast(L.TIP_FIRST);
+      S.tipped = true;
+      tipNote = `<div class="gain tip">🪙 ${v.name} puts <b>${tip} sugar</b> in the tip jar.</div>`;
+    } else if (T.good) tipNote = `<div class="gain tip none">🪙 No tip this time.</div>`;
+    const notes = apply(gives, v.id) + tipNote;
     const badge = made.skipped ? '' : ` <span class="q-badge q-${q}">${{ perfect: '✦ Perfect', good: 'Good', messy: 'Messy' }[q]}</span>`;
     addCard(v.id, `<div class="you-did">${d.icon} You serve ${v.name} ${/^[AEIOU]/.test(d.name) ? 'an' : 'a'} ${d.name}.${badge}</div>` + (said ? `<p class="reacts">${fill(said)}</p>` : '') + paras(r.text) + notes);
     if (made.skipped) fx('clink');
@@ -405,7 +429,7 @@
   }
   function sceneThen(sc, extraHtml, place) {
     S.scene = { title: fill(sc.title), html: paras(sc.text) + (extraHtml || ''), place };
-    diaryDay().brk = { place, title: S.scene.title, who: (byPlace(place) || {}).id || S.night.fested || S.night.stormed || S.night.met || null };
+    diaryDay().brk = { place, title: S.scene.title, who: (byPlace(place) || {}).id || S.night.fested || S.night.stormed || S.night.met || S.night.marketed || null };
     S.screen = 'scene';
   }
   function ending(id) {
@@ -524,6 +548,41 @@
       sceneThen({ title: T.title, text }, apply(gives, v && v.id), T.id);
       N.haptic('medium'); save(); render();
     },
+    /* the Fog Market: on opening night, with someone you sat with tonight (worth an extra ♥, and a present for you) or alone;
+       on the later Sundays, just you and your tips */
+    market(el) {
+      const T = L.MARKET, v = el.dataset.id && vis(el.dataset.id);
+      if (!marketTonight() || (v && (!marketOpening() || !stormWith().includes(v)))) return;
+      S.night.marketed = v ? v.id : 'alone';
+      const ML = (v && (L.MARKET_LINES || {})[v.id]) || {};
+      let extra = '';
+      if (v) {
+        if (S.night.warmed) delete S.night.warmed[v.id]; // like the other special nights, worth one more ♥
+        S.memories = S.memories || {}; const mem = (S.memories[v.id] = S.memories[v.id] || []);
+        if (!mem.includes(T.title)) mem.push(T.title);
+        if (ML.gift) { S.gifted = S.gifted || {}; S.gifted[v.id] = ML.gift; extra = `<div class="gain gift">🎁 ${v.name} got you something: <b>${ML.gift}</b></div>`; }
+      }
+      const text = [marketOpening() ? T.text : T.again, v ? ML.line : marketOpening() ? T.alone : ''].filter(Boolean).join('\n\n');
+      sceneThen({ title: T.title, text }, (v ? apply(['love+1'], v.id) : '') + extra, T.id);
+      S.scene.market = true;
+      N.haptic('medium'); save(); render();
+    },
+    buy(el) {
+      const g = byId(L.GIFTS || [], el.dataset.id);
+      if (!g || !S.scene || !S.scene.market || owned(g) || sugar() < g.price) return;
+      S.sugar = sugar() - g.price; pocket().push(g.id); popJar = true;
+      toast(`${g.icon} You bought ${giftName(g)}. Give it to ${vis(g.for).name} at the counter.`);
+      fx('coin'); N.haptic('light'); save(); render();
+    },
+    give(el) {
+      const v = here(), g = byId(L.GIFTS || [], el.dataset.id);
+      if (!v || !g || g.for !== v.id || !pocket().includes(g.id)) return;
+      S.pocket = pocket().filter(x => x !== g.id); S.given = S.given || {}; S.given[g.id] = true;
+      if (S.night.warmed) delete S.night.warmed[v.id]; // a present is worth one more ♥ tonight
+      S.night.face = S.night.face || {}; S.night.face[v.id] = 'blush';
+      addCard(v.id, `<div class="you-did">🎁 You give ${v.name} ${giftName(g)}.</div>` + paras(g.give) + apply(['love+1'], v.id));
+      N.haptic('medium'); save(); render();
+    },
     listen() {
       const v = here(), T = L.UPSET;
       if (!isUpset(v) || S.night.listened) return;
@@ -615,6 +674,7 @@
     return `<header class="hud">
       <button class="when${isLastNight() ? ' last' : ''}${S.screen === 'me' ? ' on' : ''}" data-act="me" aria-label="${dayOf(S.loop).name}. Your calendar"><small>${dayOf(S.loop).short}</small><b>${dayOf(S.loop).date}</b></button>
       <div class="clock">${time}</div>
+      ${time === 'Midnight' ? '' : `<span class="jar${popJar ? ' pop' : ''}" role="img" aria-label="${sugar()} sugar in the tip jar">${icon('jar', '🪙')}<b>${sugar()}</b></span>`}
       <button class="music-btn" data-act="music">${musicIcon()}</button>
       <button class="rules-btn${S.screen === 'rules' ? ' on' : ''}" data-act="rules" ${n ? `aria-label="Rules, ${n} new"` : ''}>📜<span>Rules</span>${n && S.screen !== 'rules' ? `<em class="badge" aria-hidden="true">${n}</em>` : ''}</button>
     </header>`;
@@ -642,6 +702,27 @@
       return '';
     }).join('');
     return items ? `<ul class="learned">${items}</ul>` : '<p class="muted">Nothing new tonight. It happens. Try somebody else\'s favourite drink, or a different question.</p>';
+  }
+
+  /* ---------- the Fog Market's stalls: everything for sale, and what you've already bought ---------- */
+  function stallsPanel() {
+    const T = L.MARKET;
+    return `<div class="market">
+      <div class="market-top"><h3>${T.shop}</h3><span class="jar${popJar ? ' pop' : ''}">${icon('jar', '🪙')}<b>${sugar()}</b></span></div>
+      <p class="muted small">${T.shopSub}</p>
+      ${L.STALLS.map(st => `<div class="stall">
+        <h4>${st.icon} ${st.name}</h4>
+        <p class="stall-keeper">${st.keeper}</p>
+        ${L.GIFTS.filter(g => g.stall === st.id).map(g => {
+          const to = vis(g.for), got = owned(g), given = (S.given || {})[g.id];
+          return `<div class="gift${got ? ' got' : ''}" style="--c:${to.color}">
+            <span class="g-icon" aria-hidden="true">${g.icon}</span>
+            <span class="g-text"><b>${g.name}</b><small>${g.desc}</small><em>${S.met[to.id] ? `♥ ${to.name} would love this` : `Somebody you haven't met yet would love this`}</em></span>
+            <button class="buy" data-act="buy" data-id="${g.id}" ${got || sugar() < g.price ? 'disabled' : ''} aria-label="${got ? `${g.name}: yours` : `Buy ${g.name} for ${g.price} sugar`}">${got ? (given ? 'Given ✓' : 'Yours ✓') : `${icon('coin', '🪙')} ${g.price}`}</button>
+          </div>`;
+        }).join('')}
+      </div>`).join('')}
+    </div>`;
   }
 
   /* ---------- the bookshelf: the Rules for Sapphic Monsters books, each cover a link to the author's site ---------- */
@@ -725,7 +806,7 @@
   function mePage() {
     const p = S.player || player, f = festival(), left = LAST - S.loop + 1;
     const now = new Date(), mName = (k, o) => new Date(now.getFullYear(), now.getMonth() + k, 1).toLocaleString('en-US', { month: o || 'long' });
-    const marks = i => [i === FULL_MOON && ['🌕', 'Full moon'], i === L.FESTIVAL_NIGHT && [f.icon, f.name], L.STORM && i === L.STORM.night && [L.STORM.icon, 'A storm (the power goes out)'], L.MEETING && i === L.MEETING.night && [L.MEETING.icon, 'Town meeting about the clock'], i === LAST && ['💀', 'The curse comes due at midnight']].filter(Boolean);
+    const marks = i => [i === FULL_MOON && ['🌕', 'Full moon'], i === L.FESTIVAL_NIGHT && [f.icon, f.name], L.STORM && i === L.STORM.night && [L.STORM.icon, 'A storm (the power goes out)'], L.MEETING && i === L.MEETING.night && [L.MEETING.icon, 'Town meeting about the clock'], L.MARKET && L.MARKET.nights.includes(i) && [L.MARKET.icon, i === L.MARKET.nights[0] ? 'The Fog Market opens on the square' : 'The Fog Market'], i === LAST && ['💀', 'The curse comes due at midnight']].filter(Boolean);
     const cells = L.DAYS.map((d, k) => {
       const i = k + 1, cls = [i < S.loop && 'past', i === S.loop && 'today', i === LAST && 'doom'].filter(Boolean).join(' ');
       return `<li class="${cls}${d.m && d.date === 1 ? ' new-month' : ''}" aria-label="${d.name}${i < S.loop ? ', done' : i === S.loop ? ', tonight' : ''}"><small>${d.m && d.date === 1 ? mName(1, 'short') : d.short}</small><b>${d.date}</b><span class="cal-mark">${marks(i).map(m => m[0]).join('')}</span></li>`;
@@ -736,7 +817,7 @@
       const day = S.diary[i], d = dayOf(i), brk = day.brk, bw = brk && brk.who && vis(brk.who);
       const where = !brk ? (i === S.loop ? 'Your break is still ahead.' : 'No break.')
         : brk.place === f.id ? `${f.name}${bw ? `, with ${bw.name}` : ''}`
-        : `${brk.title} · ${placeOf(brk.place).name}${bw && [L.STORM, L.MEETING].some(e => e && e.id === brk.place) ? `, with ${bw.name}` : ''}`;
+        : `${brk.title} · ${placeOf(brk.place).name}${bw && [L.STORM, L.MEETING, L.MARKET].some(e => e && e.id === brk.place) ? `, with ${bw.name}` : ''}`;
       return `<li><small class="d-day">${d.short} ${d.date}${i === S.loop ? ' · tonight' : ''}</small>
         <div class="d-faces">${day.sat.map(id => vis(id)).filter(Boolean).map(v => portrait(v, 'xxs')).join('')}</div>
         <p>${day.sat.length ? `You sat with ${day.sat.map(id => shownName(vis(id))).join(', ')}.` : 'You haven\'t sat with anyone yet.'}<br><span class="muted">🌙 ${where}</span></p></li>`;
@@ -759,6 +840,11 @@
       </div>
       <h3>Your month so far</h3>
       <ul class="diary">${diary || '<li><p class="muted">Nothing yet. Go sit with someone.</p></li>'}</ul>
+      <h3>The tip jar</h3>
+      <div class="me-jar">
+        <p><span class="jar big">${icon('jar', '🪙')}<b>${sugar()}</b></span> sugar, from tips. ${L.MARKET ? `Spend it at the Fog Market on Sunday nights${S.loop > L.MARKET.nights[L.MARKET.nights.length - 1] ? ' (the last one has been and gone this month)' : ''}.` : ''}</p>
+        ${pocket().length ? `<p class="muted small">In your apron pocket, to give at the counter:</p><ul class="pocket">${pocket().map(id => byId(L.GIFTS, id)).filter(Boolean).map(g => `<li>${g.icon} <b>${g.name}</b> <small>for ${vis(g.for).name}</small></li>`).join('')}</ul>` : ''}
+      </div>
       <h3>Your notes</h3>
       <ul class="me-stats">
         <li><b>${nRules}</b><small>rules heard</small></li>
@@ -798,6 +884,8 @@
     const talks = v.asks.filter(a => S.asked[v.id + ':' + a.id]).map(a => a.label.replace(/^Ask /, 'You asked ').replace(/^Tell /, 'You told '));
     const moments = ((S.memories || {})[v.id] || []);
     const ended = love && v.ending && loadEndings()[v.id];
+    const gave = (L.GIFTS || []).filter(g => g.for === v.id && (S.given || {})[g.id]), gotGift = (S.gifted || {})[v.id];
+    const presents = gave.map(g => `<li>🎁 You gave ${p.her} ${giftName(g)}.</li>`).join('') + (gotGift ? `<li>🎁 ${p.She} bought you something at the Fog Market: <b>${gotGift}</b></li>` : '');
     const About = p.She === 'They' ? 'them' : 'her';
     const lock = !next ? '' : love ? `Win ${p.her} to ${next[0]}♥ to learn more.` : `Sit with ${p.her} again to learn more.`;
     const nights = visits ? `You've sat with ${p.her} ${visits === 1 ? 'one night' : visits + ' nights'} this month.` : `You haven't sat with ${p.her} yet.`;
@@ -816,8 +904,8 @@
       <p class="prof-fav">${drink ? `${drink.icon} <b>${drink.name}</b>` : `<span class="muted">??? Serve ${p.her} something and find out.</span>`}</p>
       ${facts.length || rules.length ? `<h3>What ${p.she} ${p.has === 'have' ? 'have' : 'has'} told you</h3>
       <ul class="learned">${rules.map(id => `<li class="${S.rules[id].proven ? 'stamped ' + L.RULES[id].truth : ''}">📜 ${L.RULES[id].text}${S.rules[id].proven ? ` <b>${stampWord(id)}</b>` : ''}</li>`).join('')}${facts.map(f => `<li>🧠 ${L.FACTS[f]}</li>`).join('')}</ul>` : ''}
-      ${moments.length || talks.length || ended ? `<h3>Your time together</h3>
-      <ul class="prof-time">${ended ? `<li class="sun">🌅 In another month, you watched the sunrise together: <em>${v.ending.title}</em></li>` : ''}${moments.map(t => `<li>✦ Your break together: <b>${t}</b></li>`).join('')}${talks.map(t => `<li>💬 ${t}</li>`).join('')}</ul>` : ''}
+      ${moments.length || talks.length || ended || presents ? `<h3>Your time together</h3>
+      <ul class="prof-time">${ended ? `<li class="sun">🌅 In another month, you watched the sunrise together: <em>${v.ending.title}</em></li>` : ''}${moments.map(t => `<li>✦ Your break together: <b>${t}</b></li>`).join('')}${presents}${talks.map(t => `<li>💬 ${t}</li>`).join('')}</ul>` : ''}
       <button class="btn" data-act="profileBack">← Back</button>
     </section>`;
   }
@@ -909,6 +997,7 @@
         <h2>Who do you sit with?</h2>
         ${L.MEETING && S.loop === L.MEETING.night ? `<p class="fest-banner">${L.MEETING.icon} ${L.MEETING.banner}</p>` : ''}
         ${stormNight() ? `<p class="fest-banner storm-banner">${L.STORM.icon} ${L.STORM.banner}</p>` : ''}
+        ${marketNight() ? `<p class="fest-banner">${L.MARKET.icon} ${marketOpening() ? L.MARKET.banner : L.MARKET.bannerAgain}</p>` : ''}
         ${S.loop === L.FESTIVAL_NIGHT ? `<p class="fest-banner">${festival().icon} Tonight is ${festival().name}. Ask someone on your break.</p>` : ''}
         <p class="muted">${['', 'One', 'Two', 'Three', 'Four', 'Five'][inCount(list)]} ${inCount(list) === 1 ? 'regular' : 'regulars'} just came in. You've got time for one.</p>
         <div class="who-list">${list.map(v => `<button class="pick-who" data-act="sit" data-id="${v.id}" style="--c:${v.color}">
@@ -929,6 +1018,7 @@
         ${cardStack(v.id)}
         <div class="actions">
           ${served ? '' : `<button class="btn act" data-act="openSheet" data-kind="drink">${icon('serve', '☕')} Serve a drink<small>${P(v).She === 'They' ? 'Their' : 'Her'} favourite gets you more</small></button>`}
+          ${(g => g ? `<button class="btn act gift-give" data-act="give" data-id="${g.id}">🎁 Give ${P(v).her} the ${bare(g)}<small>${L.MARKET.giveSub}</small></button>` : '')(giftFor(v))}
           ${isUpset(v) && !S.night.listened ? `<button class="btn act upset-ask" data-act="listen">💜 ${L.UPSET.ask}<small>${L.UPSET.sub}</small></button>` : ''}
           ${asked || !asks.length ? '' : `<button class="btn act" data-act="openSheet" data-kind="ask">💬 Ask ${P(v).her} something<small>One question per visit${asks.some(a => !S.asked[v.id + ':' + a.id]) ? ' · <b class="new">new</b>' : ''}</small></button>`}
           <button class="btn primary" data-act="next">${nextHour ? `Next hour · ${nextHour} →` : 'Take your break · 11 PM →'}</button>
@@ -980,6 +1070,16 @@
           <button class="btn ghost" data-act="meeting">Go on your own</button>
         </div>
         <h3 class="or-go">Or go somewhere</h3>` : ''}
+        ${marketTonight() ? (open => `<div class="fest-card market-card">
+          <p class="kicker">${L.MARKET.icon} ${open ? 'Opening night' : 'Sunday night'}</p>
+          <h3>${L.MARKET.title}</h3>
+          <p>${open ? L.MARKET.pick : L.MARKET.pickAgain}</p>
+          <p class="jar-line">${icon('jar', '🪙')} You have <b>${sugar()} sugar</b> in the tip jar.</p>
+          ${open && stormWith().length ? `<div class="fest-pick">${stormWith().map(v => `<button data-act="market" data-id="${v.id}" style="--c:${v.color}" aria-label="Go with ${v.name}">
+            ${portrait(v, 'xs')}<b>${v.name}</b><span class="mini-hearts" aria-hidden="true">${'♥'.repeat(heartsOf(v))}${'♡'.repeat(maxOf(v) - heartsOf(v))}</span></button>`).join('')}</div>` : ''}
+          <button class="btn ${open ? 'ghost' : 'act'}" data-act="market">${open ? 'Go on your own' : `${L.MARKET.icon} Go to the market`}</button>
+        </div>
+        <h3 class="or-go">Or go somewhere</h3>`)(marketOpening()) : ''}
         <div class="places">${(stormNight() ? [] : breakPlaces()).map(p => {
           const open = placeOpen(p), v = byPlace(p.id);
           return `<button class="place${open ? '' : ' locked'}" data-act="go" data-id="${p.id}" ${open ? '' : 'disabled'} style="background-image:linear-gradient(90deg,#2c1942f2 45%,#2c194299),url(art/places/${p.id}.jpg)">
@@ -1023,6 +1123,7 @@
           ? `💋 Kiss ${v.name}<small>Right here, in front of everyone.</small>`
           : `🌙 Sneak off with ${v.name}<small>Nobody will notice. Everybody will notice.</small>`}</button>`).join('')}</div>`)(S.scene.fest && vis(S.scene.fest))}
         ${(v => !v || S.scene.stormDone || heartsOf(v) < 4 ? '' : `<div class="fest-more"><button class="btn act" data-act="stormKiss" style="--c:${v.color}">💋 Kiss ${v.name}<small>Before the next flash.</small></button></div>`)(S.scene.storm && vis(S.scene.storm))}
+        ${S.scene.market ? stallsPanel() + `<div class="story">${paras(L.MARKET.close)}</div>` : ''}
         <button class="btn primary" data-act="toMidnight">${isLastNight() ? 'Midnight. Friday the 13th…' : 'The clock begins to strike…'}</button>
       </section>`;
     }
@@ -1039,6 +1140,7 @@
           <p class="resets">${left === 1 ? 'Tomorrow is Friday the 13th. Last chance.' : `${left} nights until Friday the 13th.`}</p>
         </div>
         ${L.MEETING && S.loop === L.MEETING.night - 1 ? `<div class="fest-poster"><small>${L.MEETING.icon} Taped to the café door</small>${L.MEETING.warn}</div>` : ''}
+        ${L.MARKET && S.loop === L.MARKET.nights[0] - 1 ? `<div class="fest-poster"><small>${L.MARKET.icon} Pinned up on the square</small>${L.MARKET.warn}</div>` : ''}
         ${L.STORM && S.loop === L.STORM.night - 1 ? `<div class="fest-poster"><small>${L.STORM.icon} On the radio</small>${L.STORM.warn}</div>` : ''}
         ${S.loop === L.FESTIVAL_NIGHT - 1 ? `<div class="fest-poster"><small>${festival().icon} Posted on every lamppost</small>${festival().announce} Take someone on your break.</div>` : ''}
         ${casePanel(false)}
@@ -1113,7 +1215,7 @@
     Music.mood(mood);
     $screen.innerHTML = iconize(h); $screen.scrollTop = y; drawMute();
     if (striking) { document.querySelector('.phone').classList.remove('quake'); void document.body.offsetWidth; document.querySelector('.phone').classList.add('quake'); }
-    arriving = false; popHeart = null; striking = false;
+    arriving = false; popHeart = null; popJar = false; striking = false;
     if (revealCard) {
       revealCard = false;
       const c = $screen.querySelector('.card-stack'), hd = $screen.querySelector('.hud');

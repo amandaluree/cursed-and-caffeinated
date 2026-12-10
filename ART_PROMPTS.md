@@ -223,11 +223,11 @@ Start the places chat with this style line, then add each place:
 
 | File | Accent | Festival |
 |---|---|---|
-| **`lantern.jpg`** | warm orange | Paper lanterns floating on a misty lake under a willow tree. |
+| **`lights.jpg`** | warm gold | **New.** A small-town square at night in the snow: a huge decorated Christmas tree with a star on top, strings of colored lights along every roofline, the clock tower outlined in gold lights in the fog. |
 | **`seance.jpg`** | hot pink | A huge spirit board on the floor of a candlelit hall, paper hearts hanging. |
 | **`bloom.jpg`** | slime green | A glass greenhouse at night full of huge white moonflowers. |
-| **`regatta.jpg`** | lake teal | Rowboats strung with lights on a dark lake. |
-| **`harvest.jpg`** | pumpkin orange | A Ferris wheel lit up against an enormous orange moon. |
+| **`pool.jpg`** | pool turquoise | **New.** An outdoor public swimming pool at night, the water glowing turquoise from lights underneath, paper lanterns strung overhead, a high dive, inflatable bat-shaped floats on the water, a lifeguard chair. |
+| **`fire.jpg`** | flame orange | **New.** A beach at night lined with tall roaring bonfires, sparks flying up into the fog, the dark lake beyond, a few sparklers glowing on the sand. |
 | **`fright.jpg`** | violet | A small-town main street decorated for a costume parade, jack-o'-lanterns on the steps. |
 
 **The storm night** (optional; same style; shown behind the café all night and on the storm break scene):
@@ -235,6 +235,12 @@ Start the places chat with this style line, then add each place:
 | File | Accent | Place |
 |---|---|---|
 | **`storm.jpg`** | candle orange | The same cozy little café at night with the power out: the counter and espresso machine lit only by a row of candles, rain streaming down the big window, a fork of lightning outside over a dark town. |
+
+**The Fog Market** (new; same style; shown on the market break scene):
+
+| File | Accent | Place |
+|---|---|---|
+| **`market.jpg`** | lantern amber | **New.** A small-town square at night turned into a craft market: rows of wooden stalls with striped awnings, strings of paper lanterns overhead, fog rolling in at the edges, the clock tower behind. |
 
 **The town meeting** (optional; same style; shown on the meeting break scene):
 
@@ -288,6 +294,10 @@ Then ask for each one on its own line: **"Same style: [what]."** Save each as th
 | `serve.png` | a coffee cup on a saucer, seen from the side | (the Serve button) |
 | `stamp-true.png` | a round rubber-stamp mark that is just a big green check mark | (later) |
 | `stamp-rumor.png` | a round rubber-stamp mark that is just a big purple question mark | (later) |
+| `coin.png` | **New.** a single chunky gold coin with a sugar cube stamped on its face | 🪙 (tips: sugar) |
+| `jar.png` | **New.** a glass tip jar with a few gold coins inside | (the tip jar at the top of the screen) |
+| `gift.png` | **New.** a small wrapped present with a big bow | 🎁 |
+| `market.png` | **New.** a wicker market basket with a little striped awning behind it | 🧺 (the Fog Market) |
 
 ### Places
 
