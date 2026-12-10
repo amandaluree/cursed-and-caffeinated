@@ -22,6 +22,19 @@ const intro = name => `<p><i>Every line ${name} has in the game. Edit the text f
 const greetName = { first: 'The first time you meet', again: 'Every night after that', together: 'Once you are together (after your moment)', storm: 'On the storm night (Thursday the 5th, the power is out)' };
 const breakWhen = b => b.after ? `Plays at ${b.at}♥, once you have had your moment together` : b.beat ? `Plays at ${b.at}♥: your moment together` : b.at ? `Plays at ${b.at}♥` : 'Plays the first time you visit';
 
+/* the month's special nights: what each character adds (tag, bold label, text) */
+const EVENT_LABELS = {
+  'upset.peek': 'A rough night (Wednesday the 20th): when you are choosing who to sit with',
+  'upset.greet': 'A rough night: walking in upset',
+  'upset.why': 'A rough night: when you ask what\'s wrong',
+  'stormLine': 'The storm (Thursday the 5th): their moment, when you ride it out together on your break',
+  'meeting.speech': 'The town meeting (Monday the 9th): what they stand up and say, if you haven\'t found this clue yet',
+};
+const eventLines = id => {
+  const u = (L.UPSET_LINES || {})[id] || {}, clue = Object.keys(L.MEETING_SPEECH || {}).find(f => f.startsWith(id));
+  return [['upset.peek', u.peek], ['upset.greet', u.greet], ['upset.why', u.why], ['stormLine', (L.STORM_LINES || {})[id]], ['meeting.speech', clue && L.MEETING_SPEECH[clue]]].filter(([, t]) => t);
+};
+
 function visitorDoc(v) {
   const id = v.id, love = !!v.love;
   let h = `<h1>${esc(v.name)}</h1>` + intro(v.name);
@@ -54,6 +67,11 @@ function visitorDoc(v) {
   if (v.ending) {
     h += `<h2>Ending</h2>` + line('ending.title', v.ending.title) + line('ending.kicker', v.ending.kicker) + block('ending.text', v.ending.text) + block('ending.after', v.ending.after);
   }
+  const ev = eventLines(id);
+  if (ev.length) {
+    h += `<h2>This month's events</h2><p><i>The special nights: the shared scenes are in the Events doc. These are ${esc(v.name)}'s own lines.</i></p>`;
+    for (const [k, t] of ev) h += tag(k) + `<p><b>${esc(EVENT_LABELS[k])}</b></p>` + paras(t);
+  }
   const notes = (L.PROFILES || {})[id];
   if (notes) {
     h += `<h2>Profile notes</h2><p><i>Shown on ${esc(v.name)}'s profile page, unlocking as you get closer${love ? ' (hearts)' : ' (nights you have sat together)'}.</i></p>`;
@@ -74,6 +92,16 @@ function festDoc() {
   return h;
 }
 
+function eventsDoc() {
+  let h = `<h1>Events</h1>` + intro('the special nights');
+  h += `<p><i>The month's special nights, besides the full moon and the festival. {who} is the love interest you're with, and {she}, {her}, {s} and the like fit their pronouns. Each character's own lines for these nights are in their doc, under This month's events.</i></p>`;
+  const sec = (title, when, o, keys) => { h += `<h2>${esc(title)}</h2><p><i>${esc(when)}</i></p>`; for (const [k, label] of keys) if (o[k]) h += tag(k) + `<p><b>${esc(label)}</b></p>` + paras(o[k]); };
+  if (L.UPSET) sec('A rough night', 'Wednesday the 20th. Whoever you are closest to comes in upset. No warning.', L.UPSET, [['peek', 'When you are choosing who to sit with (unless they have their own)'], ['ask', 'The button'], ['sub', 'Under the button'], ['memory', 'On their profile afterwards']]);
+  if (L.STORM) sec('The storm', 'Thursday the 5th. The power goes out, and your break is in the café.', L.STORM, [['warn', 'On the radio, the night before'], ['toast', 'When the night starts'], ['banner', 'At the top of the counter all night'], ['title', 'Scene title'], ['name', 'Where'], ['pick', 'Choosing who to ride it out with'], ['text', 'The scene (their own moment goes after this)'], ['close', 'The end of the scene'], ['kiss', 'Kiss (4♥)'], ['alone', 'Riding it out alone']]);
+  if (L.MEETING) sec('The town meeting', 'Monday the 9th. On your break, the meeting about the clock at Town Hall.', L.MEETING, [['warn', 'Taped to the café door, the night before'], ['banner', 'At the top of the counter all night'], ['title', 'Scene title'], ['name', 'Where'], ['pick', 'On the break screen'], ['text', 'The scene ({with} is where the next line goes)'], ['with', 'If you brought someone'], ['clock', 'If you didn\'t know who winds the clock'], ['nothing', 'If you\'ve found every clue (otherwise someone stands up and says one)'], ['close', 'The end'], ['closeWith', 'The end, if you brought someone']]);
+  return h;
+}
+
 const wrap = (title, body) => `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(title)}</title></head><body style="font-family:Georgia,serif;font-size:12pt">${body}</body></html>`;
 const files = [];
 const order = L.VISITORS.slice().sort((a, b) => (b.love ? 1 : 0) - (a.love ? 1 : 0));
@@ -84,5 +112,7 @@ order.forEach((v, i) => {
 });
 const ff = path.join(out, `${String(order.length + 1).padStart(2, '0')}-festivals.html`);
 fs.writeFileSync(ff, wrap('Cursed & Caffeinated script: Festivals', festDoc())); files.push(['Cursed & Caffeinated script: Festivals', ff]);
+const fe = path.join(out, `${String(order.length + 2).padStart(2, '0')}-events.html`);
+fs.writeFileSync(fe, wrap('Cursed & Caffeinated script: Events', eventsDoc())); files.push(['Cursed & Caffeinated script: Events', fe]);
 const crypto = require('crypto');
 for (const [t, f] of files) console.log(JSON.stringify({ title: t, ref: 'sha256:' + crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex') + ':' + f.replace(/\\/g, '/'), kb: Math.round(fs.statSync(f).size / 1024) }));
