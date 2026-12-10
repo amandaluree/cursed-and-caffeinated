@@ -620,3 +620,12 @@ b.new, .hunch small, .afterglow small, .bk-fest small, .bk-rules li b { font-siz
 /* the calendar: a new month starts on the 1st */
 .cal-days li.new-month { border-left: 3px solid var(--purple); }
 .cal-days li.new-month small { color: var(--purple); }
+
+/* ---------- love scenes: Steamy or Tasteful, on Who are you? and in Settings ---------- */
+.spice-pick { margin: 14px 0 18px; }
+.spice-pick > small { display: block; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
+.spice-pick .choice { font-size: 18px; padding: 10px 8px; line-height: 1.15; }
+.spice-pick .choice b { display: block; }
+.spice-pick .choice small { display: block; font-size: 14px; color: var(--muted); margin-top: 2px; font-weight: 400; }
+.spice-pick p { margin: 8px 0 0; }
+.story p.cut, p.cut { text-align: center; letter-spacing: .5em; color: var(--muted); margin: 18px 0; }

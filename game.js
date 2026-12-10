@@ -102,8 +102,19 @@
     const map = { name: esc(me.name || 'hon'), day: dayOf(S ? S.loop : 1).name };
     return String(text || '').replace(/\{(\w+)\}/g, (m, k) => (k in map ? map[k] : m));
   }
-  /* a paragraph that is just {fade} (old scenes) is dropped: scenes stay in the room now */
-  const paras = text => String(text || '').split(/\n\n+/).filter(p => p.trim() !== '{fade}').map(p => `<p>${fill(p)}</p>`).join('');
+  /* a paragraph that is just {fade} (old scenes) is dropped: scenes stay in the room now.
+     Steamy scenes mark {cut} where they turn explicit and {resume} at the aftermath: on Tasteful the part between
+     is left out and the scene jumps ahead past a small break; on Steamy the markers just vanish. */
+  const SPICE = 'lc-spice-v1';
+  const tasteful = () => localStorage.getItem(SPICE) === 'tasteful';
+  const paras = text => {
+    let skip = false;
+    return String(text || '').split(/\n\n+/).map(p => p.trim()).map(p => {
+      if (p === '{cut}') { skip = tasteful(); return skip ? '<p class="cut" aria-label="Later">✦ ✦ ✦</p>' : ''; }
+      if (p === '{resume}') { skip = false; return ''; }
+      return skip || p === '{fade}' ? '' : `<p>${fill(p)}</p>`;
+    }).join('');
+  };
 
   /* ---------- custom emoji: an emoji in any text becomes art/emoji/<name>.png once that file exists ----------
      Same idea as Kiss Me, Killer's UI icons, but each one is optional: at startup we check which files are
@@ -501,6 +512,7 @@
     book() { S = null; menuScreen = 'book'; renderMenu(); window.scrollTo(0, 0); },
     myPr(el) { player.pr = el.dataset.g; savePlayer(); N.haptic('light'); renderMenu(); if (player.pr === 'own') { const i = document.getElementById('my-pr'); i && i.focus(); } },
     sfx() { window.Sfx && Sfx.toggle(); N.haptic('light'); S ? render() : renderMenu(); },
+    spice(el) { const want = el && el.dataset.g ? el.dataset.g : tasteful() ? 'steamy' : 'tasteful'; localStorage.setItem(SPICE, want); N.haptic('light'); fx('clink'); S ? render() : renderMenu(); },
     quick() { localStorage.setItem(QUICK, quickServe() ? 'off' : 'on'); N.haptic('light'); fx('clink'); S ? render() : renderMenu(); },
     myLook(el) { player.look = el.dataset.id; savePlayer(); N.haptic('light'); renderMenu(); },
   };
@@ -695,6 +707,7 @@
     const sw = (act, on, label, sub) => `<button class="switch" data-act="${act}" role="switch" aria-checked="${on}"><span><b>${label}</b><small>${sub}</small></span><i aria-hidden="true">${on ? 'On' : 'Off'}</i></button>`;
     return `<h3>Settings</h3><div class="settings">
       ${sw('sfx', !!(window.Sfx && Sfx.on()), 'Sound effects', 'The door bell, pouring, steaming, the clock. Separate from the music.')}
+      ${sw('spice', !tasteful(), 'Steamy scenes', tasteful() ? 'Off: love scenes stop at the door and pick up afterwards. The story is the same.' : 'On: love scenes play out in full. Turn off to skip to afterwards.')}
       ${sw('quick', quickServe(), 'Quick serve', 'Skip making the drinks: every drink comes out Good. The story is the same.')}
     </div>`;
   }
@@ -780,6 +793,10 @@
         <h3 class="you-h">Your look</h3>
         <div class="look-grid">${L.LOOKS.map(k => `<button class="look ${player.look === k.id ? 'on' : ''}" data-act="myLook" data-id="${k.id}" aria-label="Look ${k.id.slice(1)}">${me(k)}</button>`).join('')}</div>
         <div class="warning-label"><b>⚠ Warning</b>May cause monster crushes. Contains steamy scenes between consenting adults.</div>
+        <div class="spice-pick" role="group" aria-label="Love scenes"><small>Love scenes</small>
+          <div class="tag-choices">${[['steamy', 'Steamy', 'In full'], ['tasteful', 'Tasteful', 'Skip to afterwards']].map(([g, n, sub]) => `<button class="choice ${(tasteful() ? 'tasteful' : 'steamy') === g ? 'on' : ''}" data-act="spice" data-g="${g}" aria-pressed="${(tasteful() ? 'tasteful' : 'steamy') === g}"><b>${n}</b><small>${sub}</small></button>`).join('')}</div>
+          <p class="muted small">You can change this any time in Settings.</p>
+        </div>
         <button class="btn primary" data-act="begin" id="clock-in" ${canClockIn() ? '' : 'disabled'}>Clock in</button>
       </section>`;
     } else if (menuScreen === 'howto') {

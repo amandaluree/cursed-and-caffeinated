@@ -10,13 +10,14 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 /* keep <em> as italics, escape everything else */
 const inline = s => esc(s).replace(/&lt;em&gt;/g, '<i>').replace(/&lt;\/em&gt;/g, '</i>').replace(/&lt;br&gt;/g, '<br>');
 const tag = k => `<p style="color:#8a8a8a;font-size:9pt;margin:14pt 0 2pt 0">${esc(k)}</p>`;
-const paras = t => String(t).split(/\n\n+/).map(p => p.trim() === '{fade}'
-  ? `<p style="text-align:center"><b>{fade}</b> <span style="color:#8a8a8a">(fade to black)</span></p>`
+const MARK = { '{fade}': 'fade to black', '{cut}': 'Tasteful skips from here…', '{resume}': '…to here' };
+const paras = t => String(t).split(/\n\n+/).map(p => MARK[p.trim()]
+  ? `<p style="text-align:center"><b>${p.trim()}</b> <span style="color:#8a8a8a">(${MARK[p.trim()]})</span></p>`
   : `<p>${inline(p).replace(/\n/g, '<br>')}</p>`).join('');
 const block = (k, t) => (t ? tag(k) + paras(t) : '');
 const line = (k, t) => (t ? tag(k) + `<p>${inline(t)}</p>` : '');
 
-const intro = name => `<p><i>Every line ${name} has in the game. Edit the text freely. Please leave the small grey tags (like greet.first) where they are: they tell the game where each line goes. {name} is the player's name, {day} is the day of the week, and {fade} is where the scene cuts to black.</i></p>`;
+const intro = name => `<p><i>Every line ${name} has in the game. Edit the text freely. Please leave the small grey tags (like greet.first) where they are: they tell the game where each line goes. {name} is the player's name, {day} is the day of the week, and in the love scenes {cut} and {resume} mark the part players on the Tasteful setting skip.</i></p>`;
 
 const greetName = { first: 'The first time you meet', again: 'Every night after that', together: 'Once you are together (after your moment)' };
 const breakWhen = b => b.after ? `Plays at ${b.at}♥, once you have had your moment together` : b.beat ? `Plays at ${b.at}♥: your moment together` : b.at ? `Plays at ${b.at}♥` : 'Plays the first time you visit';
