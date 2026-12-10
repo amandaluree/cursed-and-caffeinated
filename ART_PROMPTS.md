@@ -230,6 +230,12 @@ Start the places chat with this style line, then add each place:
 | **`harvest.jpg`** | pumpkin orange | A Ferris wheel lit up against an enormous orange moon. |
 | **`fright.jpg`** | violet | A small-town main street decorated for a costume parade, jack-o'-lanterns on the steps. |
 
+**The storm night** (optional; same style; shown behind the café all night and on the storm break scene):
+
+| File | Accent | Place |
+|---|---|---|
+| **`storm.jpg`** | candle orange | The same cozy little café at night with the power out: the counter and espresso machine lit only by a row of candles, rain streaming down the big window, a fork of lightning outside over a dark town. |
+
 ---
 
 ## 5. Custom emoji

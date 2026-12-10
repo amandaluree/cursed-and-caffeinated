@@ -54,6 +54,8 @@ window.Sfx = (() => {
     /* tap to drop a marshmallow or a cinnamon stick */
     plop() { const t = now(); tone('sine', 300, t, .004, .25, .12, 140); },
     /* shaking a drink: ice rattling */
+    /* the storm night: a crack, then a long low rumble */
+    thunder() { const t = now(); noise(t, .12, 'highpass', 1800, .7, .18, .002); noise(t + .05, 2.6, 'lowpass', 160, .9, .55, .25); noise(t + .4, 1.8, 'lowpass', 90, 1, .4, .3); },
     rattle() { const t = now(); for (let i = 0; i < 5; i++) noise(t + i * .03, .03, 'bandpass', 3000 + Math.random() * 3000, 4, .1, .002); },
   };
 

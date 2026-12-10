@@ -19,7 +19,7 @@ const line = (k, t) => (t ? tag(k) + `<p>${inline(t)}</p>` : '');
 
 const intro = name => `<p><i>Every line ${name} has in the game. Edit the text freely. Please leave the small grey tags (like greet.first) where they are: they tell the game where each line goes. {name} is the player's name, {day} is the day of the week, and in the love scenes {cut} and {resume} mark the part players on the Tasteful setting skip.</i></p>`;
 
-const greetName = { first: 'The first time you meet', again: 'Every night after that', together: 'Once you are together (after your moment)' };
+const greetName = { first: 'The first time you meet', again: 'Every night after that', together: 'Once you are together (after your moment)', storm: 'On the storm night (Thursday the 5th, the power is out)' };
 const breakWhen = b => b.after ? `Plays at ${b.at}♥, once you have had your moment together` : b.beat ? `Plays at ${b.at}♥: your moment together` : b.at ? `Plays at ${b.at}♥` : 'Plays the first time you visit';
 
 function visitorDoc(v) {

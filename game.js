@@ -32,7 +32,11 @@
   const shownName = v => (v.unmet && !S.met[v.id] ? v.unmet.name : v.name);
   const shownWhat = v => (v.unmet && !S.met[v.id] ? v.unmet.what : v.what);
   const byPlace = id => loves().find(v => v.place && v.place.id === id);
-  const placeOf = id => (id === L.SHOP.id ? L.SHOP : byId(L.FESTIVALS, id) || byPlace(id).place);
+  const placeOf = id => (id === L.SHOP.id ? L.SHOP : L.STORM && id === L.STORM.id ? L.STORM : byId(L.FESTIVALS, id) || byPlace(id).place);
+  /* the storm night: the power's out, nobody leaves, and your break is in the café with someone you sat with tonight */
+  const stormNight = () => !!(L.STORM && S && S.loop === L.STORM.night);
+  const stormTonight = () => stormNight() && !S.night.stormed;
+  const stormWith = () => loves().filter(v => diaryDay().sat.includes(v.id));
   /* this season's festival, by the real month; a week keeps the one it started with */
   const festNow = () => L.FESTIVALS.find(f => f.months.includes(new Date().getMonth())) || L.FESTIVALS[0];
   const festival = () => (S && byId(L.FESTIVALS, S.fest)) || festNow();
@@ -193,7 +197,8 @@
     const firstMeet = !S.met[id];
     S.visits = S.visits || {}; S.visits[id] = (S.visits[id] || 0) + 1;
     S.night.with = id; S.met[id] = true; S.screen = 'shift'; keep('met', id);
-    arriving = true; if (vis(id).hour !== 'any') fx('bell'); // the bell over the door (Hollis and Vivian are already here)
+    arriving = true; if (vis(id).hour !== 'any') fx('bell');
+    if (stormNight()) setTimeout(() => fx('thunder'), 900); // and the storm outside // the bell over the door (Hollis and Vivian are already here)
     const day = diaryDay(); if (!day.sat.includes(id)) day.sat.push(id);
     enterVisitor(firstMeet);
   }
@@ -201,6 +206,7 @@
     S.loop++; S.night = freshNight();
     if (S.loop === 2 && L.NOTE) { apply(L.NOTE.give); toast(L.NOTE.toast); }
     if (S.loop === L.FESTIVAL_NIGHT) toast(`${festival().icon} Tonight: ${festival().name}`);
+    if (stormNight()) toast(L.STORM.toast);
     startNight();
   }
 
@@ -325,7 +331,7 @@
     if (!(S.night.logs[v.id] || []).length) {
       const notes = apply(v.give, v.id);
       /* some people have a line for one particular night (greet.night5, say), once you've met them */
-      const tonight = !firstMeet && v.greet['night' + S.loop];
+      const tonight = !firstMeet && (v.greet['night' + S.loop] || (stormNight() && v.greet.storm));
       addCard(v.id, paras(firstMeet ? v.greet.first : (tonight || (S.seen[v.id] && v.greet.together) || v.greet.again || v.greet.first)) + notes);
     }
   }
@@ -389,7 +395,7 @@
   }
   function sceneThen(sc, extraHtml, place) {
     S.scene = { title: fill(sc.title), html: paras(sc.text) + (extraHtml || ''), place };
-    diaryDay().brk = { place, title: S.scene.title, who: (byPlace(place) || {}).id || (S.night.fested || null) };
+    diaryDay().brk = { place, title: S.scene.title, who: (byPlace(place) || {}).id || S.night.fested || S.night.stormed || null };
     S.screen = 'scene';
   }
   function ending(id) {
@@ -472,6 +478,32 @@
       const who = t => festFill(t, v);
       sceneThen({ title: f.name, text: [who(f.text), (L.FEST_LINES || {})[v.id], who(f.close)].filter(Boolean).join('\n\n') }, apply(['love+1'], v.id), f.id);
       S.scene.fest = v.id;
+      N.haptic('medium'); save(); render();
+    },
+    /* the storm: ride it out in the café with someone you sat with tonight (worth an extra ♥), or alone */
+    storm(el) {
+      const T = L.STORM, v = el.dataset.id && vis(el.dataset.id);
+      if (!stormTonight()) return;
+      if (!v) { S.night.stormed = 'alone'; sceneThen({ title: T.title, text: T.alone }, '', T.id); }
+      else {
+        if (!stormWith().includes(v)) return;
+        S.night.stormed = v.id;
+        if (S.night.warmed) delete S.night.warmed[v.id]; // like a festival, the storm is worth one more ♥
+        S.memories = S.memories || {}; const mem = (S.memories[v.id] = S.memories[v.id] || []);
+        if (!mem.includes(T.title)) mem.push(T.title);
+        const who = t => festFill(t, v);
+        sceneThen({ title: T.title, text: [who(T.text), (L.STORM_LINES || {})[v.id], who(T.close)].filter(Boolean).join('\n\n') }, apply(['love+1'], v.id), T.id);
+        S.scene.storm = v.id;
+      }
+      N.haptic('medium'); save(); render();
+    },
+    stormKiss() {
+      const T = L.STORM, v = S.scene && S.scene.storm && vis(S.scene.storm);
+      if (!v || S.scene.stormDone || heartsOf(v) < 4) return;
+      S.scene.stormDone = true;
+      S.scene.html += `<div class="you-did">💋 You kiss ${v.name}.</div>` + paras(festFill(T.kiss, v));
+      const mem = S.memories[v.id], note = 'A kiss in the storm';
+      if (!mem.includes(note)) mem.push(note);
       N.haptic('medium'); save(); render();
     },
     /* after the festival, if she's warm enough: a kiss, or slipping away together */
@@ -656,7 +688,7 @@
   function mePage() {
     const p = S.player || player, f = festival(), left = LAST - S.loop + 1;
     const now = new Date(), mName = (k, o) => new Date(now.getFullYear(), now.getMonth() + k, 1).toLocaleString('en-US', { month: o || 'long' });
-    const marks = i => [i === FULL_MOON && ['🌕', 'Full moon'], i === L.FESTIVAL_NIGHT && [f.icon, f.name], i === LAST && ['💀', 'The curse comes due at midnight']].filter(Boolean);
+    const marks = i => [i === FULL_MOON && ['🌕', 'Full moon'], i === L.FESTIVAL_NIGHT && [f.icon, f.name], L.STORM && i === L.STORM.night && [L.STORM.icon, 'A storm (the power goes out)'], i === LAST && ['💀', 'The curse comes due at midnight']].filter(Boolean);
     const cells = L.DAYS.map((d, k) => {
       const i = k + 1, cls = [i < S.loop && 'past', i === S.loop && 'today', i === LAST && 'doom'].filter(Boolean).join(' ');
       return `<li class="${cls}${d.m && d.date === 1 ? ' new-month' : ''}" aria-label="${d.name}${i < S.loop ? ', done' : i === S.loop ? ', tonight' : ''}"><small>${d.m && d.date === 1 ? mName(1, 'short') : d.short}</small><b>${d.date}</b><span class="cal-mark">${marks(i).map(m => m[0]).join('')}</span></li>`;
@@ -814,6 +846,7 @@
 
   /* ---------- the game ---------- */
   function render() {
+    document.body.classList.toggle('storm', stormNight() && S.screen !== 'midnight');
     if (!S) return renderMenu();
     const scr = S.screen;
     let h = '';
@@ -837,6 +870,7 @@
       h = hud(L.HOURS[S.idx]) + `<section class="page counter choose">
         <p class="kicker">${L.HOURS[S.idx]}</p>
         <h2>Who do you sit with?</h2>
+        ${stormNight() ? `<p class="fest-banner storm-banner">${L.STORM.icon} ${L.STORM.banner}</p>` : ''}
         ${S.loop === L.FESTIVAL_NIGHT ? `<p class="fest-banner">${festival().icon} Tonight is ${festival().name}. Ask someone on your break.</p>` : ''}
         <p class="muted">${['', 'One', 'Two', 'Three', 'Four', 'Five'][inCount(list)]} ${inCount(list) === 1 ? 'regular' : 'regulars'} just came in. You've got time for one.</p>
         <div class="who-list">${list.map(v => `<button class="pick-who" data-act="sit" data-id="${v.id}" style="--c:${v.color}">
@@ -880,8 +914,8 @@
     else if (scr === 'break') {
       h = hud('11 PM') + `<section class="page break">
         <p class="kicker">Your break</p>
-        <h2>Where do you go?</h2>
-        <p class="muted">One hour until midnight. You can only be in one place. The people you've sat with might let you in.</p>
+        <h2>${stormNight() ? 'Nobody\'s going anywhere' : 'Where do you go?'}</h2>
+        <p class="muted">${stormNight() ? 'One hour until midnight, and the storm is at its worst.' : 'One hour until midnight. You can only be in one place. The people you\'ve sat with might let you in.'}</p>
         ${festTonight() ? (f => `<div class="fest-card">
           <p class="kicker">${f.icon} Tonight only</p>
           <h3>${f.name}</h3>
@@ -890,7 +924,15 @@
             ${portrait(v, 'xs')}<b>${v.name}</b><span class="mini-hearts" aria-hidden="true">${'♥'.repeat(heartsOf(v))}${'♡'.repeat(maxOf(v) - heartsOf(v))}</span></button>`).join('')}</div>
         </div>
         <h3 class="or-go">Or go somewhere</h3>`)(festival()) : ''}
-        <div class="places">${breakPlaces().map(p => {
+        ${stormTonight() ? `<div class="fest-card storm-card">
+          <p class="kicker">${L.STORM.icon} The storm</p>
+          <h3>${L.STORM.title}</h3>
+          <p>${L.STORM.pick}</p>
+          ${stormWith().length ? `<div class="fest-pick">${stormWith().map(v => `<button data-act="storm" data-id="${v.id}" style="--c:${v.color}" aria-label="Ride it out with ${v.name}">
+            ${portrait(v, 'xs')}<b>${v.name}</b><span class="mini-hearts" aria-hidden="true">${'♥'.repeat(heartsOf(v))}${'♡'.repeat(maxOf(v) - heartsOf(v))}</span></button>`).join('')}</div>` : ''}
+          <button class="btn ghost" data-act="storm">Ride it out on your own</button>
+        </div>` : ''}
+        <div class="places">${(stormNight() ? [] : breakPlaces()).map(p => {
           const open = placeOpen(p), v = byPlace(p.id);
           return `<button class="place${open ? '' : ' locked'}" data-act="go" data-id="${p.id}" ${open ? '' : 'disabled'} style="background-image:linear-gradient(90deg,#2c1942f2 45%,#2c194299),url(art/places/${p.id}.jpg)">
             <span class="p-icon">${open ? p.icon : '🔒'}</span>
@@ -932,6 +974,7 @@
         ${(v => !v || S.scene.festDone || !festOptions(v).length ? '' : `<div class="fest-more">${festOptions(v).map(k => `<button class="btn act" data-act="festMore" data-kind="${k}" style="--c:${v.color}">${k === 'kiss'
           ? `💋 Kiss ${v.name}<small>Right here, in front of everyone.</small>`
           : `🌙 Sneak off with ${v.name}<small>Nobody will notice. Everybody will notice.</small>`}</button>`).join('')}</div>`)(S.scene.fest && vis(S.scene.fest))}
+        ${(v => !v || S.scene.stormDone || heartsOf(v) < 4 ? '' : `<div class="fest-more"><button class="btn act" data-act="stormKiss" style="--c:${v.color}">💋 Kiss ${v.name}<small>Before the next flash.</small></button></div>`)(S.scene.storm && vis(S.scene.storm))}
         <button class="btn primary" data-act="toMidnight">${isLastNight() ? 'Midnight. Friday the 13th…' : 'The clock begins to strike…'}</button>
       </section>`;
     }
@@ -947,6 +990,7 @@
           ${learnedList(S.night.learned)}
           <p class="resets">${left === 1 ? 'Tomorrow is Friday the 13th. Last chance.' : `${left} nights until Friday the 13th.`}</p>
         </div>
+        ${L.STORM && S.loop === L.STORM.night - 1 ? `<div class="fest-poster"><small>${L.STORM.icon} On the radio</small>${L.STORM.warn}</div>` : ''}
         ${S.loop === L.FESTIVAL_NIGHT - 1 ? `<div class="fest-poster"><small>${festival().icon} Posted on every lamppost</small>${festival().announce} Take someone on your break.</div>` : ''}
         ${casePanel(false)}
         <button class="btn primary" data-act="nextNight">6 PM · ${next.name} →</button>

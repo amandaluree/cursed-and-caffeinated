@@ -277,6 +277,7 @@ window.LC = (() => {
       id: 'dot', hour: '6 PM', name: 'Dot', full: 'Dorothea "Dot" Ankh', what: 'Mummy · retired · 3,000 years young', color: '#e3c77d', sigil: '🏺', fav: 'chai',
       peek: `Dot is reading the paper at the end of the counter, and very obviously listening to everyone.`,
       greet: {
+        storm: `Dot comes in out of the rain in three layers of bandages and a plastic rain bonnet. "Lines are down from here to the lake, {name}. Marigold's out in it, happy as a frog." The lights go out behind her. "Well. I'll have something hot, and I'll be taking the good chair."`,
         first: 'A woman wrapped head to toe in linen, and a very nice cardigan, slides onto a stool and leans over to read your name tag.\n\n"{name}! Oh, Fogbottom\'s going to eat you alive. Figuratively. Mostly."\n\nShe leans in. "Now, mummies don\'t gossip, hon. But…"',
         again: `Dot settles onto her stool and tugs her cardigan straight. "Back again, hon! Good. You look like you've seen a ghost. Which one? Was it Harold? Harold's harmless."`,
       },
@@ -296,6 +297,7 @@ window.LC = (() => {
       id: 'pip', hour: '6 PM', name: 'Pip', full: `Pippa "Pip" Quiñones`, what: `Harpy · bike courier · Pip Quick Deliveries`, color: '#ff5fa2', sigil: '🪶', fav: 'whipped', love: true,
       peek: `Pip skids in on her bike, which is not allowed inside. Nobody tells her.`,
       greet: {
+        storm: `Pip skids in sideways, soaked, bike and all. The lights go out behind her. "Wasn't me," she says immediately. "Probably wasn't me. Can you make coffee with no power? Asking for me."`,
         together: `The door bangs open at 6:00 exactly. Pip rides past the counter, around the counter, and kisses you over the espresso machine without getting off the bike.\n\n"Hi. Hi. Okay. Hi." She reverses out. "Whipped cream tower, and then you, on your break. In that order. Or the other order. I'm flexible."\n\nDot lowers her newspaper an inch, then raises it again.`,
         first: `The door bangs open at 6:00 exactly and a woman rides a bicycle straight up to the counter. Brown skin, freckles, bright pink feathers instead of hair. Bike shorts. Talons clipped into the pedals.\n\n"Pip Quick! Anywhere in Fogbottom in nine minutes or it's free!" She looks you up and down. "Ooh. You're new. And <em>shiny</em>. I like shiny."\n\nShe props the bike against the pastry case. "Everybody says never let a harpy near your valuables. That's slander. Mostly."`,
         again: `The door bangs open at 6:00 exactly and Pip rides her bike up to the counter. "My favorite barista! Don't tell the other baristas."
@@ -330,6 +332,7 @@ There are no other baristas.`,
       id: 'ruthie', hour: '6 PM', name: 'Ruthie', full: `Ruth "Ruthie" Adler`, what: `Golem · retired union carpenter · 67`, color: '#c87a4a', sigil: '🧱', fav: 'eggcream', love: true,
       peek: `Ruthie is eyeing the wobbly third stool with her toolbox open.`,
       greet: {
+        storm: `Ruthie comes in with her toolbox under one arm and a box of candles under the other. "Lines are down on Mill Street, doll. Figured you'd be in the dark." She sets the candles out along the counter, neat as a row of nails, and lights every one.`,
         together: `Ruthie holds the door open for nobody, out of habit, then lets it swing shut and leans her elbows on the counter instead.\n\n"Evening, gorgeous." The third stool still wobbles. She's stopped fixing it. It gives her an excuse to lean. "Saved you a seat on my porch tonight. Both chairs. Or my lap, if you'd rather. I'm told it's comfortable."`,
         first: `A broad woman made of warm brown river clay, silver hair cropped close, holds the door open for nobody, out of habit. Flannel shirt, rolled sleeves, a carpenter's pencil behind one ear. A word is written across her brow in a language you can't read.\n\nShe crouches by the third stool. "This one's wobbled since 1994," she says. "Evening, doll."\n\nShe tightens a bolt. "Folks'll tell you a golem obeys whoever wrote the word on her brow. Folks say a lot of things."`,
         again: `Ruthie holds the door open for nobody, out of habit, and gives the third stool a look. "Still wobbles. Evening, doll."`,
@@ -364,6 +367,7 @@ There are no other baristas.`,
       id: 'bea', hour: '7 PM', name: 'Bea', full: 'Beatrix "Bea" Thornbury', what: 'Gargoyle · clock tower night guard', color: '#9db1c6', sigil: '🗿', fav: 'cocoa', love: true,
       peek: `Bea ducks under the door frame, all seven feet of her, and doesn't sit.`,
       greet: {
+        storm: `In the dark, you don't hear Bea come in. You just turn around and she's at the counter, closer than she's ever been. "Nobody can see me," she rumbles, and you can hear the grin. "I could get used to this." Then the lightning flashes, and she's frozen mid-lean, very dignified.`,
         together: `Bea ducks under the door frame and comes straight to the counter, all seven feet of her, and leans down.\n\n"Close your eyes," she says, very low.\n\nYou do. When you open them there's a kiss on your cheek, the marshmallow kind, and she hasn't moved an inch, and she's very nearly smiling. At the end of the counter, somebody drops a fork.`,
         first: 'The bell over the door clanks. In walks seven feet of dark basalt in a work jacket, wings folded tight, a ring of keys on her belt. Broad shoulders. A chipped jaw. She has to duck under the door frame.\n\n"Evening." Her voice is gravel in a slow river. She doesn\'t sit. She looms, politely.',
         again: `Bea ducks under the door frame, brushes fog off her wings, and gives you a short nod. "Evening." A pause, while she reads your name tag again, like she's checking. "{name}."
@@ -399,6 +403,7 @@ From Bea, that's practically a hug.`,
       id: 'mabel', hour: '7 PM', name: 'Mabel', full: `Mabel Cho`, what: `Mothwoman · night librarian · 29`, color: '#b7a3d9', sigil: '🦋', fav: 'lavender', love: true,
       peek: `Mabel is at the window again, pretending to look at the pastry case. She's been circling the porch light.`,
       greet: {
+        storm: `Mabel comes in holding a flashlight well away from her face, like it might be dangerous. "The library's dark," she says. "Every book in Fogbottom and I can't read one. Do you have a candle? Not too close. Medium close."`,
         together: `Mabel comes in and doesn't hover. She walks straight past the stool by the lamp and sits down right in front of you.\n\n"I'm not here for the pastries," she says. "I've stopped pretending. I'm here for you." A pause. "Also one pastry. The one with the cherry. But mostly you."\n\nHer antennae are pointing directly at your mouth. She knows. She's decided not to be sorry about it.`,
         first: `A young woman in a cardigan hovers in the doorway, comes in, goes back out, and comes in again. Two big fuzzy antennae, a soft collar of moth fur, a library lanyard. She takes the stool closest to the lamp.\n\n"Hello. Sorry. I'm Mabel. I'm here for the pastries." She is looking directly at the lamp.\n\n"People say moths can't resist a light," she adds, to nobody. "I don't know who says that."`,
         again: `Mabel hovers in the doorway, comes in, and takes the stool closest to the lamp. "Hello. Sorry. I'm here for the pastries."
@@ -433,6 +438,7 @@ She is looking directly at you.`,
       id: 'tala', hour: '7 PM', name: 'Tala', full: `Tala Reyes`, what: `Troll · owns the gym Under the Bridge · 38`, color: '#ff7f5c', sigil: '💪', fav: 'shake', love: true,
       peek: `Tala comes in with a gym bag over one shoulder and a box of donuts under the other arm.`,
       greet: {
+        storm: `Tala ducks in with a sandbag on each shoulder and drops them by your door. "Lake's coming up," she says. "Gym's sandbagged. You're next." She looks around at the candles. "Okay. Cozy. I'll allow it."`,
         together: `Tala turns sideways through the door with the team's donuts and looks you up and down, very slowly, like a coach. Then not like a coach.\n\n"Did you eat today, sweetheart?" You nod. "Good," says Tala. "You're going to need it."\n\nShe winks. A troll winking is a lot. Somebody at the end of the counter has to fan themselves with a menu.`,
         first: `A woman fills the whole door frame, then turns sideways to fit through it. Warm brown skin, two small tusks, pointed ears, a coral tank top, arms like bridge cables, a little gold cross on a chain. She sets down a box of two dozen donuts.\n\n"For the wrestling team," she says. "They're twelve. They're always hungry." She squints at you. "Have <em>you</em> eaten today?"\n\nYou open your mouth. "That's a no," she says. "Trolls charge a toll, sweetheart. Mine's that you eat a donut."`,
         again: `Tala turns sideways through the door with two dozen donuts for the wrestling team. "There you are, sweetheart. Did you eat today? Don't lie to me."`,
@@ -467,6 +473,7 @@ She is looking directly at you.`,
       id: 'agatha', hour: '8 PM', name: 'Agatha', full: 'Agatha Pell', what: 'Witch · Pell\'s Bait & Hex · seventy-something', color: '#b98be0', sigil: '🔮', fav: 'coffee',
       peek: `Agatha checks her pocket watch. Then checks it again.`,
       greet: {
+        storm: `Agatha comes in white-faced and stands at the dark window a long time before she orders. Every time the lightning flashes, she looks up at the clock tower, as if checking it's still there. "Storms make it louder," she says, to nobody. "The ticking."`,
         first: 'A small woman in a fishing vest covered in pins (I ♥ WORMS, HEXES BY APPOINTMENT) bustles in, checking a pocket watch. Then checking it again.\n\n"Black coffee, dear, quick as you like. Big night. Busy night. Nothing unusual about the night at all."',
         again: `Agatha bustles in, pocket watch already open. "Black coffee, dear, quick as you like. Busy week."
 
@@ -520,6 +527,7 @@ She sniffs. "It took me forty years to get the spell right, but he's a weatherva
       id: 'gia', hour: '8 PM', name: 'Gia', full: `Dr. Gia Moretti`, what: `Stitched woman · ER surgeon at St. Agnes`, color: '#ffd23a', sigil: '🩺', fav: 'espresso', love: true,
       peek: `Gia is in scrubs, half asleep on her feet, already reaching over the counter for the espresso machine.`,
       greet: {
+        storm: `Gia comes in soaked, still in her scrubs, her stitched arm stiff from the cold. "Half of Mill Street is in my ER with candle burns," she says. "I have forty minutes. Make it hot and make it strong."`,
         together: `Gia comes in wearing scrubs, leans all the way over the counter, and kisses you, quick and thorough, like she's checking your pulse with her mouth.\n\n"I have eleven minutes," she says, sitting back down. "Ten now. Quad, please. And save me your break. All of it."`,
         first: `A woman in scrubs comes in like she's been awake since the Truman administration, which she may have been. Olive skin crossed with neat stitch lines, one brown eye and one green, dark hair in a bun held up with a pen. Her left forearm is sleek matte metal.\n\n"Quad," she says. "Please. Before my shift. I'm Gia. I'm a doctor. I'm going to sit down for four minutes."\n\nShe sits. "People say you can't make a monster love you. People are right. Somebody tried."`,
         again: `Gia comes in wearing scrubs and sits down like it's a surgical procedure. "Quad. Please. Four minutes. You know the drill."`,
@@ -552,6 +560,7 @@ She sniffs. "It took me forty years to get the spell right, but he's a weatherva
       id: 'kay', hour: '8 PM', name: 'Kay', full: `Kavya "Kay" Rao`, what: `Minotaur · Rao & Daughter Auto · 34`, color: '#d64545', sigil: '🐂', fav: 'coldbrew', love: true,
       peek: `Kay comes in wiping grease off her hands, ducking so her horns clear the door.`,
       greet: {
+        storm: `Kay comes in with a headlamp strapped around one horn. "Truck died, power died, phone died," she says. "Whole town's broke. Love it." She's in a better mood than you've ever seen her.`,
         together: `Kay ducks in so her horns clear the door. "Hey, bud—" She stops. Starts over.\n\n"Hey, sweetheart."\n\nShe says it like she's been practicing in the truck mirror. She has been. You can tell, because she goes red all the way up to the horns and has to look at the pastry case for a full minute.`,
         first: `A big woman ducks in so her horns clear the door frame. Brown skin, short curly hair, two small curved horns, a septum ring, forearms like bridge cables, a red work shirt.\n\n"Hey. Kay. Rao & Daughter Auto, across the square." She sits. The stool creaks and decides to live. "Your back tire's low, by the way. The bike out back. I'll fix it."\n\nShe will not be thanked for this. "Minotaurs can't resist a maze. That's the one true thing about me. Everything else is just cars."`,
         again: `Kay ducks in so her horns clear the door. "Hey, buddy. Bike running okay? Course it is. I fixed it."`,
@@ -586,6 +595,7 @@ She sniffs. "It took me forty years to get the spell right, but he's a weatherva
       id: 'nova', hour: '9 PM', name: 'Nova', full: 'Niamh "Nova" Quill', what: 'Banshee · night DJ on KWAIL, 13 on your dial', color: '#7fd8ea', sigil: '🎧', fav: 'hibiscus', love: true,
       peek: `Nova drifts in, boots not quite touching the floor. The temperature drops three degrees.`,
       greet: {
+        storm: `Nova blows in soaking wet and furious. "The tower's down. KWAIL is off the air for the first time in thirty years." She drops onto a stool. "Do you know how weird it is, not talking to everybody? Talk to me. Say anything."`,
         together: `Nova doesn't say hello. She drifts in, leans across the counter, and says, "I dedicated three songs to you last night. On air. And you didn't call in once."\n\nHer mouth twitches. "Rude. Come up to the booth on your break and apologize properly."\n\nShe makes <em>properly</em> sound like a threat. A good one.`,
         first: 'The temperature drops three degrees. A woman with silver hair to her waist and a leather jacket held together by safety pins drifts in. Her boots don\'t quite touch the floor.\n\nShe looks at you for too long. "Huh. New." Black nails drum the counter. "Bad week to be new."',
         again: `Nova drifts in and props her elbows on the counter. "{day}, {name}. You look tired. Join the club. We have jackets."`,
@@ -619,6 +629,7 @@ She sniffs. "It took me forty years to get the spell right, but he's a weatherva
       id: 'lolly', hour: '9 PM', name: 'Lolly', full: `Dolores "Lolly" Morales`, what: `Lake monster · Morales Boat Rental · 56`, color: '#3fb6a8', sigil: '🦕', fav: 'latte', love: true,
       peek: `Lolly arrives on a curl of lake fog and very good perfume.`,
       greet: {
+        storm: `Lolly comes in out of the rain grinning, water running off her in sheets. "Ay, cariño, have you seen the lake? Waves! Real waves!" She shakes like a dog in the doorway and soaks your mat. "Something hot. I'm going back out after."`,
         together: `Lolly arrives on a curl of lake fog and perfume, gold hoops swinging, and leans her chin on her hand right in front of you.\n\n"There's my favorite," she says. "Don't tell the boats."\n\nShe looks at your mouth. She does not pretend she isn't. Lolly has never been subtle a day in her life and she isn't starting now.`,
         first: `The door opens on a curl of lake fog, and then on a woman: tall, soft, warm brown skin, a long graceful neck, in a teal wrap dress with a pattern of tiny boats. Gold hoops. Little frilled fins behind her ears. She leaves damp footprints all the way to her stool.\n\n"Ay, a new face! Come here, let me look at you." She looks. She takes her time. "I flirt with everyone, cariño. Don't let it go to your head." A wink. "Let it go a <em>little</em> to your head."\n\nShe tucks her feet up. "And don't ask me to dance. Lake monsters never come all the way out of the water. Everybody knows that."`,
         again: `Lolly arrives on a curl of lake fog and perfume. "Ay, my favorite troublemaker." She leaves damp footprints all the way to her stool.`,
@@ -653,6 +664,7 @@ She sniffs. "It took me forty years to get the spell right, but he's a weatherva
       id: 'marigold', hour: '10 PM', name: 'Marigold', full: 'Marigold Bogg', what: 'Swamp creature · gardener · Dot\'s wife', color: '#7cc865', sigil: '🌿', fav: 'matcha',
       peek: `Marigold squelches in with a frog in her hair.`,
       greet: {
+        storm: `Marigold squelches in soaked to the roots and beaming. "Isn't it marvelous? The whole swamp's singing." She drips happily onto your mat. "Something warm, love. Dot's at home with every candle we own."`,
         first: 'Something green and dripping squelches through the door, shakes a fern off her head, and beams at you with far too many teeth. Then at your name tag.\n\n"{name}! Welcome, welcome! Has my wife been gossiping? She has. She always does. I\'m Marigold."',
         again: `Marigold squelches in, beaming. "Has my wife been gossiping again? She has, hasn't she."`,
       },
@@ -669,6 +681,7 @@ She sniffs. "It took me forty years to get the spell right, but he's a weatherva
       id: 'amira', hour: '10 PM', name: 'Amira', full: `Amira Sterling`, what: `Sphinx · owns half of Fogbottom · ageless`, color: '#e0b040', sigil: '🦁', fav: 'pourover', love: true,
       peek: `Amira Sterling is standing in the middle of the café, looking at the walls like she's already bought them.`,
       greet: {
+        storm: `Amira arrives perfectly dry, under an umbrella held by nobody you can see. "Every light in my building is out," she says. "I find I don't care for the dark when it isn't my idea. You'll keep me company."`,
         together: `Amira doesn't survey the walls tonight. She surveys you.\n\n"Pour-over. Ninety-six degrees." She slides a card across the counter, in perfect handwriting: <em>And you. At eleven. My door will be open.</em>\n\n"That," she says, "is not a riddle."`,
         first: `The door opens and the whole room straightens its back. A woman in a black high-collared coat: deep brown skin, gold-lined eyes, a thick dark mane, two tawny lion ears.\n\nShe doesn't sit. She surveys. "Amira Sterling. I own the building." A glance at you. "And the clock tower. And the bank. You'll want to be nice to me."\n\nA smile like a closing argument. "They say never answer a sphinx's riddle wrong. They're right."`,
         again: `Amira Sterling stands in the middle of the café, surveying the walls. "Still mine," she says. "Pour-over. Ninety-six degrees."`,
@@ -703,6 +716,7 @@ She sniffs. "It took me forty years to get the spell right, but he's a weatherva
       color: '#4b3fa8', sigil: '🌑', fav: 'coffee', love: true,
       peek: `The door to the back stairs is open a crack. It's very dark under there.`,
       greet: {
+        storm: `With every light out, Hollis comes up from under the stairs without being asked. They stand in the middle of the café, tall and dark and unhurried, and look at everything: the candles, the rain, you. "So this is what it's like up here," they say. "When nobody can see."`,
         together: `You take a mug down to the back stairs, and the two soft lights are already open and waiting, and crinkle the second they see you.\n\n"Hello, you," Hollis says, low. A dark hand slides around your waist from the shadows and tugs you down onto the step beside them. "I heard you humming upstairs. All shift. I've been listening to nothing else."`,
         first: `You take a mug and go down to the back stairs. It's dark under there. Darker than dark should be.\n\nTwo soft lights blink open. Eyes.\n\n"Oh," says a voice, low and careful. "You're looking. Nobody looks." A long shape folds itself smaller. "Please don't scream. Everyone screams."\n\nYou don't scream.\n\n"Oh," the shadow says again, softer. "I'm Hollis."`,
         again: `You take a mug down to the back stairs. Two soft lights blink open, then crinkle at the corners.\n\n"You came back," Hollis says. "Nobody comes back."`,
@@ -737,6 +751,7 @@ She sniffs. "It took me forty years to get the spell right, but he's a weatherva
       id: 'isla', hour: '6 PM', name: 'Isla', full: `Isla Flett`, what: `Selkie · runs The Suds, the all-night laundromat`, color: '#7f8ce0', sigil: '🦭', fav: 'caramel', love: true,
       peek: `Isla rolls in out of the fog, her dark hair wet like she's just come out of the sea. She always looks like she's just come out of the sea.`,
       greet: {
+        storm: `Isla rolls in under a huge golf umbrella, laughing, hair dripping anyway. "The Suds is dark and half the town's wet laundry is stuck in my machines," she says. "Not my problem till the power's back. What's warm?"`,
         together: `Isla rolls in out of the fog, hair dripping, and parks right in front of you instead of at the low end of the counter.\n\n"Evening, love." She looks you over, slow and approving. "I've got a dryer warming at The Suds. Don't ask what for. Just come on your break."`,
         first: `The door swings open and a woman rolls in backwards, pulling her wheelchair over the lip of the doorstep with the ease of long practice. Freckles, grey eyes, dark hair that's wet for no reason, a big knitted jumper the color of the sea in winter.\n\n"Evening. Isla. I run The Suds, two doors down. If your apron ever needs washing at three in the morning, I'm your woman." Her accent is soft and from very far north. "Orkney," she says, before you can ask. "Everybody asks."\n\nShe parks at the low end of the counter and smiles at you like a lighthouse.`,
         again: `Isla rolls in out of the fog, hair dripping, and parks at the low end of the counter. "Evening, {name}. The fog's in a mood tonight. So am I. A good one."`,
@@ -771,6 +786,7 @@ She sniffs. "It took me forty years to get the spell right, but he's a weatherva
       id: 'tess', hour: '9 PM', name: 'Tess', full: `Tess Fairbanks`, what: `Werewolf · night vet at Fogbottom Animal Hospital · 31`, color: '#4f9a6e', sigil: '🐺', fav: 'cider', love: true,
       peek: `Tess shoulders in, mullet first, scrub top under a flannel, with dog hair on literally everything.`,
       greet: {
+        storm: `Tess comes in with a lantern and a small, extremely wet dog tucked inside her flannel. She writes one-handed on her notepad: <em>Found him under the bandstand. He's scared of thunder.</em> Then, underneath: <em>Me too, a little. Don't tell.</em>`,
         together: `Tess shoulders in, shakes off the fog, catches your eye across the café, and signs <em>stay</em>.\n\nThen she signs another one. You don't know that one yet. She grins at your blank face and writes it on a napkin for you, and slides it across.\n\nYou read it. You go extremely red. Tess looks very pleased with herself all evening.`,
         first: `A woman shoulders in through the door: tall, broad, brown skin, a thick black mullet (business at the front, full moon at the back), scrub top under a flannel shirt with the sleeves rolled, and dog hair on literally everything. There's a dog-shaped scratch on her forearm and a dog-shaped grin on her face.\n\nShe points at herself, then fingerspells: T-E-S-S. Then she pulls a little notepad from her pocket and writes: <em>Night vet. Animal hospital. I'm Deaf. I read lips some. Face me and talk normal.</em>\n\nYou face her and say hi. She grins wider and signs something quick and bright. You don't know what it means. It feels like it means "good."`,
         again: `Tess shoulders in, shakes the fog off like a dog, and signs <em>hi</em> at you. You've learned that one. You sign it back, and she looks so pleased you could cry.`,
@@ -806,6 +822,7 @@ She sniffs. "It took me forty years to get the spell right, but he's a weatherva
       id: 'jo', hour: '10 PM', name: 'Jo', full: `Josephine "Jo" Delacroix`, what: `Vampire · owns The Rialto, the midnight movie house`, color: '#c2457a', sigil: '🦇', fav: 'bloodorange', love: true,
       peek: `A woman in a long velvet coat is standing just outside the café door, looking in. She doesn't come in.`,
       greet: {
+        storm: `Jo sweeps in from the rain, delighted, wringing out a velvet cape. "The Rialto's dark! No picture tonight!" She looks around at the candles, the shadows, the storm against the glass. "Oh, darling. Never mind. This is better than a picture."`,
         together: `Jo sweeps in, velvet coat and all, and pauses on the threshold.\n\n"May I come in?"\n\n"You're always invited, Jo."\n\n"I know, darling." She sweeps over and kisses your knuckles, then your wrist, then the inside of your wrist, lingering right where the pulse is. "I just love to hear you say it."`,
         first: `A woman is standing just outside the door, in the fog, looking in through the glass. Long velvet coat, the deep red of good wine. Brown skin, dark red lipstick, a sweep of black curls pinned up with something that's either a jeweled comb or a weapon. She's been there a while. She doesn't come in.\n\nYou open the door. "Are you coming in?"\n\nShe smiles, slow and delighted, and there are her fangs. "Darling," she says, in a voice like warm molasses with a New Orleans lilt, "I thought you'd never ask."\n\nAnd she steps over the threshold like it's a stage. "Josephine Delacroix. Jo. I own The Rialto, the picture house across the square. I've been standing outside this café for three years waiting for somebody to invite me in. The last barista never once looked up."`,
         again: `Jo sweeps in, velvet coat and all, and pauses on the threshold just to hear you say "Come in, Jo." "Every time," she sighs, delighted. "Every time, like a gentleman."`,
@@ -841,6 +858,7 @@ She sniffs. "It took me forty years to get the spell right, but he's a weatherva
       unmet: { name: `The woman in the corner booth`, what: `Black suit. Clipboard. Hasn't ordered.` },
       peek: `A woman in a sharp black suit, hair in an undercut, has been in the corner booth since you opened. She hasn't ordered. She's reading a clipboard.`,
       greet: {
+        storm: `Vivian is in her booth, same as always, but her clipboard is blank. "Nothing on the schedule," she says, as the lights go out. She sounds faintly lost. "Storms. Everyone stays home. What does one do, on a night with no appointments?"`,
         together: `Vivian has her clipboard out on the counter when you come over. She turns it around so you can read it.\n\n<em>1. Earl Grey. 2. {name}. 3. See item two.</em>\n\n"I've been very efficient tonight," she says, perfectly straight-faced. "I'd like to get to item two as soon as possible."`,
         first: `You bring a menu to the corner booth. The woman there looks up from her clipboard. Sharp black suit, no tie, shirt buttoned to the top. Black hair in a hard undercut, shaved close at the sides, with one silver streak swept back. Reading glasses on a chain. Vietnamese-American, somewhere around forty-five, and you have the strong impression she's been somewhere around forty-five for a very long time.\n\nShe takes the menu and doesn't open it. "Vivian Tran," she says, and offers a business card. It's black. It says <em>V. TRAN · COLLECTIONS</em>.\n\n"I'm a reaper," she says, matter-of-fact, the way someone else would say "I'm an accountant." "Don't worry. You're not on my list. I'm in Fogbottom on business, through Friday." She folds her hands. "Is the tea any good?"`,
         again: `Vivian looks up from her clipboard when you come over. "{name}," she says. Then, with the faint air of someone doing something new: "Good evening. It's nice to see you."`,
@@ -929,6 +947,40 @@ She sniffs. "It took me forty years to get the spell right, but he's a weatherva
     });
   })();
   LC.FULL_MOON = 12; // Wednesday the 27th: Tess comes in as a wolf (her greet.night12)
+
+  /* ---------- the storm: one night in the third week, the power goes out ----------
+     Everyone who comes in has a storm greeting (greet.storm). Nobody can leave, so your break is in the café, by candlelight,
+     with someone you sat with tonight: worth an extra ♥ (past the one-a-night limit), and a kiss at 4♥.
+     The break scene is text + STORM_LINES[her id] + close, with the same pronoun tokens as the festival scenes.
+     The night before, the midnight screen puts up the warning. Its picture, if you make one, is art/places/storm.jpg. */
+  LC.STORM = {
+    night: 20, id: 'storm', icon: '⛈️', name: 'The Last Drop, by candlelight', title: 'Riding Out the Storm',
+    warn: `Nova, on KWAIL: "Big storm coming in off the lake tomorrow night, Fogbottom. Lines are gonna come down. Stay in, stay dry, and if you can't, get somewhere with candles."`,
+    toast: `⛈️ At 6:05 the power goes out. Candles it is.`,
+    banner: `The power's out and the storm's getting worse. Nobody's leaving tonight. Ride it out with someone on your break.`,
+    pick: `Nobody's going anywhere in this. Who do you ride out the storm with? <small>A night like this is worth an extra ♥.</small>`,
+    text: `At eleven the rain is coming sideways, and there's a tree down across Mill Street, wires and all. Nobody's going anywhere.\n\nYou flip the sign to CLOSED. {who} pulls two chairs up to the window, and you bring the last of the candles and the blanket from the back.\n\nThe café is small and gold and flickering. Outside, all of Fogbottom is dark: every window, every streetlamp, even the clock tower. Only the lightning shows you the town, one white snapshot at a time.\n\n{who} counts the seconds between the flash and the thunder, out loud, the way kids do. "Five miles," {she} decide{s}. "Four. Oh, that one was close."`,
+    close: `Around half past eleven the thunder starts to move off over the lake, and the rain softens to a hush on the glass. One candle gutters out, then another, and neither of you gets up to light a new one.\n\nBy the last candle, {who} is asleep on your shoulder, or pretending to be. You don't check. You just pull the blanket up.`,
+    kiss: `A flash lights the whole room white, and in it {who} is already looking at you.\n\nThe thunder takes its time. {who} doesn't. {She} lean{s} across the arm of the chair and kiss{es} you, slow and certain, in the dark after the flash, and by the time the thunder finally rolls over the café, neither of you is counting anymore.`,
+    alone: `At eleven the rain is coming sideways, and there's a tree down across Mill Street, wires and all. Nobody's going anywhere tonight, least of all you.\n\nYou light the last candles, pour yourself something hot, and sit at the window with your feet up. Outside, all of Fogbottom is dark. Only the lightning shows you the town, one white snapshot at a time: the square, the lake, the clock tower.\n\nIn one flash there's a shape on the clock tower's ledge, wings half open, like it's watching the storm too. In the next, it's just stone.\n\nYou finish your drink. The storm moves off over the lake. It's not a bad way to spend an hour.`,
+  };
+  LC.STORM_LINES = {
+    pip: `Pip has her bike inside, dripping on your floor, because she refuses to leave it out "for the lightning to steal." She's lined up shiny things on the windowsill to catch the flashes: a spoon, two bottle caps, your keys. You'll get them back. Probably.`,
+    ruthie: `Ruthie checks the window frames one by one with her big clay thumb, the way she'd check a job site. "Built in '52," she says, approving. "Good joinery. She'll hold." Then she sits down beside you, slow and solid, and the chair creaks, and holds too.`,
+    bea: `In the dark, Bea can move all she likes, and she does: she paces the café, stretches her wings till they brush both walls, laughs like gravel at the thunder. Then a flash lights the room and she freezes mid-stretch, wings out, mouth open, a statue of a gargoyle having a lovely time. Dark again. "Don't," she rumbles, before you can laugh. You laugh anyway. So does she.`,
+    mabel: `Mabel has blown out every candle in the café except the two by your chairs, because she can't think straight with that many. Every time the flame bends she leans toward it a little, and catches herself, and goes pink. "It's a moth thing," she says. "I'm handling it."`,
+    tala: `Tala has already done the useful things: sandbagged your door, carried Dot's porch chairs inside, found the fuse box and confirmed it's not the fuse box. Now she sits, which she's bad at, and lets you put a blanket over her knees, which she's worse at.`,
+    gia: `Gia's pager went off twice before the lines came down. Now it can't, and she keeps checking it anyway, turning it over in her stitched hand. "The ER has a generator," she says. "They're fine. They have Dr. Okafor." She sets the pager face down on the windowsill, and after a while, she stops looking at it.`,
+    kay: `Kay has your dead espresso machine half apart on a towel, by candlelight, because she can't sit still through a power cut. "It's not broken," she says. "I just wanna know what it's thinking." She puts it back together with four screws left over, and doesn't tell you, and you don't tell her you saw.`,
+    nova: `KWAIL is off the air, so Nova keeps reaching for a microphone that isn't there, then narrating anyway, low, just for you: "That's a big one, folks. Coming in off the lake. Somebody tell Lolly to bring in the swan boat." When the next thunder rolls over, she doesn't scream. She grins.`,
+    lolly: `Lolly loves a storm. She has her nose nearly on the glass, her long neck curled around the window frame, watching the lake heave white under the lightning. "Ay, look at her go," she says, delighted, like an old friend is showing off. "She hasn't had a night like this in years."`,
+    amira: `Amira has a riddle for every flash of lightning and won't give you the answer until the thunder comes. "What crosses five miles in the time it takes me to finish this sentence?" Boom. "Sound. You're slow tonight." She doesn't look like she minds.`,
+    hollis: `For the first time ever, Hollis doesn't go back under the stairs. They sit in the chair beside yours like anybody would, and the candles only make them deeper. The two soft lights of their eyes keep turning to the window, wide, to watch the lightning. "I've never seen it from up here," they say.`,
+    isla: `Isla has parked at the window with her brakes on and her face to the glass. Selkies like weather. "Proper sea storm," she says. "Smell that? That's come all the way from the coast." When the thunder rattles the cups she just laughs, and tucks her half of the blanket around your feet.`,
+    tess: `Tess can't hear the thunder, but she can feel it, and she lays your hand flat on the table so you can too: the low roll coming up through the wood. She signs by candlelight, slow, so you can follow. <em>Good storm.</em> Then, with a grin: <em>Wolves like it.</em>`,
+    jo: `Jo is enchanted. A blackout, candles, a storm: "It's every picture I ever loved," she says, and keeps moving the candles to light you better. "Hold still, darling. No, chin up. There." In the lightning, the window shows only you. You stopped noticing that a while ago.`,
+    vivian: `Route 13 isn't running. Vivian has her clipboard on her knee and nothing to write on it: nobody in Fogbottom is due tonight, not in this. "Storms are always slow," she says, quietly, like a confession. "Everyone stays in." She sets the clipboard face down on the table. You have never once seen her do that.`
+  };
 
   /* if Friday's midnight comes and the curse isn't broken */
   LC.STONE_ENDING = { id: 'stone', title: 'Stone Cold Morning', kicker: 'Out of Time',

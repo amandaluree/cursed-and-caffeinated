@@ -629,3 +629,15 @@ b.new, .hunch small, .afterglow small, .bk-fest small, .bk-rules li b { font-siz
 .spice-pick .choice small { display: block; font-size: 14px; color: var(--muted); margin-top: 2px; font-weight: 400; }
 .spice-pick p { margin: 8px 0 0; }
 .story p.cut, p.cut { text-align: center; letter-spacing: .5em; color: var(--muted); margin: 18px 0; }
+
+/* ---------- the storm night: the power's out, candlelight, and lightning now and then ---------- */
+body.storm .counter { background: linear-gradient(180deg, #120a1cf0, #1a0f28c8 30%, #120a1cf5 75%), url(art/places/storm.jpg) top center / cover no-repeat, url(art/places/cafe.jpg) top center / cover no-repeat; }
+body.storm::before { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 1;
+  background: radial-gradient(ellipse at 50% 85%, #ff9a3c22, transparent 60%); animation: candle 3.2s ease-in-out infinite alternate; }
+body.storm::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 2; background: #e8f0ff; opacity: 0; animation: lightning 11s linear infinite; }
+@keyframes candle { 0% { opacity: .75; } 40% { opacity: 1; } 55% { opacity: .82; } 100% { opacity: .95; } }
+@keyframes lightning { 0%, 88%, 100% { opacity: 0; } 89% { opacity: .35; } 90% { opacity: .05; } 91% { opacity: .28; } 93% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { body.storm::before, body.storm::after { animation: none; } }
+.storm-banner { box-shadow: 3px 3px 0 #7fd8ea; }
+.storm-card { background: linear-gradient(160deg, #1d2a44, var(--panel)); }
+.storm-card .btn.ghost { margin-top: 12px; width: 100%; }
