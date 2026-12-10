@@ -982,6 +982,80 @@ She sniffs. "It took me forty years to get the spell right, but he's a weatherva
     vivian: `Route 13 isn't running. Vivian has her clipboard on her knee and nothing to write on it: nobody in Fogbottom is due tonight, not in this. "Storms are always slow," she says, quietly, like a confession. "Everyone stays in." She sets the clipboard face down on the table. You have never once seen her do that.`
   };
 
+  /* ---------- a rough night: one night in the first week, someone you like comes in upset ----------
+     It's whichever love interest you're closest to (most ♥, then most visits). On the choosing screen their peek is UPSET_LINES[id].peek
+     or the one here; at the counter they have UPSET_LINES[id].greet, and a button to ask what's wrong, which shows .why and is
+     worth an extra ♥ (past the one-a-night limit). There's no warning the night before. */
+  LC.UPSET = {
+    night: 5, title: 'A rough night', ask: 'Ask what\'s wrong', sub: 'Something happened. Ask.',
+    peek: `{who} came in without saying hello. {She} {is} sitting by {herself} and hasn't ordered.`,
+    memory: 'The night you listened',
+  };
+  LC.UPSET_LINES = {
+    pip: {
+      greet: `Pip walks in. She doesn't skid, she doesn't swerve, she walks, pushing her bike, and leans it against the wall like it's heavy. "Hey," she says. That's it. Just "hey."`,
+      why: `"My mom called," Pip says, picking at a feather. "The whole flock's nesting together for the winter, up on the ridge. All my sisters. She said there's room for me if I quit 'playing delivery girl.'"\n\nShe laughs, but it comes out wrong. "Pip Quick Deliveries has eleven regular customers. Eleven! Dot tips in butterscotch! It's a real business!" Her voice cracks. "It's real."\n\nYou tell her it's real. You tell her you've seen her get a cake across town in four minutes flat without a single smudge. She sniffs, hard, and pushes her empty cup at you. "Okay. Okay. Thanks, {name}." Then, quieter: "Can I put you down as a reference?"`,
+    },
+    ruthie: {
+      greet: `Ruthie comes in without her toolbox. You've never seen her without her toolbox. She sits on the wobbly third stool and doesn't even notice it wobbling.`,
+      why: `"They're tearing down the Grange Hall," Ruthie says. "Saturday. Gonna put a parking lot." She turns her big clay hands over on the counter. "I built that hall in '71. Me and the boys from Local 13. Every joint, every beam."\n\nShe's quiet a long time. "I'm the last of that crew, you know. Sal, Benny, Little Mike. All gone. Hall was the last thing left that we made together."\n\nYou ask her to tell you about them. She does, for an hour: Sal's terrible jokes, Benny's mandolin, Little Mike who was six foot five. By the end she's laughing so hard the stool gives up and you both have to catch her. "Aw, doll," she says, wiping her eyes. "Guess I'll have to fix that now."`,
+    },
+    bea: {
+      greet: `Bea comes in with her wings pulled tight around herself like a cloak, and sits down, for once. She sits very still. You know what she looks like when she's stone. This is worse.`,
+      why: `Bea opens her wings. Low on the left one, someone has scratched letters into the stone: <em>T.J. + K.M. 4EVER</em>.\n\n"Kids," she says. "This afternoon. I could feel it, and I couldn't move." Her voice is gravel in a bucket. "Ninety-eight years. You'd think I'd be used to it. Pigeons. Graffiti. A man once tried to take me home in a truck." She folds the wing back. "I'm not used to it."\n\nYou get a cloth and warm water and some of Ruthie's fine sandpaper from under the counter, and you work on it, slow, while she holds very still on purpose. It doesn't all come out. But T.J. is gone, and so is 4EVER. "There," you say. Bea looks back over her shoulder at you for a long time. "Nobody's ever fixed me before," she says.`,
+    },
+    mabel: {
+      greet: `Mabel comes in and goes straight past the window, past the porch light, past the pastry case, and sits in the darkest corner with her antennae flat against her head.`,
+      why: `"I gave a reading tonight," Mabel says, to the table. "At the library. Moths of the Pacific Northwest. I made a slideshow." She swallows. "Nobody came. Well. Dot came. Dot fell asleep."\n\n"I practiced for three weeks," she whispers. "I made little cookies shaped like luna moths."\n\nYou ask if she still has the slideshow. She does, on her phone, and she shows you, haltingly at first and then faster and faster, until she's telling you about the polyphemus moth with her hands going everywhere and her antennae fully up. At the end you clap. She goes pink to the roots. "That was the best reading I've ever given," she says. "To an audience of one."`,
+    },
+    tala: {
+      greet: `Tala comes in with no donuts. Her knuckles are taped like she's been hitting something, and she drops into a chair hard enough to rattle the cups.`,
+      why: `"Got a letter from the county," Tala says. "Under the Bridge is on a bridge. Turns out the county owns the bridge." She laughs, short. "They want to 'reassess the lease.' Thirty years, I've been there."\n\nShe flexes her taped hands. "I've got kids who come in at midnight because the gym's the only place they feel strong. I've got old ladies doing deadlifts. Where are they gonna go, {name}?"\n\nYou don't fix it. You can't. But you sit with her and write down every name she says, every kid and every old lady, a whole napkin full, front and back. "That's a petition," you tell her. She stares at it. Then she folds it very carefully into her pocket. "You're kinda smart, you know that?"`,
+    },
+    gia: {
+      greet: `Gia comes in at eight like always, but she doesn't reach over the counter for the espresso machine. She just sits down and puts her face in her stitched hands.`,
+      why: `"Lost one tonight," Gia says, into her hands. "Kid. Car accident. I had him for two hours." She lifts her head. Her eyes are dry. That's the bad part. "I've done this for eleven years. It's the job. I'm fine."\n\nYou don't argue. You make her a drink she didn't ask for, set it down, and stay. After a long time she says, "His name was Danny. He liked dinosaurs. He had a stegosaurus on his shirt."\n\nThen her eyes aren't dry anymore. You hand her napkins, one at a time, until she laughs a wet little laugh and says, "Okay. I'm fine now. Actually fine." She squeezes your hand, hard, with the stitched one. "Thank you for not telling me it wasn't my fault."`,
+    },
+    kay: {
+      greet: `Kay comes in with grease on her hands and doesn't wipe it off. She orders without looking at you, which is new, and sits at the far end of the counter with her horns down.`,
+      why: `"My dad's selling the garage," Kay says finally. "Rao & Daughter. The daughter's me. He didn't ask me." She snorts, steam from both nostrils. "Some chain from the city. They'll paint it orange."\n\n"He says I'm too good for it. Says I should go back to engineering school, do something with my life." She turns her mug around and around. "I am doing something with my life. I'm doing it with my hands."\n\nYou ask if she's told him that. She hasn't. You make her practice on you: what she'd say, in what order. The third time through she's not even angry anymore, just sure. "Okay," she says, standing up, cracking her neck. "Okay. I'm gonna go talk to my dad." At the door she turns back. "Thanks for letting me yell at you instead."`,
+    },
+    nova: {
+      greet: `Nova drifts in and the temperature drops ten degrees, not three. Her hair is floating. She doesn't say anything, and that's the strangest part, because Nova always says something.`,
+      why: `"I screamed on the air tonight," Nova says. "Live. On the nine o'clock request hour." She wraps her arms around herself. "I can't always hold it, when an ending's close. And now the station's flooded with calls."\n\n"Half of them are scared. The other half want to know who it's for." She looks at you, and her eyes are silver and wet. "That's the thing about being a banshee. Nobody's ever glad to hear from you."\n\nYou tell her that you are. Every night at nine, you've had KWAIL on behind the counter, and you're glad to hear from her. She stares at you. Then the café warms up, slowly, three degrees, five, until the cups stop frosting. "Request line's open," she says, softly. "Anytime. For you."`,
+    },
+    lolly: {
+      greet: `Lolly comes in out of the fog without her perfume, and without her smile. She curls her long neck down on the counter and rests her chin on it, like a dog that's had a long day.`,
+      why: `"I had to put down Rosa today," Lolly says. "My oldest swan boat. 1962." She sighs, and the fog in the doorway sighs with her. "Her hull's gone. Nobody makes the parts. I took her out one last time this morning, all the way across the lake."\n\n"You think it's silly. A boat." Her eyes are wet. "She was the first thing I ever bought with my own money, when I came up from the river. Forty years she carried people across my lake, and she never once tipped anyone in."\n\nYou don't think it's silly, and you say so. You ask about Rosa, and Lolly tells you: the honeymooners, the proposals, the time she pulled a mayor out of the water. "Ay," she says at last, wiping her eyes with the back of a fin. "I'll keep her neck. I'll mount it over the door. She'll like that."`,
+    },
+    amira: {
+      greet: `Amira comes in and doesn't look at the walls like she's buying them. She sits at the counter, folds her paws, and for once doesn't open with a riddle.`,
+      why: `"An old friend died," Amira says. "Theodora. We met in Alexandria, in another life. She was the last person alive who knew me before I was rich." She smiles thinly. "It's very inconvenient, living forever. Everyone keeps leaving."\n\nYou ask about Theodora. Amira tells you: a scholar, terrible at riddles, the only person who ever beat her at chess. "She cheated," Amira says. "I never proved it. I let her keep it."\n\nWhen the story's done, she looks at you sideways. "Here's a riddle. What do you keep by giving it away?" You think. "A secret?" you say. "A memory." She shakes her head, almost smiling. "Company. Thank you for keeping me some."`,
+    },
+    hollis: {
+      peek: `The door to the back stairs is open, and it's empty under there. There's a darker patch in the far corner of the café that wasn't there yesterday.`,
+      greet: `The door to the back stairs is open, but Hollis isn't under there. You find them in the farthest corner of the café, so pulled into themselves they're barely a smudge on the wall.`,
+      why: `"The landlord came down the back stairs today," Hollis says, very quietly. "With a flashlight. To look at the pipes." Their voice is thin. "He shone it right at me. He didn't see anything. Just said, 'Huh, dark under here,' and left."\n\n"It's what I want," they say. "Nobody looking. It's safe." The two soft lights of their eyes dim. "But sometimes I wonder if I've been under there so long I've stopped being anyone at all."\n\nYou turn off the lamp over your corner, so it's dark enough for them, and you sit with them in it. "You're someone," you say. "You're Hollis. You like your coffee black and you hum when you think nobody's listening." The shadow goes very still. Then, slowly, it gets a little more solid. A little more there. "I didn't know you could hear that," they say.`,
+    },
+    isla: {
+      greet: `Isla rolls in out of the fog, and her hair is dry. You didn't know Isla's hair could be dry. She parks at the window and stares out at the water.`,
+      why: `"It's my sealskin," Isla says. "It's gone. I keep it in a box at the back of The Suds, in a dryer nobody uses, and tonight the box was empty." Her hands grip her wheels. "Without it, I can't go back. Ever. That's how it works for us."\n\n"I don't even go back," she says. "Haven't been in the sea in twelve years. But knowing I could..." She shakes her head. "It's like losing the door out of your own house."\n\nYou don't let her sit there. You close up for ten minutes and go with her to The Suds, and you search every machine by flashlight, until you find it: it fell down behind dryer number nine. She holds the skin against her face for a long time, breathing it in. "Don't tell anyone where I keep it," she says, and then, looking at you: "Except you know now. I guess that's okay."`,
+    },
+    tess: {
+      greet: `Tess comes in and doesn't sign hello. Her flannel is buttoned wrong and there's dried mud up to her knees. She sits and writes, and slides the notepad over: <em>Bad night.</em>`,
+      why: `She writes slow. <em>Somebody hit a fox out on Route 13. Left her in the ditch. I found her too late. She had kits. I found them too.</em>\n\nShe turns the page. <em>Four. They're at the hospital in a box with a hot water bottle. I can't stay with them all night, I'm on shift. They need someone to hold them every two hours.</em>\n\nYou take the pad and write back: <em>I can do that.</em> She stares at you. You write: <em>After close. Show me how.</em> And at 1 AM you're sitting on the floor of the animal hospital with a fox kit asleep in each hand, while Tess shows the other two how to drink from a bottle. She signs something you don't know yet. Later, you look it up. It means <em>my person</em>.`,
+    },
+    jo: {
+      greet: `Jo doesn't sweep in. She comes in quietly, coat buttoned to her chin, and she doesn't fix her hair in the window, because she can't, and tonight that seems to matter.`,
+      why: `"Someone sent me a photograph," Jo says, and lays it on the counter: the Rialto, 1932, opening night. A crowd in their best, and at the center, an empty space in a velvet coat. "That's me," she says. "I was right there. I was so happy that night."\n\n"I've never seen my own face, darling. Not since 1926. I don't remember it. I don't know if I was pretty, or if I'm pretty now. I've been in a thousand photographs, and I'm not in any of them."\n\nYou find a pencil and a napkin. You're not an artist, not really, but you look at her for a long time across the counter, and you draw her: the line of her jaw, her eyes, the curl that always falls. It isn't good. She holds it with both hands like it's the Mona Lisa. "Is that really what I look like?" You tell her it isn't. She looks better.`,
+    },
+    vivian: {
+      peek: `Vivian is in her booth, same as always. She isn't reading her clipboard. She's just holding it.`,
+      greet: `Vivian is in her booth, same as always, but she's not reading her clipboard. She's just holding it. When you bring her tea, she looks up at you like she forgot you work here.`,
+      why: `"One of mine went today," Vivian says. "Mr. Ferris. Ninety-four. On the list, on the hour, very orderly." She sets the clipboard down. "He held my hand. They don't usually see me. He did, and he wasn't afraid, and he held my hand, and he said, 'Oh, you poor thing, you must be so tired.'"\n\nShe is quiet. "I've done this for a very long time. Nobody has ever asked me if I was tired."\n\nYou sit down across from her. You ask her if she's tired. She opens her mouth to say something professional, and doesn't. "Yes," she says. "Yes, I am." She stays an hour past when she should leave. She doesn't look at her watch once.`,
+    },
+  };
+
   /* ---------- the town meeting: one night in the last week, about the clock ----------
      On your break you can go to Town Hall instead of somewhere else, with someone you sat with tonight (worth an extra ♥) or alone.
      Someone stands up and tells the whole room a clue you haven't found yet: the first missing one, in the order of SPEECH.

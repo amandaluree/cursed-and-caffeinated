@@ -39,6 +39,12 @@
   const stormWith = () => loves().filter(v => diaryDay().sat.includes(v.id));
   /* the town meeting: on your break, someone at Town Hall says a clue you haven't found */
   const meetingTonight = () => !!(L.MEETING && S && S.loop === L.MEETING.night && !S.night.met);
+  /* a rough night: the love interest you're closest to comes in upset */
+  const upsetOne = () => {
+    const met = loves().filter(v => S.met[v.id] && (L.UPSET_LINES || {})[v.id]);
+    return met.sort((a, b) => heartsOf(b) - heartsOf(a) || ((S.visits || {})[b.id] || 0) - ((S.visits || {})[a.id] || 0))[0];
+  };
+  const isUpset = v => !!(v && S.night.upset === v.id);
   const meetingClue = () => Object.keys(L.MEETING_SPEECH).find(f => !S.facts[f]);
   /* this season's festival, by the real month; a week keeps the one it started with */
   const festNow = () => L.FESTIVALS.find(f => f.months.includes(new Date().getMonth())) || L.FESTIVALS[0];
@@ -210,6 +216,7 @@
     if (S.loop === 2 && L.NOTE) { apply(L.NOTE.give); toast(L.NOTE.toast); }
     if (S.loop === L.FESTIVAL_NIGHT) toast(`${festival().icon} Tonight: ${festival().name}`);
     if (stormNight()) toast(L.STORM.toast);
+    if (L.UPSET && S.loop === L.UPSET.night) { const u = upsetOne(); if (u) S.night.upset = u.id; }
     startNight();
   }
 
@@ -335,7 +342,7 @@
       const notes = apply(v.give, v.id);
       /* some people have a line for one particular night (greet.night5, say), once you've met them */
       const tonight = !firstMeet && (v.greet['night' + S.loop] || (stormNight() && v.greet.storm));
-      addCard(v.id, paras(firstMeet ? v.greet.first : (tonight || (S.seen[v.id] && v.greet.together) || v.greet.again || v.greet.first)) + notes);
+      addCard(v.id, paras(firstMeet ? v.greet.first : isUpset(v) ? L.UPSET_LINES[v.id].greet : (tonight || (S.seen[v.id] && v.greet.together) || v.greet.again || v.greet.first)) + notes);
     }
   }
   const asksFor = v => v.asks.filter(a => (a.again || !S.asked[v.id + ':' + a.id]) && (a.need || []).every(has));
@@ -515,6 +522,16 @@
       }
       const text = [T.text.replace('{with}', who(T.with)), !S.facts.agathaClock && T.clock, clue ? L.MEETING_SPEECH[clue] : T.nothing, T.close, who(T.closeWith)].filter(Boolean).join('\n\n');
       sceneThen({ title: T.title, text }, apply(gives, v && v.id), T.id);
+      N.haptic('medium'); save(); render();
+    },
+    listen() {
+      const v = here(), T = L.UPSET;
+      if (!isUpset(v) || S.night.listened) return;
+      S.night.listened = true;
+      if (S.night.warmed) delete S.night.warmed[v.id]; // worth one more ♥ tonight
+      S.memories = S.memories || {}; const mem = (S.memories[v.id] = S.memories[v.id] || []);
+      if (!mem.includes(T.memory)) mem.push(T.memory);
+      addCard(v.id, `<div class="you-said">${T.ask}.</div>` + paras(festFill(L.UPSET_LINES[v.id].why, v)) + apply(['love+1'], v.id));
       N.haptic('medium'); save(); render();
     },
     stormKiss() {
@@ -896,7 +913,7 @@
         <p class="muted">${['', 'One', 'Two', 'Three', 'Four', 'Five'][inCount(list)]} ${inCount(list) === 1 ? 'regular' : 'regulars'} just came in. You've got time for one.</p>
         <div class="who-list">${list.map(v => `<button class="pick-who" data-act="sit" data-id="${v.id}" style="--c:${v.color}">
           ${portrait(v, 'xs')}
-          <span class="w-text"><b>${shownName(v)}</b><small>${shownWhat(v)}</small><em>${v.peek}</em>${v.love && S.met[v.id] ? bond(v) : ''}</span>
+          <span class="w-text"><b>${shownName(v)}</b><small>${shownWhat(v)}</small><em>${isUpset(v) && S.met[v.id] ? festFill(L.UPSET_LINES[v.id].peek || L.UPSET.peek, v) : v.peek}</em>${v.love && S.met[v.id] ? bond(v) : ''}</span>
         </button>`).join('')}</div>
       </section>`;
     }
@@ -912,6 +929,7 @@
         ${cardStack(v.id)}
         <div class="actions">
           ${served ? '' : `<button class="btn act" data-act="openSheet" data-kind="drink">${icon('serve', '☕')} Serve a drink<small>${P(v).She === 'They' ? 'Their' : 'Her'} favourite gets you more</small></button>`}
+          ${isUpset(v) && !S.night.listened ? `<button class="btn act upset-ask" data-act="listen">💜 ${L.UPSET.ask}<small>${L.UPSET.sub}</small></button>` : ''}
           ${asked || !asks.length ? '' : `<button class="btn act" data-act="openSheet" data-kind="ask">💬 Ask ${P(v).her} something<small>One question per visit${asks.some(a => !S.asked[v.id + ':' + a.id]) ? ' · <b class="new">new</b>' : ''}</small></button>`}
           <button class="btn primary" data-act="next">${nextHour ? `Next hour · ${nextHour} →` : 'Take your break · 11 PM →'}</button>
         </div>
