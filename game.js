@@ -235,7 +235,9 @@
 
   /* ---------- knowledge: what lines need, and what they give ---------- */
   function has(token) {
+    if (token[0] === '!') return !has(token.slice(1)); // !fact:blessing = not yet
     const [k, x] = token.split(':');
+    if (k === 'night') return S.loop >= +x; // night:15 = from the 15th night on
     if (k === 'rule') return !!S.rules[x];
     if (k === 'proven') return !!(S.rules[x] && S.rules[x].proven);
     if (k === 'fact') return !!S.facts[x];
@@ -287,6 +289,7 @@
   /* the furthest step you've reached wins */
   function hunch() {
     if (has('fact:blessing')) return `You know how to end this. On your break you'll choose who to watch the sunrise with. They need to have had their moment with you (a break at their place at 4♥) and all ${BOND.needs}♥. Before midnight on Friday.`;
+    if (has('fact:agathaStory')) return has('night:15') ? `Agatha has the clock key ready for you. Ask her for it.` : `Agatha will give you the clock key on ${L.DAYS[14].name}. Until then, get to know people.`;
     if (has('fact:agathaSpell')) return `You found the hourglass. Tell Agatha.`;
     if (has('fact:agathaNervous')) return `Agatha is hiding something. Spend your break at her shop.`;
     if (has('fact:kayLock')) return `Kay built a vault lock on the bait shop's back room, and she can open it. Spend your break at Agatha's shop.`;
@@ -415,7 +418,7 @@
   }
 
   /* ---------- the break ---------- */
-  const finaleReady = () => has('fact:blessing') && has('rule:dawn');
+  const finaleReady = () => has('fact:blessing') && has('rule:dawn') && !stormNight(); // nobody leaves the café in the storm
   const placeOpen = p => !p.locked || has('fact:agathaNervous') || has('fact:kayLock');
   /* the break places: the shop, plus every love interest you've sat with */
   const breakPlaces = () => loves().filter(v => S.met[v.id] && v.place).map(v => v.place).concat(L.SHOP);
@@ -482,7 +485,9 @@
       if (!a || !(a.need || []).every(has)) return render();
       S.night.asked[v.id] = a.id; S.asked[v.id + ':' + a.id] = true;
       const notes = apply(a.give, v.id);
-      addCard(v.id, `<div class="you-said">${a.label}.</div>` + paras(a.text) + notes);
+      /* now: what follows if its need is met tonight (Agatha's key); wait: what she says instead */
+      const now = a.now && (a.now.need || []).every(has), more = now ? a.now.text : a.wait || '';
+      addCard(v.id, `<div class="you-said">${a.label}.</div>` + paras(a.text) + (more ? paras(more) : '') + notes + (now ? apply(a.now.give, v.id) : ''));
       N.haptic('light'); save(); render();
     },
     sit(el) { sit(el.dataset.id); N.haptic('light'); save(); render(); },
@@ -506,7 +511,7 @@
       if (id === L.SHOP.id) {
         if (!placeOpen(L.SHOP)) return;
         if (!has('fact:agathaSpell')) sceneThen(SC.shopFind, apply(['fact:agathaSpell', 'prove:witch13']), id);
-        else sceneThen(finaleReady() ? SC.shopWait : SC.shopAgain, '', id);
+        else sceneThen(has('fact:blessing') ? SC.shopWait : has('fact:agathaStory') && SC.shopSoon || SC.shopAgain, '', id);
       } else {
         const v = byPlace(id); if (!v || !S.met[v.id]) return;
         const b = breakScene(v);

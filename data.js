@@ -21,6 +21,16 @@
    A love interest (love: true) has a place for your 11 PM break. Her break scenes go up with her hearts:
    the one used is the highest "at" you've reached (and whose need you meet). The one marked beat: true is
    "your moment" (at 4♥). You need it, and all 5♥, before she'll watch the sunrise with you. */
+/* Agatha hands over the clock key: after her story from the 30th on, or when you come back for it */
+const AGATHA_KEY = { need: ['night:15'], give: ['fact:blessing'],
+  text: `She presses a tiny brass key into your hand, warm from her vest pocket. "The clock's key. Climb up before midnight and set it to strike twelve. Only twelve. Then nobody falls asleep, and somebody can stay with Bea until the sun comes up. That's all it takes, dear. Somebody staying."
+
+"And if the 13th comes first?"
+
+"Midnight on the 13th is when it means to count to thirteen for the last time. Take away its thirteenth bell and it can't finish counting. It'll hold its breath till sunrise, and if somebody's still with her when the sun comes up, it lets go."
+
+She closes your fingers over it. "It can't be me. My heart won't take those stairs anymore. Before the 13th. Please. I'm so tired."` };
+
 window.LC = (() => {
   const LC = {};
 
@@ -246,6 +256,7 @@ window.LC = (() => {
     agathaSand: 'Agatha has been buying bags of fine white sand.',
     agathaNervous: 'Agatha is hiding something. Her shop might be worth a look on your break.',
     agathaSpell: `In the back of Agatha's shop: a giant hourglass, almost out of sand.`,
+    agathaStory: `It's all for Bea. Agatha has held off Silas Crane's curse with that hourglass since 1926, and the clock can only be set right in the last two weeks.`,
     blessing: 'Agatha gave you the brass key to the clock. She wants this over.',
     novaWeek: `Nova has screamed at midnight every night for a month. Banshees hear an ending coming.`,
     novaBea: `Nova screams for Bea. At midnight on Friday the 13th, the curse takes her forever.`,
@@ -495,7 +506,7 @@ She looks more tired than yesterday, and she keeps glancing out of the window, u
           text: `"<em>The Held Night?</em> Overdue? Me?" Agatha laughs, very high. "Must be another A. Pell. Common name."
 
 It is not a common name. She checks her watch three times before she finishes her coffee.` },
-        { id: 'dawn', label: 'Tell her you found the hourglass', need: ['fact:agathaSpell'], give: ['rule:dawn', 'fact:blessing'],
+        { id: 'dawn', label: 'Tell her you found the hourglass', need: ['fact:agathaSpell'], give: ['rule:dawn', 'fact:agathaStory'], now: AGATHA_KEY,
           text: `Agatha looks at you for a long moment, and all the bustle goes out of her. She sits down on the stool by the register, which she has never once done.
 
 "It's for Bea," she says. "All of it. The sand, the book, the clock. It's always been for Bea."
@@ -506,20 +517,25 @@ She turns her cup around in its saucer. "So he cursed her. On the little beach b
 
 "I couldn't break it. I was nineteen and not very good yet. But I could hold it. <em>The Held Night</em>: you take sand from the place a curse was cast and run it through glass, and while the sand runs, the curse waits." She laughs, and it comes out wet. "I've been feeding that hourglass for a hundred years. It won't take any more. The last grain falls at midnight on the 13th."
 
+"It lived in my cellar for ninety-nine years. Last fall it got too heavy for the floorboards. Pip brought it over in a crate, Tala carried it into the back, and Kay put a proper door on the room. Nobody asked what it was. That's Fogbottom for you."
+
 "And the clock?" you ask.
 
 "That thirteenth bell is Crane's. It's how the curse keeps count, and it's how he made sure nobody could save her: anyone who's with Bea when it strikes falls fast asleep before dawn. Believe me. I've tried. A hundred years of nights on those stairs, and every morning I wake up with the sun out and her already stone." She wipes her eyes. "I wind that clock every week to keep the thirteenth bell quiet. This month it's stronger than I am."
 
-She presses a tiny brass key into your hand, warm from her vest pocket. "The clock's key. Climb up before midnight and set it to strike twelve. Only twelve. Then nobody falls asleep, and somebody can stay with Bea until the sun comes up. That's all it takes, dear. Somebody staying."
+"Then why not set it to twelve yourself?" you ask.
 
-She closes your fingers over it. "It can't be me. My heart won't take those stairs anymore. Before the 13th. Please. I'm so tired."` },
-        { id: 'then', label: `Ask what Bea was like, back then`, need: ['fact:blessing'],
+"Don't you think I've tried?" She holds up her hands. They're shaking. "Crane bound that bell against everyone who was in Fogbottom that spring. It knows my hand. Every time I touch those gears they slip like they're greased. Muffled is all I could ever make it." She looks at you. "But it's never met you."`,
+          wait: `She reaches into her vest pocket, and stops. "Not yet, dear. Crane's gears only give in the last two weeks, when the hundred years is nearly spent. Set that clock any sooner and it'll be striking thirteen again by morning, and the bell will know somebody tried." She pats your hand. "Come and ask me on Saturday the 30th. I'll have it ready."` },
+        { id: 'key', label: 'Ask Agatha for the clock key', need: ['fact:agathaStory', 'night:15', '!fact:blessing'], now: AGATHA_KEY,
+          text: `Agatha nods before you've finished asking. "I said I'd have it ready."` },
+        { id: 'then', label: `Ask what Bea was like, back then`, need: ['fact:agathaStory'],
           text: `Agatha laughs, and for a second she looks nineteen.
 
 "Terrible. Wonderful. She used to sit on the bell tower with her feet hanging over the square and throw acorns at boys she didn't like. She liked very few boys." She smiles into her coffee. "She walked me home every night for six years, because a witch out alone after dark was asking for trouble. Seven feet of gargoyle with a lantern. Nobody bothered me once."
 
 "I owe her a hundred years of being walked home," Agatha says. "You look after her, dear."` },
-        { id: 'crane', label: `Ask what happened to Silas Crane`, need: ['fact:blessing'],
+        { id: 'crane', label: `Ask what happened to Silas Crane`, need: ['fact:agathaStory'],
           text: `"Oh, <em>him</em>." Agatha's mouth goes thin. "He left town the next morning, very pleased with himself. Fogbottom has a long memory. Not one shop from here to the county line would sell him so much as a pickled egg."
 
 She sniffs. "It took me forty years to get the spell right, but he's a weathervane in Ohio now. Points whichever way the wind tells him to." She sips her coffee. "Good for him. Builds character."` },
@@ -906,8 +922,9 @@ A beat. "That's a lie, darling. I haven't had one since 1891. But it's a good li
   LC.SHOP = { id: 'shop', name: 'Pell\'s Bait & Hex', icon: '🪱', desc: 'Closed. Lights on in the back.', locked: 'You have no reason to snoop… yet.' };
 
   LC.SCENES = {
-    shopFind: { title: 'Pell\'s Bait & Hex', text: 'The bait shop door is unlocked. Of course it is. It\'s Fogbottom.\n\nPast the worm fridge and a rack of rubber frogs, a curtain hides the back room. Behind it, taller than you, is an hourglass. Fine white sand. Brass fittings. It hums.\n\nIt\'s almost empty. The last of the sand is trickling down, grain by grain, and a little brass plate on the base says, in Agatha\'s handwriting, <em>FRIDAY THE 13TH</em>.\n\nTucked into the brass fittings is an old photograph, soft and brown with age: two young women on the clock tower steps. One is seven feet of stone in a work jacket, scowling at the camera. The other is small and grinning, in a fishing vest. On the back, in pencil: <em>Bea and me. Spring, 1925.</em>\n\nSo much for witches not casting spells on Friday the 13th.' },
+    shopFind: { title: 'Pell\'s Bait & Hex', text: 'The bait shop door is unlocked. Of course it is. It\'s Fogbottom.\n\nPast the worm fridge and a rack of rubber frogs, the back room has a steel door, far too much door for a bait shop. Tonight it\'s standing ajar. Behind it, taller than you, is an hourglass. Fine white sand. Brass fittings. It hums.\n\nIt\'s almost empty. The last of the sand is trickling down, grain by grain, and a little brass plate on the base says, in Agatha\'s handwriting, <em>FRIDAY THE 13TH</em>.\n\nTucked into the brass fittings is an old photograph, soft and brown with age: two young women on the clock tower steps. One is seven feet of stone in a work jacket, scowling at the camera. The other is small and grinning, in a fishing vest. On the back, in pencil: <em>Bea and me. Spring, 1925.</em>\n\nSo much for witches not casting spells on Friday the 13th.' },
     shopAgain: { title: 'The Hourglass', text: 'The hourglass is still there in the back of the bait shop, humming, a little emptier than yesterday.\n\nAgatha would know what it\'s for. You should ask her.' },
+    shopSoon: { title: 'The Hourglass', text: `The hourglass is still there, humming, a little emptier than yesterday.\n\nAgatha said the 30th. You count the grains for a while anyway, as if that would help.` },
     shopWait: { title: 'The Hourglass', text: `The hourglass is still there, humming, a little emptier than yesterday.\n\nYou have Agatha's key in your pocket and her blessing. All that's left is choosing the night. Any night before Friday's midnight.` },
   };
 
