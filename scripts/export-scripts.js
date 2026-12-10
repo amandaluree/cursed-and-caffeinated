@@ -29,10 +29,20 @@ const EVENT_LABELS = {
   'upset.why': 'A rough night: when you ask what\'s wrong',
   'stormLine': 'The storm (Thursday the 5th): their moment, when you ride it out together on your break',
   'meeting.speech': 'The town meeting (Monday the 9th): what they stand up and say, if you haven\'t found this clue yet',
+  'market.line': 'The Fog Market (Sunday the 24th): when you take them on your break',
+  'market.gift': 'The Fog Market: the little present they buy you (shown on their profile)',
+  'gift.name': 'The Fog Market: the perfect present for them, sold at one of the stalls',
+  'gift.desc': 'The Fog Market: the present, as the stall describes it',
+  'gift.give': 'The Fog Market: when you give them the present at the counter',
+};
+const marketLines = id => {
+  const m = (L.MARKET_LINES || {})[id] || {}, g = (L.GIFTS || []).find(x => x.for === id) || {};
+  return [['market.line', m.line], ['market.gift', m.gift], ['gift.name', g.name], ['gift.desc', g.desc], ['gift.give', g.give]];
 };
 const eventLines = id => {
   const u = (L.UPSET_LINES || {})[id] || {}, clue = Object.keys(L.MEETING_SPEECH || {}).find(f => f.startsWith(id));
-  return [['upset.peek', u.peek], ['upset.greet', u.greet], ['upset.why', u.why], ['stormLine', (L.STORM_LINES || {})[id]], ['meeting.speech', clue && L.MEETING_SPEECH[clue]]].filter(([, t]) => t);
+  return [['upset.peek', u.peek], ['upset.greet', u.greet], ['upset.why', u.why], ['stormLine', (L.STORM_LINES || {})[id]], ['meeting.speech', clue && L.MEETING_SPEECH[clue]],
+    ...marketLines(id)].filter(([, t]) => t);
 };
 
 function visitorDoc(v) {
@@ -82,7 +92,7 @@ function visitorDoc(v) {
 
 function festDoc() {
   let h = `<h1>Festivals</h1>` + intro('the festivals');
-  h += `<p><i>One festival runs each month, on Saturday the 30th, picked by the real month. {who} is the love interest you took.</i></p>`;
+  h += `<p><i>One festival runs on Saturday the 30th, picked by the real month: Winter Lights in December and January, the Séance in February and March, the Flower Show in April and May, the Pool Party in June and July, the Fire Festival in August and September, and Fright Night in October and November. {who} is the love interest you took.</i></p>`;
   for (const f of L.FESTIVALS) {
     h += `<h2>${esc(f.icon || '')} ${esc(f.name)}</h2>`;
     for (const k of ['name', 'desc', 'text', 'close']) if (f[k]) h += block(k, f[k]);
@@ -99,6 +109,12 @@ function eventsDoc() {
   if (L.UPSET) sec('A rough night', 'Wednesday the 20th. Whoever you are closest to comes in upset. No warning.', L.UPSET, [['peek', 'When you are choosing who to sit with (unless they have their own)'], ['ask', 'The button'], ['sub', 'Under the button'], ['memory', 'On their profile afterwards']]);
   if (L.STORM) sec('The storm', 'Thursday the 5th. The power goes out, and your break is in the café.', L.STORM, [['warn', 'On the radio, the night before'], ['toast', 'When the night starts'], ['banner', 'At the top of the counter all night'], ['title', 'Scene title'], ['name', 'Where'], ['pick', 'Choosing who to ride it out with'], ['text', 'The scene (their own moment goes after this)'], ['close', 'The end of the scene'], ['kiss', 'Kiss (4♥)'], ['alone', 'Riding it out alone']]);
   if (L.MEETING) sec('The town meeting', 'Monday the 9th. On your break, the meeting about the clock at Town Hall.', L.MEETING, [['warn', 'Taped to the café door, the night before'], ['banner', 'At the top of the counter all night'], ['title', 'Scene title'], ['name', 'Where'], ['pick', 'On the break screen'], ['text', 'The scene ({with} is where the next line goes)'], ['with', 'If you brought someone'], ['clock', 'If you didn\'t know who winds the clock'], ['nothing', 'If you\'ve found every clue (otherwise someone stands up and says one)'], ['close', 'The end'], ['closeWith', 'The end, if you brought someone']]);
+  if (L.MARKET) {
+    sec('The Fog Market', 'Sunday the 24th, then every Sunday. On your break, a craft market in the square; spend the sugar from your tip jar. Each character\'s present is in their own doc.', L.MARKET, [['warn', 'Pinned up on the square, the night before'], ['banner', 'At the top of the counter, opening night'], ['bannerAgain', 'At the top of the counter, later Sundays'], ['title', 'Scene title'], ['name', 'Where'], ['pick', 'On the break screen, opening night'], ['pickAgain', 'On the break screen, later Sundays'], ['text', 'The scene (their own moment goes after this)'], ['alone', 'Going on your own'], ['again', 'Later Sundays'], ['close', 'The end of the scene, before the stalls'], ['shop', 'Heading over the stalls'], ['shopSub', 'Under the heading'], ['broke', 'Not enough sugar'], ['giveSub', 'Under the give button']]);
+    h += `<h3>The stalls</h3>`;
+    for (const st of L.STALLS || []) h += line('stall.' + st.id + '.name', st.name) + block('stall.' + st.id + '.keeper', st.keeper);
+  }
+  if (L.TIP_FIRST) h += `<h2>The tip jar</h2><p><i>Every drink you serve tips sugar into the jar.</i></p>` + tag('tipFirst') + `<p><b>The first time you get a tip</b></p>` + paras(L.TIP_FIRST);
   return h;
 }
 
