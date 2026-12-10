@@ -49,7 +49,7 @@ function visitorDoc(v) {
     for (const b of v.break) h += `<h3>${esc(b.title)}</h3><p><i>${esc(breakWhen(b))}</i></p>` + line('break.' + b.at + '.title', b.title) + block('break.' + b.at + '.text', b.text);
   }
   const fl = (L.FEST_LINES || {})[id];
-  if (fl) h += `<h2>At the festival</h2><p><i>What ${esc(v.name)} adds when you take ${v.they ? 'them' : 'her'} to Thursday's festival.</i></p>` + block('festLine', fl);
+  if (fl) h += `<h2>At the festival</h2><p><i>What ${esc(v.name)} adds when you take ${v.they ? 'them' : 'her'} to the festival on Saturday the 30th.</i></p>` + block('festLine', fl);
   if (v.ending) {
     h += `<h2>Ending</h2>` + line('ending.title', v.ending.title) + line('ending.kicker', v.ending.kicker) + block('ending.text', v.ending.text) + block('ending.after', v.ending.after);
   }
@@ -62,8 +62,8 @@ function visitorDoc(v) {
 }
 
 function festDoc() {
-  let h = `<h1>Festivals</h1>` + intro('the Thursday festivals');
-  h += `<p><i>One festival runs each Thursday, picked by the real month. {who} is the love interest you took.</i></p>`;
+  let h = `<h1>Festivals</h1>` + intro('the festivals');
+  h += `<p><i>One festival runs each month, on Saturday the 30th, picked by the real month. {who} is the love interest you took.</i></p>`;
   for (const f of L.FESTIVALS) {
     h += `<h2>${esc(f.icon || '')} ${esc(f.name)}</h2>`;
     for (const k of ['name', 'desc', 'text', 'close']) if (f[k]) h += block(k, f[k]);
