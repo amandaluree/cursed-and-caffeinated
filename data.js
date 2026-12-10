@@ -372,7 +372,9 @@ There are no other baristas.`,
         first: 'The bell over the door clanks. In walks seven feet of dark basalt in a work jacket, wings folded tight, a ring of keys on her belt. Broad shoulders. A chipped jaw. She has to duck under the door frame.\n\n"Evening." Her voice is gravel in a slow river. She doesn\'t sit. She looms, politely.',
         again: `Bea ducks under the door frame, brushes fog off her wings, and gives you a short nod. "Evening." A pause, while she reads your name tag again, like she's checking. "{name}."
 
-From Bea, that's practically a hug.`,
+From Bea, that's practically a hug.
+
+While you take the order, her eyes drift to the jar of marshmallows by the register and stay there a beat too long. When she catches you noticing, she looks very hard at the menu instead.`,
       },
       loved: { together: { text: `You slide the cocoa across before she asks. Bea drinks it in one go and leaves a marshmallow mustache on solid basalt.\n\nThis time you lean over the counter and kiss it off. Bea makes a sound like a small avalanche, and has to go stand outside in the fog for a minute.`, give: ['love+1'] }, text: 'You slide the steaming mug across. Bea stares at it like it might bite.\n\n"Everyone in this town thinks I\'ll crack." She wraps both stone hands around it and closes her eyes, and something in her face goes soft and very old. "Haven\'t had cocoa since 1925."\n\nShe drinks it in one go and leaves a marshmallow mustache on solid basalt. You don\'t mention it. You\'re a professional.', give: ['prove:hot', 'love+1', 'known:bea'], again: { text: `You slide the cocoa across before she asks. Bea wraps both stone hands around it.\n\n"You remembered," she says, and something in her face goes soft.`, give: ['love+1'] } },
       other: { text: '"…Thanks." She drinks it without a word. She\'s polite. She\'s also clearly somewhere else, glancing at the clock tower through the fogged-up window.' },
