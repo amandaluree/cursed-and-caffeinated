@@ -18,7 +18,7 @@
   const loves = () => L.VISITORS.filter(v => v.love);
   const heartsOf = v => S.keeps[v.id] || 0;
   const maxOf = () => BOND.max, needsOf = () => BOND.needs;
-  /* the seven nights: S.loop is the night number, 1 (Saturday) to 7 (Friday the 13th) */
+  /* the month: S.loop is the night number, 1 (Saturday the 16th) to 28 (Friday the 13th) */
   const LAST = L.DAYS.length;
   const dayOf = n => L.DAYS[clamp(n, 1, LAST) - 1];
   const isLastNight = () => S.loop >= LAST;
@@ -38,6 +38,13 @@
   const festival = () => (S && byId(L.FESTIVALS, S.fest)) || festNow();
   const festTonight = () => S.loop === L.FESTIVAL_NIGHT && !S.night.fested;
   /* what a festival can lead to, by her hearts: a kiss at 4♥, slipping away together at 5♥ */
+  /* festival scenes are written for anyone: {who} is her name, and {she} {her} {hers} {herself} {s} {es} {is} {was} {has} {does} follow her pronouns */
+  function festFill(t, v) {
+    const p = P(v), they = !!v.they, cap = w => w[0].toUpperCase() + w.slice(1);
+    const m = { who: v.name, she: p.she, She: p.She, her: p.her, hers: p.hers, Hers: cap(p.hers), herself: they ? 'themself' : 'herself',
+      s: they ? '' : 's', es: they ? '' : 'es', is: they ? 'are' : 'is', was: they ? 'were' : 'was', has: they ? 'have' : 'has', does: they ? 'do' : 'does' };
+    return String(t || '').replace(/\{(\w+)\}/g, (x, k) => (k in m ? m[k] : x));
+  }
   const festOptions = v => [heartsOf(v) >= 4 && 'kiss', heartsOf(v) >= 5 && 'sneak'].filter(Boolean);
   const endingOf = id => (id === L.TOWN_ENDING.id ? L.TOWN_ENDING : id === L.STONE_ENDING.id ? L.STONE_ENDING : vis(id).ending);
   const endingTotal = () => loves().filter(v => v.ending).length + 1;
@@ -95,9 +102,8 @@
     const map = { name: esc(me.name || 'hon'), day: dayOf(S ? S.loop : 1).name };
     return String(text || '').replace(/\{(\w+)\}/g, (m, k) => (k in map ? map[k] : m));
   }
-  /* a paragraph that is just {fade} is where a scene cuts to black */
-  const FADE = '<div class="fade-black" aria-hidden="true"><span>❦</span></div><p class="sr-only">The scene fades to black.</p>';
-  const paras = text => String(text || '').split(/\n\n+/).map(p => p.trim() === '{fade}' ? FADE : `<p>${fill(p)}</p>`).join('');
+  /* a paragraph that is just {fade} (old scenes) is dropped: scenes stay in the room now */
+  const paras = text => String(text || '').split(/\n\n+/).filter(p => p.trim() !== '{fade}').map(p => `<p>${fill(p)}</p>`).join('');
 
   /* ---------- custom emoji: an emoji in any text becomes art/emoji/<name>.png once that file exists ----------
      Same idea as Kiss Me, Killer's UI icons, but each one is optional: at startup we check which files are
@@ -138,11 +144,22 @@
     if (toasts.includes(msg) || toasts.length >= 3) return; // one burst of news shouldn't keep popping for a minute
     toasts.push(msg); if (toasts.length === 1) showToast();
   }
+  let toastTimer = 0;
   function showToast() {
     if (!toasts.length) return;
-    $toast.innerHTML = iconize('<span>' + toasts[0] + '</span>'); $toast.classList.add('show');
-    setTimeout(() => { $toast.classList.remove('show'); setTimeout(() => { toasts.shift(); showToast(); }, 300); }, 2600);
+    $toast.innerHTML = iconize('<span>' + toasts[0] + '</span>') + '<i class="toast-x" aria-hidden="true">✕</i>'; $toast.classList.add('show');
+    const words = toasts[0].replace(/<[^>]+>/g, '').split(/\s+/).length;
+    toastTimer = setTimeout(hideToast, clamp(3500 + words * 300, 4500, 8000)); // long enough to read, at a relaxed pace
   }
+  function hideToast() {
+    clearTimeout(toastTimer);
+    if (!$toast.classList.contains('show')) return;
+    $toast.classList.remove('show'); setTimeout(() => { toasts.shift(); showToast(); }, 300);
+  }
+  $toast.addEventListener('click', hideToast);
+  let toastY = null;
+  $toast.addEventListener('touchstart', e => { toastY = e.touches[0].clientY; }, { passive: true });
+  $toast.addEventListener('touchend', e => { if (toastY != null && e.changedTouches[0].clientY - toastY < -15) hideToast(); toastY = null; }, { passive: true });
 
   /* ---------- a new run, and a new night ---------- */
   function freshNight() { return { with: null, served: {}, asked: {}, logs: {}, learned: [], warmed: {} }; }
@@ -152,7 +169,7 @@
     save();
   }
   function startNight() {
-    S.idx = 0; S.scene = null; cardAt = null;
+    S.idx = 0; S.scene = null; cardAt = null; S.night.steps0 = stepsDone();
     enterHour();
   }
   /* a new hour: with one regular in, you sit with her; with more, you choose */
@@ -238,6 +255,52 @@
     if (!has('rule:clock13')) return `Dot loves to talk. Serve her something and listen.`;
     if (!has('proven:clock13')) return `Dot swears the clock never strikes thirteen. Stay until midnight and count.`;
     return `You heard the clock strike thirteen. Somebody in at 6 PM might know who looks after it: Dot, or Ruthie.`;
+  }
+
+  /* ---------- breaking the curse: the steps, and the clues around town ----------
+     Winning is breaking the curse: six steps, the last one being a sunrise. The town clues are extra: each one
+     brings someone to the clock tower on the big night. */
+  function curseSteps() {
+    const won = S.screen === 'ending' && S.ending && S.ending.id !== L.STONE_ENDING.id;
+    return [
+      { done: has('proven:clock13'), title: 'The thirteenth bell', got: 'You counted. The town clock struck thirteen, and somebody screamed.' },
+      { done: has('fact:agathaClock'), title: 'Who keeps the clock', got: L.FACTS.agathaClock },
+      { done: has('fact:agathaNervous') || has('fact:kayLock'), title: `Agatha's secret`, got: has('fact:agathaNervous') ? L.FACTS.agathaNervous : L.FACTS.kayLock },
+      { done: has('fact:agathaSpell'), title: 'The back room', got: L.FACTS.agathaSpell },
+      { done: has('fact:blessing'), title: 'The key to the clock', got: `Agatha told you everything. Set the clock to strike twelve, and somebody can stay with Bea until dawn.` },
+      { done: won, title: 'Sunrise', got: 'The clock struck twelve, and Bea saw the sun come up.' },
+    ];
+  }
+  const stepsDone = () => curseSteps().filter(x => x.done).length;
+  function townClues() {
+    return L.FINALE.pieces.map(([f]) => {
+      const who = L.VISITORS.find(v => factsFrom(v).includes(f));
+      return { f, got: has('fact:' + f), who };
+    });
+  }
+  const readyLoves = () => loves().filter(v => S.met[v.id] && v.ending && !notReady(v));
+  /* full: every step and clue (the Rules journal); otherwise the bar and what to do next (midnight) */
+  function casePanel(full) {
+    const steps = curseSteps(), n = steps.filter(x => x.done).length, at = steps.findIndex(x => !x.done);
+    const clues = townClues(), got = clues.filter(c => c.got).length, fresh = !full && S.night.steps0 != null && n > S.night.steps0;
+    const bar = `<div class="case-bar" role="img" aria-label="${n} of ${steps.length} steps done">${steps.map((x, k) => `<i class="${x.done ? 'on' : k === at ? 'next' : ''}"></i>`).join('')}</div>`;
+    const step = (x, k) => x.done ? `<li class="done"><b>✓ ${x.title}</b><span>${x.got}</span></li>`
+      : k === at ? `<li class="next"><b>➜ ${x.title}</b><span>${hunch()}</span></li>`
+      : `<li class="locked"><b>🔒 ???</b></li>`;
+    const ready = readyLoves();
+    return `<div class="case${fresh ? ' fresh' : ''}">
+      <div class="case-top"><small>Breaking the curse</small><b>${n === steps.length ? 'Broken!' : `Step ${n + 1} of ${steps.length}`}</b></div>
+      ${bar}
+      ${fresh ? `<p class="case-new">✦ New step: <b>${steps[n - 1].title}</b></p>` : ''}
+      ${full ? `<ol class="case-steps">${steps.map(step).join('')}</ol>` : at >= 0 ? `<p class="case-next"><small>Next</small>${hunch()}</p>` : ''}
+      <div class="case-clues"><div class="case-top"><small>Clues around town</small><b>${got} / ${clues.length}</b></div>
+        <div class="case-bar thin">${clues.map(c => `<i class="${c.got ? 'on' : ''}"></i>`).join('')}</div>
+        <p class="muted small">Not needed to win, but each one brings someone to the clock tower on the big night.</p>
+        ${full ? (() => { const known = clues.filter(c => !c.got && c.who && S.met[c.who.id]), hidden = clues.filter(c => !c.got).length - known.length;
+          return `<ul class="clue-list">${clues.filter(c => c.got).map(c => `<li class="got">🧠 ${L.FACTS[c.f]}</li>`).join('')}${known.map(c => `<li>🔒 Something ${c.who.name} knows. Keep asking.</li>`).join('')}${hidden ? `<li>🔒 ${hidden} more, from people you haven't met yet.</li>` : ''}</ul>`; })() : ''}
+      </div>
+      ${full && has('fact:blessing') ? `<p class="case-ready"><small>Ready to watch the sunrise with you</small>${ready.length ? ready.map(v => v.name).join(', ') + ', or the whole town.' : `The whole town. For a sweetheart, win ${BOND.needs}♥ and have your moment together.`}</p>` : ''}
+    </div>`;
   }
 
   /* ---------- the counter ---------- */
@@ -395,7 +458,7 @@
       S.memories = S.memories || {}; const mem = (S.memories[v.id] = S.memories[v.id] || []);
       if (!mem.includes(f.name)) mem.push(f.name);
       keep('fests', f.id + ':' + v.id, true);
-      const who = t => t.replace(/\{who\}/g, v.name);
+      const who = t => festFill(t, v);
       sceneThen({ title: f.name, text: [who(f.text), (L.FEST_LINES || {})[v.id], who(f.close)].filter(Boolean).join('\n\n') }, apply(['love+1'], v.id), f.id);
       S.scene.fest = v.id;
       N.haptic('medium'); save(); render();
@@ -405,7 +468,7 @@
       const f = festival(), v = S.scene && S.scene.fest && vis(S.scene.fest), kind = el.dataset.kind;
       if (!v || S.scene.festDone || !festOptions(v).includes(kind)) return;
       S.scene.festDone = kind;
-      S.scene.html += `<div class="you-did">${kind === 'kiss' ? '💋 You kiss' : '🌙 You sneak off with'} ${v.name}.</div>` + paras(f[kind].replace(/\{who\}/g, v.name));
+      S.scene.html += `<div class="you-did">${kind === 'kiss' ? '💋 You kiss' : '🌙 You sneak off with'} ${v.name}.</div>` + paras(festFill(f[kind], v));
       const mem = S.memories[v.id], note = kind === 'kiss' ? `A kiss at ${f.name}` : `Snuck off from ${f.name}`;
       if (!mem.includes(note)) mem.push(note);
       keep('fests', f.id + ':' + kind, true);
@@ -469,7 +532,7 @@
   function hud(time) {
     const n = unseenRules();
     return `<header class="hud">
-      <button class="when${isLastNight() ? ' last' : ''}${S.screen === 'me' ? ' on' : ''}" data-act="me" aria-label="${dayOf(S.loop).name}. Your week"><small>${dayOf(S.loop).short}</small><b>${dayOf(S.loop).date}</b></button>
+      <button class="when${isLastNight() ? ' last' : ''}${S.screen === 'me' ? ' on' : ''}" data-act="me" aria-label="${dayOf(S.loop).name}. Your calendar"><small>${dayOf(S.loop).short}</small><b>${dayOf(S.loop).date}</b></button>
       <div class="clock">${time}</div>
       <button class="music-btn" data-act="music">${musicIcon()}</button>
       <button class="rules-btn${S.screen === 'rules' ? ' on' : ''}" data-act="rules" ${n ? `aria-label="Rules, ${n} new"` : ''}>📜<span>Rules</span>${n && S.screen !== 'rules' ? `<em class="badge" aria-hidden="true">${n}</em>` : ''}</button>
@@ -553,7 +616,7 @@
       return `<div class="bk-fest${who.length ? ' got' : ''}">
         <span class="bk-f-icon">${who.length ? f.icon : '🔒'}</span>
         <div><b>${f.name}</b><small>${when}${on ? ' · <em>on now</em>' : ''}</small>
-        <p>${who.length ? `You went with ${who.map(v => v.name).join(', ')}.${kiss ? ' 💋' : ''}${sneak ? ' 🌙' : ''}` : on ? 'On this season. Take someone on Thursday.' : `Comes round in ${when}. Play then to find it.`}</p></div>
+        <p>${who.length ? `You went with ${who.map(v => v.name).join(', ')}.${kiss ? ' 💋' : ''}${sneak ? ' 🌙' : ''}` : on ? `On this season. Take someone on ${dayOf(L.FESTIVAL_NIGHT).name}.` : `Comes round in ${when}. Play then to find it.`}</p></div>
       </div>`;
     };
     return `<section class="page book">
@@ -576,19 +639,19 @@
   }
 
   /* ---------- you: your name tag, the week on a calendar, and a diary of each night ---------- */
-  const FULL_MOON = 5; // Wednesday: Tess comes in as a wolf
+  const FULL_MOON = L.FULL_MOON; // Tess comes in as a wolf
   const diaryDay = () => { S.diary = S.diary || {}; return (S.diary[S.loop] = S.diary[S.loop] || { sat: [], brk: null }); };
   function mePage() {
     const p = S.player || player, f = festival(), left = LAST - S.loop + 1;
-    const month = new Date().toLocaleString('en-US', { month: 'long' });
+    const now = new Date(), mName = (k, o) => new Date(now.getFullYear(), now.getMonth() + k, 1).toLocaleString('en-US', { month: o || 'long' });
     const marks = i => [i === FULL_MOON && ['🌕', 'Full moon'], i === L.FESTIVAL_NIGHT && [f.icon, f.name], i === LAST && ['💀', 'The curse comes due at midnight']].filter(Boolean);
     const cells = L.DAYS.map((d, k) => {
       const i = k + 1, cls = [i < S.loop && 'past', i === S.loop && 'today', i === LAST && 'doom'].filter(Boolean).join(' ');
-      return `<li class="${cls}" aria-label="${d.name}${i < S.loop ? ', done' : i === S.loop ? ', tonight' : ''}"><small>${d.short}</small><b>${d.date}</b><span class="cal-mark">${marks(i).map(m => m[0]).join('')}</span></li>`;
+      return `<li class="${cls}${d.m && d.date === 1 ? ' new-month' : ''}" aria-label="${d.name}${i < S.loop ? ', done' : i === S.loop ? ', tonight' : ''}"><small>${d.m && d.date === 1 ? mName(1, 'short') : d.short}</small><b>${d.date}</b><span class="cal-mark">${marks(i).map(m => m[0]).join('')}</span></li>`;
     }).join('');
     const ahead = L.DAYS.map((d, k) => [k + 1, d]).filter(([i]) => i >= S.loop && marks(i).length)
       .map(([i, d]) => marks(i).map(([ic, t]) => `<li>${ic} <b>${d.short} ${d.date}${i === S.loop ? ' (tonight)' : ''}:</b> ${t}</li>`).join('')).join('');
-    const diary = Object.keys(S.diary || {}).map(Number).filter(i => i <= S.loop).sort((a, b) => a - b).map(i => {
+    const diary = Object.keys(S.diary || {}).map(Number).filter(i => i <= S.loop).sort((a, b) => b - a).map(i => {
       const day = S.diary[i], d = dayOf(i), brk = day.brk, bw = brk && brk.who && vis(brk.who);
       const where = !brk ? (i === S.loop ? 'Your break is still ahead.' : 'No break.')
         : brk.place === f.id ? `${f.name}${bw ? `, with ${bw.name}` : ''}`
@@ -608,12 +671,12 @@
         </div>
       </div>
       <div class="calendar">
-        <div class="cal-top"><span class="ring"></span><span class="ring"></span><b>${month}</b><small>${L.TOWN} · ${L.CAFE}</small></div>
+        <div class="cal-top"><span class="ring"></span><span class="ring"></span><b>${mName(0)} · ${mName(1)}</b><small>${L.TOWN} · ${L.CAFE}</small></div>
         <ol class="cal-days">${cells}</ol>
         <div class="cal-left${isLastNight() ? ' last' : ''}">${isLastNight() ? `<b>Last night</b><span>The curse comes due at midnight.</span>` : `<b>${left}</b><span>nights left, counting tonight.<br>The curse comes due at midnight on Friday the 13th.</span>`}</div>
         ${ahead ? `<ul class="cal-ahead">${ahead}</ul>` : ''}
       </div>
-      <h3>Your week so far</h3>
+      <h3>Your month so far</h3>
       <ul class="diary">${diary || '<li><p class="muted">Nothing yet. Go sit with someone.</p></li>'}</ul>
       <h3>Your notes</h3>
       <ul class="me-stats">
@@ -655,7 +718,7 @@
     const ended = love && v.ending && loadEndings()[v.id];
     const About = p.She === 'They' ? 'them' : 'her';
     const lock = !next ? '' : love ? `Win ${p.her} to ${next[0]}♥ to learn more.` : `Sit with ${p.her} again to learn more.`;
-    const nights = visits ? `You've sat with ${p.her} ${visits === 1 ? 'one night' : visits + ' nights'} this week.` : `You haven't sat with ${p.her} yet.`;
+    const nights = visits ? `You've sat with ${p.her} ${visits === 1 ? 'one night' : visits + ' nights'} this month.` : `You haven't sat with ${p.her} yet.`;
     return `<section class="page profile" style="--c:${v.color}">
       <div class="profile-head">
         ${portrait(v, 'lg', face)}
@@ -672,7 +735,7 @@
       ${facts.length || rules.length ? `<h3>What ${p.she} ${p.has === 'have' ? 'have' : 'has'} told you</h3>
       <ul class="learned">${rules.map(id => `<li class="${S.rules[id].proven ? 'stamped ' + L.RULES[id].truth : ''}">📜 ${L.RULES[id].text}${S.rules[id].proven ? ` <b>${stampWord(id)}</b>` : ''}</li>`).join('')}${facts.map(f => `<li>🧠 ${L.FACTS[f]}</li>`).join('')}</ul>` : ''}
       ${moments.length || talks.length || ended ? `<h3>Your time together</h3>
-      <ul class="prof-time">${ended ? `<li class="sun">🌅 In another week, you watched the sunrise together: <em>${v.ending.title}</em></li>` : ''}${moments.map(t => `<li>✦ Your break together: <b>${t}</b></li>`).join('')}${talks.map(t => `<li>💬 ${t}</li>`).join('')}</ul>` : ''}
+      <ul class="prof-time">${ended ? `<li class="sun">🌅 In another month, you watched the sunrise together: <em>${v.ending.title}</em></li>` : ''}${moments.map(t => `<li>✦ Your break together: <b>${t}</b></li>`).join('')}${talks.map(t => `<li>💬 ${t}</li>`).join('')}</ul>` : ''}
       <button class="btn" data-act="profileBack">← Back</button>
     </section>`;
   }
@@ -689,7 +752,7 @@
           <p class="kicker">✦ Reader beware ✦</p>
           <h1>Cursed &amp;<br><span>Caffeinated</span></h1>
           <p class="sub">A Sapphic Monster Dating Sim</p>
-          <p class="tag">A café full of monsters.<br>Seven nights to break a curse.</p>
+          <p class="tag">A café full of monsters.<br>Four weeks to break a curse.</p>
           <div class="stack">
             ${live ? `<button class="btn primary" data-act="continue">Continue · ${dayOf(saved.loop).name}</button>` : ''}
             <button class="btn ${live ? '' : 'primary'}" data-act="newRun">${live ? 'Start over' : 'Open the café'}</button>
@@ -716,7 +779,7 @@
         <p class="muted small tag-note">The regulars will read it.</p>
         <h3 class="you-h">Your look</h3>
         <div class="look-grid">${L.LOOKS.map(k => `<button class="look ${player.look === k.id ? 'on' : ''}" data-act="myLook" data-id="${k.id}" aria-label="Look ${k.id.slice(1)}">${me(k)}</button>`).join('')}</div>
-        <div class="warning-label"><b>⚠ Warning</b>May cause monster crushes. Suggestive scenes fade to black.</div>
+        <div class="warning-label"><b>⚠ Warning</b>May cause monster crushes. Contains steamy scenes between consenting adults.</div>
         <button class="btn primary" data-act="begin" id="clock-in" ${canClockIn() ? '' : 'disabled'}>Clock in</button>
       </section>`;
     } else if (menuScreen === 'howto') {
@@ -868,7 +931,7 @@
           <p class="resets">${left === 1 ? 'Tomorrow is Friday the 13th. Last chance.' : `${left} nights until Friday the 13th.`}</p>
         </div>
         ${S.loop === L.FESTIVAL_NIGHT - 1 ? `<div class="fest-poster"><small>${festival().icon} Posted on every lamppost</small>${festival().announce} Take someone on your break.</div>` : ''}
-        <div class="hunch"><small>A hunch</small>${hunch()}</div>
+        ${casePanel(false)}
         <button class="btn primary" data-act="nextNight">6 PM · ${next.name} →</button>
       </section>`;
     }
@@ -879,7 +942,8 @@
       h = hud(timeOf(S.back)) + `<section class="page rules">
         <p class="kicker">Kept behind the register</p>
         <h2>Rules for Fogbottom</h2>
-        <div class="hunch"><small>A hunch</small>${hunch()}</div>
+        ${casePanel(true)}
+        <h3>The rules</h3>
         <div class="rule-list">${ids.map(id => {
           const r = S.rules[id], R = L.RULES[id], by = r.by && vis(r.by);
           return `<div class="rule-card${r.proven ? ' proven ' + R.truth : ''}">
@@ -913,13 +977,14 @@
       const her = S.ending.id === L.TOWN_ENDING.id || stone ? null : vis(S.ending.id);
       h = `<section class="page ending ${S.ending.id}">
         ${stone ? `<h2 class="thirteen${striking ? ' strike' : ''}">XIII</h2>` : `<div class="pair">${me(null, 'sm')}<span class="pair-h">♥</span>${her ? portrait(her, 'sm', 'blush') : '<div class="portrait sm" style="--c:#ffd23a"><span class="sigil">🌅</span></div>'}</div>`}
+        ${stone ? `<div class="verdict lost"><b>The curse wasn't broken</b><span>${stepsDone() >= curseSteps().length - 1 ? `You had Agatha's key, but nobody set the clock in time. Next time, use it on your break before the 13th.` : `You got ${stepsDone()} of ${curseSteps().length - 1} steps of the way before midnight on the 13th. Your Rules journal shows the next one.`}</span></div>`
+          : `<div class="verdict won"><b>✦ You broke the curse ✦</b><span>Bea saw the sunrise. It took you ${S.loop} ${S.loop === 1 ? 'night' : 'nights'}, and you found ${townClues().filter(c => c.got).length} of ${townClues().length} clues around town.</span></div>`}
         <p class="kicker">✦ ${e.kicker} ✦</p>
         <h2>${e.title}</h2>
         <div class="story">${paras(e.text)}</div>
-        <div class="fade-black" aria-hidden="true"><span>❦</span></div>
         <div class="afterglow"><small>Afterwards</small>${fill(e.after)}</div>
-        <p class="endings-found">${stone ? '' : `${S.ending.fresh ? 'New ending! ' : ''}It took you ${S.loop} ${S.loop === 1 ? 'night' : 'nights'}. `}Endings found: <b>${found} / ${endingTotal()}</b></p>
-        <button class="btn primary" data-act="again">${stone ? 'Start the week again' : 'Live the week again'}</button>
+        <p class="endings-found">${stone || !S.ending.fresh ? '' : 'New ending! '}Endings found: <b>${found} / ${endingTotal()}</b></p>
+        <button class="btn primary" data-act="again">${stone ? 'Start the month again' : 'Live the month again'}</button>
         <button class="btn ghost" data-act="title">Title screen</button>
         ${shelf('Loved the monsters? Read the books')}
       </section>`;
