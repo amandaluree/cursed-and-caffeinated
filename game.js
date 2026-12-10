@@ -240,6 +240,7 @@
     if (k === 'proven') return !!(S.rules[x] && S.rules[x].proven);
     if (k === 'fact') return !!S.facts[x];
     if (k === 'known') return !!S.known[x];
+    if (k === 'asked') return !!S.asked[x.replace('.', ':')]; // asked:tala.care = you asked Tala that question
     return false;
   }
   const ruleCount = () => Object.keys(S.rules).length;
@@ -302,14 +303,16 @@
      brings someone to the clock tower on the big night. */
   function curseSteps() {
     const won = S.screen === 'ending' && S.ending && S.ending.id !== L.STONE_ENDING.id;
-    return [
+    const steps = [
       { done: has('proven:clock13'), title: 'The thirteenth bell', got: 'You counted. The town clock struck thirteen, and somebody screamed.' },
       { done: has('fact:agathaClock'), title: 'Who keeps the clock', got: L.FACTS.agathaClock },
-      { done: has('fact:agathaNervous') || has('fact:kayLock'), title: `Agatha's secret`, got: has('fact:agathaNervous') ? L.FACTS.agathaNervous : L.FACTS.kayLock },
+      { done: has('fact:agathaNervous') || has('fact:kayLock'), title: `Agatha's secret`, got: has('fact:agathaNervous') ? L.FACTS.agathaNervous : has('fact:kayLock') ? L.FACTS.kayLock : '', skip: `Agatha had something to hide. You found it.` },
       { done: has('fact:agathaSpell'), title: 'The back room', got: L.FACTS.agathaSpell },
       { done: has('fact:blessing'), title: 'The key to the clock', got: `Agatha told you everything. Set the clock to strike twelve, and somebody can stay with Bea until dawn.` },
       { done: won, title: 'Sunrise', got: 'The clock struck twelve, and Bea saw the sun come up.' },
     ];
+    for (let k = steps.length - 2; k >= 0; k--) if (!steps[k].done && steps[k + 1].done) Object.assign(steps[k], { done: true, got: steps[k].skip || steps[k].got });
+    return steps;
   }
   const stepsDone = () => curseSteps().filter(x => x.done).length;
   function townClues() {
@@ -355,7 +358,7 @@
       const notes = apply(v.give, v.id);
       /* some people have a line for one particular night (greet.night5, say), once you've met them */
       const tonight = !firstMeet && (v.greet['night' + S.loop] || (stormNight() && v.greet.storm));
-      addCard(v.id, paras(firstMeet ? v.greet.first : isUpset(v) ? L.UPSET_LINES[v.id].greet : (tonight || (S.seen[v.id] && v.greet.together) || v.greet.again || v.greet.first)) + notes);
+      addCard(v.id, paras(firstMeet ? v.greet.first : isUpset(v) ? L.UPSET_LINES[v.id].greet : (tonight || (S.seen[v.id] && v.greet.together) || (S.known[v.id] && v.greet.known) || v.greet.again || v.greet.first)) + notes);
     }
   }
   const asksFor = v => v.asks.filter(a => (a.again || !S.asked[v.id + ':' + a.id]) && (a.need || []).every(has));
@@ -420,7 +423,21 @@
   /* "after" scenes are for once you've had your moment together */
   const breakScene = v => v.break.filter(b => b.at <= heartsOf(v) && (!b.after || S.seen[v.id]) && (b.need || []).every(has)).sort((a, b) => b.at - a.at)[0];
   /* can she watch the sunrise with you? returns why not, or '' */
+  /* her moment (4♥) is due but waits on something you haven't done yet: a hint, or '' */
+  function momentWait(v) {
+    const m = (v.break || []).find(b => b.beat);
+    if (!m || S.seen[v.id] || heartsOf(v) < m.at) return '';
+    const miss = (m.need || []).filter(x => !has(x)), p = P(v);
+    if (!miss.length) return '';
+    const rule = miss.find(x => x.startsWith('rule:'));
+    if (rule) {
+      const w = L.VISITORS.find(o => o.id !== v.id && JSON.stringify([o.loved, o.asks, o.other]).includes('"' + rule + '"'));
+      return `There's a rumor about ${p.her} you haven't heard yet${w && S.met[w.id] ? `. ${w.name} might know it` : ''}.`;
+    }
+    return `${p.She} ${p.has} something to tell you first. Ask ${p.her} more questions at the counter.`;
+  }
   function notReady(v) {
+    if (!S.seen[v.id] && momentWait(v)) return momentWait(v);
     if (!S.seen[v.id]) return `You haven't had your moment with ${P(v).her} yet. Spend a break at ${v.place.name} once ${P(v).she} ${P(v).has} 4♥.`;
     const n = heartsOf(v), need = needsOf(v);
     const p = P(v);
@@ -497,7 +514,8 @@
         S.memories = S.memories || {}; const mem = (S.memories[v.id] = S.memories[v.id] || []);
         if (!mem.includes(b.title)) mem.push(b.title);
         keep('scenes', v.id + ':' + b.at, true);
-        sceneThen(b, apply(b.give, v.id), id);
+        const wait = momentWait(v);
+        sceneThen(b, apply(b.give, v.id) + (wait ? `<p class="muted small">💭 ${wait}</p>` : ''), id);
       }
       N.haptic('medium'); save(); render();
     },
