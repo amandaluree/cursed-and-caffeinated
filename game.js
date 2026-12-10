@@ -949,7 +949,7 @@
         <p class="muted small tag-note">The regulars will read it.</p>
         <h3 class="you-h">Your look</h3>
         <div class="look-grid">${L.LOOKS.map(k => `<button class="look ${player.look === k.id ? 'on' : ''}" data-act="myLook" data-id="${k.id}" aria-label="Look ${k.id.slice(1)}">${me(k)}</button>`).join('')}</div>
-        <div class="warning-label"><b>⚠ Warning</b>May cause monster crushes. Contains steamy scenes between consenting adults.</div>
+        <div class="warning-label"><b>⚠ Warning · 18+</b>For grown-ups only. May cause monster crushes. Contains steamy scenes between consenting adults.</div>
         <div class="spice-pick" role="group" aria-label="Love scenes"><small>Love scenes</small>
           <div class="tag-choices">${[['steamy', 'Steamy', 'In full'], ['tasteful', 'Tasteful', 'Skip to afterwards']].map(([g, n, sub]) => `<button class="choice ${(tasteful() ? 'tasteful' : 'steamy') === g ? 'on' : ''}" data-act="spice" data-g="${g}" aria-pressed="${(tasteful() ? 'tasteful' : 'steamy') === g}"><b>${n}</b><small>${sub}</small></button>`).join('')}</div>
           <p class="muted small">You can change this any time in Settings.</p>

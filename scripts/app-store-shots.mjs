@@ -26,7 +26,7 @@ await cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-mo
 await cdp('Page.enable');
 const load = async () => { await cdp('Page.navigate', { url: 'http://127.0.0.1:5174/' }); await sleep(2500); };
 await load();
-await js(`localStorage.clear(); localStorage.setItem('lc-player-v1', JSON.stringify({pr:'f',name:'Sam',own:'',look:'p1'})); 1`);
+await js(`localStorage.clear(); localStorage.setItem('lc-player-v1', JSON.stringify({pr:'f',name:'Sam',own:'',look:'p1'})); localStorage.setItem('lc-quick-v1','on'); 1`);
 await load();
 const HIDE = `(()=>{const s=document.createElement('style');s.textContent='#toast,.toast{display:none!important}';document.head.appendChild(s);return 1})()`;
 await js(HIDE);
@@ -51,7 +51,7 @@ await js(`click('begin');1`); await sleep(300);
 await js(`for(let i=0;i<20&&LCDebug.state().screen==='prologue';i++) click('nextPage'); LCDebug.state().screen`);
 // a week in progress: Monday, people met, some hearts
 await js(`(()=>{const S=LCDebug.state();
-  S.loop=3; Object.assign(S.met,{pip:1,ruthie:1,bea:1,mabel:1,tala:1,gia:1,kay:1,nova:1,lolly:1,amira:1,isla:1,tess:1,jo:1,dot:1,agatha:1,marigold:1});
+  S.loop=9; S.sugar=23; Object.assign(S.met,{pip:1,ruthie:1,bea:1,mabel:1,tala:1,gia:1,kay:1,nova:1,lolly:1,amira:1,isla:1,tess:1,jo:1,dot:1,agatha:1,marigold:1});
   Object.assign(S.keeps,{pip:2,bea:3,nova:2,gia:1,isla:2,tess:1,jo:2,mabel:1,kay:1,lolly:1,amira:1,tala:1,ruthie:1});
   Object.assign(S.known,{bea:1,pip:1,nova:1});
   S.idx=1; S.night.with=null; S.screen='choose'; R(); return 1})()`);
