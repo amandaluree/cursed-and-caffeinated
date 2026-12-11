@@ -760,7 +760,9 @@
   function portrait(v, cls = '', face = '') {
     const base = `art/regulars/${v.id}.jpg`, src = face ? `art/regulars/${v.id}-${face}.jpg` : base;
     const onerr = face ? `if(!this.dataset.f){this.dataset.f=1;this.src='${base}'}else this.remove()` : 'this.remove()';
-    return `<div class="portrait ${cls}" style="--c:${v.color}"><span class="sigil">${v.sigil}</span><img src="${src}" alt="" onerror="${onerr}"></div>`;
+    /* in Hollis's month the town forgets them, and so does their picture */
+    const F = S && thisCase().fades, fading = F && F.who === v.id && S.loop >= F.from ? ' fading' : '';
+    return `<div class="portrait ${cls}${fading}" style="--c:${v.color}"><span class="sigil">${v.sigil}</span><img src="${src}" alt="" onerror="${onerr}"></div>`;
   }
   /* at the counter she smiles once you've served her favourite or warmed her up tonight */
   const faceAt = v => { const f = (S.night.face || {})[v.id]; return f != null ? f : (S.night.warmed || {})[v.id] || S.night.served[v.id] === v.fav ? 'smile' : ''; };

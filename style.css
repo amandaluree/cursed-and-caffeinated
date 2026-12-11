@@ -686,3 +686,4 @@ body.storm::after { content: ''; position: fixed; inset: 0; pointer-events: none
 .fin-picked { display: flex; align-items: center; gap: 10px; margin: 14px 0 4px; }
 .fin-picked .btn { margin: 0 0 0 auto; width: auto; padding: 6px 12px; }
 .fin-once { color: var(--muted); font-size: 15px; font-style: italic; text-align: center; margin: 8px 0 0; }
+.portrait.fading img, .portrait.fading .sigil { opacity: .35; filter: grayscale(.7) blur(.4px); transition: opacity 2s; }
