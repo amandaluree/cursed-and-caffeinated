@@ -68,7 +68,9 @@
     const p = P(v), they = !!v.they, cap = w => w[0].toUpperCase() + w.slice(1);
     const m = { who: v.name, she: p.she, She: p.She, her: p.her, hers: p.hers, Hers: cap(p.hers), herself: they ? 'themself' : 'herself',
       s: they ? '' : 's', es: they ? '' : 'es', is: they ? 'are' : 'is', was: they ? 'were' : 'was', has: they ? 'have' : 'has', does: they ? 'do' : 'does' };
-    return String(t || '').replace(/\{(\w+)\}/g, (x, k) => (k in m ? m[k] : x));
+    let s = String(t || '');
+    for (const [a, b] of (L.SHARED_SWAPS || {})[v.id] || []) s = s.split(a).join(b); // lines that don't fit her, swapped for ones that do
+    return s.replace(/\{(\w+)\}/g, (x, k) => (k in m ? m[k] : x));
   }
   const festOptions = v => [heartsOf(v) >= 4 && 'kiss', heartsOf(v) >= 5 && 'sneak'].filter(Boolean);
   const endingOf = id => (id === L.TOWN_ENDING.id ? L.TOWN_ENDING : id === L.STONE_ENDING.id ? L.STONE_ENDING : vis(id).ending);
