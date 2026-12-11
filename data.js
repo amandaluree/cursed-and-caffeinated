@@ -245,6 +245,7 @@ window.LC = (() => {
     invite: { text: `A vampire can't come in unless you invite her.`, truth: 'true', proof: `Jo stood outside the café for three years until you asked her in.` },
     reaper: { text: `Death never takes a night off.`, truth: 'rumor', proof: `Vivian put in for Friday night off. First time in six hundred years.` },
     dawn: { text: 'A curse breaks if someone stays with her until dawn.', truth: 'true', proof: 'The sun came up. She was still there.' },
+    welcome: { text: 'A vampire can go anywhere she\'s welcome.', truth: 'true', proof: 'The whole town said come in, and Jo walked right through the door.' },
   };
 
   /* ---------- facts: what "What you learned" says when you learn them ---------- */
@@ -880,7 +881,7 @@ She sniffs. "It took me forty years to get the spell right, but he's a weatherva
           text: `"Midnight movies, darling. Every night, since 1926. I bought the theater the year it opened." She sighs happily. "Creature features. Old romances. Whatever my audience needs."\n\nShe taps the counter with one long red nail. "And in ninety-eight years of midnight shows, I have never once let an audience fall asleep. I know exactly what keeps people awake until morning. It's a gift."` },
         { id: 'phone', label: `Ask why she's glaring at her phone`, need: ['known:jo'], give: ['love+1'],
           text: `Jo holds up her phone like it's a dead mouse. "My nephew gave me this. Great-great-great-great nephew. He says I'm to 'text.'"\n\nYou show her how. She sends her nephew a message. It says <em>DEAREST ARMAND, I HOPE THIS FINDS YOU WELL. YOURS, AUNT JOSEPHINE</em>, and it takes her four minutes.\n\nShe watches the little dots of his reply appear and gasps like it's a magic trick. "Oh," she says softly, "I <em>like</em> it." Then she looks at you. "Don't tell anyone I needed help. I have a reputation for being terrifying."` },
-        { id: 'mirror', label: `Ask if it's true vampires don't have reflections`, need: ['known:jo'], give: ['love+1'],
+        { id: 'mirror', label: `Ask if it's true vampires don't have reflections`, need: ['known:jo'], give: ['love+1', 'rule:welcome'],
           text: `"Of course I have a reflection," Jo says. "I simply refuse to look at it under fluorescent lighting."
 
 A beat. "That's a lie, darling. I haven't had one since 1891. But it's a good line."\n\nThen, quieter, turning her glass: "Everyone I knew in 1891 is gone. Every star in every picture I showed, gone. I stopped making friends in about 1965. It hurt too much, losing them." She looks up. "And then the new barista looked up from the register and said, 'Are you coming in?'"\n\nShe smiles, small, without the fangs. "Terribly inconvenient of you."` },
@@ -981,6 +982,17 @@ A beat. "That's a lie, darling. I haven't had one since 1891. But it's a good li
     ask: 'Dawn is coming. Who do you watch it with?',
     notYet: 'Not tonight. Take a normal break.',
     lastNight: 'It\'s Friday the 13th. This is your last chance.',
+    /* before the sunrise: two questions, and one chance to get them right */
+    choose: 'Tonight\'s the Night',
+    intro: 'You have Agatha\'s key in your pocket. Tonight you could end this.\n\nBut a key only sets the clock. Before you climb those stairs you have to be sure: who the curse is on, and what will break it. Get it wrong and there\'s no second try.',
+    who: 'Who is the curse on?',
+    how: 'How do you break it?',
+    once: 'There\'s only one chance at this. Be sure.',
+    picked: 'You\'re sure it\'s',
+    /* the lines about this month's curse that the game shows elsewhere (curse steps, the verdict) */
+    keyStep: 'Agatha told you everything. Set the clock to strike twelve, and somebody can stay with Bea until dawn.',
+    sunStep: 'The clock struck twelve, and Bea saw the sun come up.',
+    won: 'Bea saw the sunrise.',
   };
 
   LC.MIDNIGHT = {
@@ -1248,6 +1260,7 @@ A beat. "That's a lie, darling. I haven't had one since 1891. But it's a good li
 
   /* if Friday's midnight comes and the curse isn't broken */
   LC.STONE_ENDING = { id: 'stone', title: 'Stone Cold Morning', kicker: 'Out of Time',
+    wrong: 'You were sure.\n\nYou set the clock, and you did everything right, for the wrong person. Agatha takes one look at your face and sits down on the tower stairs, and doesn\'t say anything at all.\n\nThe days go by anyway. They always do.',
     text: `Friday the 13th. Midnight.\n\nThe clock strikes thirteen, the last time it ever will. Across town Nova screams, long and silver, and doesn't stop for a long time.\n\nIn the morning there's a new statue on the clock tower ledge: a gargoyle, wings half open, looking out over the town like she's waiting for someone.\n\nDot leaves a chai at the foot of the tower. Agatha doesn't open the shop. And every evening at seven, out of habit, you make a hot cocoa that nobody comes in for.`,
     after: `It doesn't have to end this way. You know a lot more than you did a month ago.` };
 
@@ -1258,6 +1271,150 @@ A beat. "That's a lie, darling. I haven't had one since 1891. But it's a good li
 
   /* ---------- the books: if you loved the monsters, read these. Covers are art/books/book<n>.jpg.
      Every cover links to the author's own website (not a store), so the app never sells anything itself. ---------- */
+  /* ---------- who's cursed: the cases ----------
+     Each month the curse falls on one person. Everything else in this file is written as Bea's case, the first
+     one every player gets. Every other case carries a patch: [path, value] pairs laid over a clean copy of the
+     data when its month starts (see useCase in game.js).
+       path: keys for objects; for lists, an item's id, or the first cell of a [key, text] row (FINALE.pieces,
+             PROFILES); '@4' is the break scene at 4♥; '#1' is a plain index; a last step of '+' adds to a list.
+       value: replaces what's there; null removes it; { swap: [old, new] } changes one piece of a string.
+     At the big night you have to say who it's on (victim) and how it breaks (cure, from LC.CURES). */
+  LC.CURES = [
+    { id: 'dawn', rule: 'dawn', icon: '🌅', label: 'Stay with them until dawn', desc: 'Set the clock to twelve, and keep them company till the sun comes up.' },
+    { id: 'welcome', rule: 'welcome', icon: '📜', label: 'A standing invitation from the whole town', desc: 'Every name in Fogbottom, on one sheet of paper: come in, any time, for good.' },
+  ];
+
+  /* right person, wrong way: Agatha turns the hourglass over one last time */
+  LC.BORROWED_ENDING = { id: 'borrowed', title: 'Borrowed Time', kicker: 'One More Year',
+    text: `You set the clock to twelve. You did what you were sure would break it. At midnight on Friday the 13th, the last grain of sand falls through Agatha's hourglass anyway.\n\nAgatha is there when it does. She turns the hourglass over with both hands, with everything she has left, and the sand starts running again: one thin, slow thread of it.\n\n"One year," she says. "That's all it'll give. That's all I've got."\n\nAt dawn, Bea turns to stone on the ledge, the way she always has. You were right about her. You just weren't right about how.\n\nNext year, you'll be ready.`,
+    after: 'You found the right person. Next time, find the right way. Everyone you talked to knows a little more than they said.' };
+
+  LC.CASES = [
+    { id: 'bea', victim: 'bea', cure: 'dawn', title: 'The Hundred-Year Night' },
+
+    { id: 'jo', victim: 'jo', cure: 'welcome', title: 'No Vacancy', patch: [
+      /* what Fogbottom knows */
+      ['FACTS.agathaClock', 'Agatha Pell winds the clock. She started in 1926, the year the Rialto opened.'],
+      ['FACTS.agathaStory', `Agatha has held off Silas Crane's curse with that hourglass since 1926. She can't say who it's on: say the name, and the sand stops.`],
+      ['FACTS.novaBea', 'Nova can hear whose ending is coming. It sounds like a door, closing for good.'],
+      ['FACTS.hollisCurse', 'Hollis heard the curse spoken in 1926, at a doorway across the square. Only a door that\'s open for good, the whole town\'s, can\'t shut on her.'],
+      ['FACTS.vivianList', `There's one name on Vivian's list for midnight, Friday the 13th. It's blacked out. The address isn't: The Rialto, upstairs.`],
+      ['FACTS.lollySand', `Agatha pours white sand on the Rialto's front steps at night, and sweeps it back up at three.`],
+      ['FACTS.joDoor', `Jo stopped dead in the café doorway, like she'd walked into glass. It's never happened to her before.`],
+      ['FACTS.mabelStep', `Jo stood on the library steps all night and couldn't come in. She's had a card since 1926.`],
+      ['FACTS.giaBay', `Jo carried a hurt kid to the ER and couldn't get through the ambulance doors.`],
+      ['FACTS.joBooth', `Jo is sleeping in the projection booth. Her own apartment won't let her in.`],
+      ['RULES.dawn.text', 'A curse breaks if someone stays with them until dawn.'],
+      ['RULES.scream.proof', 'Nova told you what she hears at midnight: a door, closing for good.'],
+      ['MIDNIGHT.knows', 'You know what Nova hears now: a door, closing for good.'],
+
+      /* Dot */
+      ['VISITORS.dot.asks.bea.text', `"Bea? Sweetest grump in town. Gargoyles turn to stone at sunup, every one of them, so she's never once seen the sun come up. Imagine."\n\nDot leans in. "Old wives say a curse breaks if somebody stays with you till dawn. Bea says that's for curses, and gargoyles aren't cursed, they're just early to bed."`],
+      ['VISITORS.dot.asks.bea.give', ['rule:dawn']],
+      ['VISITORS.dot.asks.clock.text', { swap: ['Same year Bea was cursed, now that I think of it.', 'Same year the Rialto opened, now that I think of it.'] }],
+      ['VISITORS.dot.asks.clock.text', { swap: ['Those two used to be <em>close</em>, hon.', `She hasn't missed one of Jo's midnight shows since, hon. Not one.`] }],
+
+      /* Bea is just a gargoyle this month: stone by day, the way they all are */
+      ['PROFILES.bea.4.#1', `Gargoyles turn to stone at first light, all of them. She hasn't seen a sunrise in a hundred and twenty-seven years. She says she doesn't miss it. She's lying.`],
+      ['GIFTS.postcard.give', { swap: [`"I haven't seen one since 1926,"`, `"I've never seen one,"`] }],
+      ['VISITORS.amira.break.@2.text', { swap: ['Money is very stupid about curses.', 'Money is very stupid about gargoyles.'] }],
+      ['VISITORS.bea.ending.title', 'Tell Me Again'],
+      ['VISITORS.bea.ending.text', `Half the town is on the Rialto steps, signing their names. You're the one on the clock tower ledge, beside her.\n\n"You helped," Bea says. "I saw. From up here I see everything." A pause. "The vampire owes you a drink."\n\n"She doesn't drink coffee."\n\n"She can owe you one anyway."\n\nThe sky goes grey. You feel it in her before you see it: her stone getting heavier, slower, the way it does every dawn. She doesn't let go of your hand. "Tell me," she says, and shuts her eyes.\n\nSo you tell her. The grey, then the blue, then the fog going gold on the lake, then the clock face catching it. You're better at it now. You don't say "sort of" once.\n\nBy the time the sun is all the way up she's stone, wings wrapped around you, her hand still holding yours, and the corner of her chipped mouth turned up. You stay. At dusk she wakes, and you're still there.\n\n"{name}," she says, like she's carving it somewhere.`],
+
+      /* Agatha: she holds it, and she can't say who */
+      ['VISITORS.agatha.asks.dawn.give', ['fact:agathaStory']],
+      ['VISITORS.agatha.asks.dawn.text', `Agatha looks at you for a long moment, and all the bustle goes out of her. She sits down on the stool by the register, which she has never once done.\n\n"Yes," she says. "It's mine. The sand, the book, the clock. All of it."\n\n"In the spring of 1926, a sorcerer called Silas Crane came to Fogbottom. He wanted the whole town in one room, all facing the same way, all listening, so he could cast something big enough to take every soul in the valley. And somebody stood in a doorway and told him no." Her mouth goes thin. "So he cursed them. A hundred years, coming due on Friday the 13th. At midnight."\n\n"I couldn't break it. I was nineteen and not very good yet. But I could hold it. <em>The Held Night</em>: you lay sand where a curse was cast, let it soak a night, and run it through glass, and while the sand runs, the curse waits." She laughs, and it comes out wet. "I've been feeding that hourglass for a hundred years. It won't take any more."\n\n"It lived in my cellar for ninety-nine years. Last fall it got too heavy for the floorboards. Pip brought it over in a crate, Tala carried it into the back, and Kay put a proper door on the room. Nobody asked what it was. That's Fogbottom for you."\n\n"Who is it?" you ask. "Who's it on?"\n\nAgatha opens her mouth, and closes it. "I can't, dear. That's the price of holding a curse: you can never name who it's on. Say it out loud and the sand stops, right then." She takes your hand. "You've met them. You've probably poured them a coffee. Watch who's getting worse."\n\n"And the clock?"\n\n"That thirteenth bell is Crane's. It's how the curse keeps count. I wind that clock every week to keep it quiet, and this month it's stronger than I am. Crane bound it against everyone who was in Fogbottom that spring. It knows my hand." She looks at you. "But it's never met you."`],
+      ['VISITORS.agatha.asks.dawn.now.text', `She presses a tiny brass key into your hand, warm from her vest pocket. "The clock's key. Climb up before midnight and set it to strike twelve. Only twelve. Take away its thirteenth bell and the curse can't finish counting. It'll hold its breath till sunrise."\n\n"And then?"\n\n"And then you'll have to break it. I don't know how, dear. I never found out." She closes your fingers over the key. "Somebody in this town heard Crane say it. Somebody always hears. Find out who it's on, and how it breaks, and do it on your break, before the 13th. Please. I'm so tired."`],
+      ['VISITORS.agatha.asks.key.now.text', `She presses a tiny brass key into your hand, warm from her vest pocket. "The clock's key. Climb up before midnight and set it to strike twelve. Only twelve. Take away its thirteenth bell and the curse can't finish counting. It'll hold its breath till sunrise."\n\n"And then?"\n\n"And then you'll have to break it. I don't know how, dear. I never found out." She closes your fingers over the key. "Somebody in this town heard Crane say it. Somebody always hears. Find out who it's on, and how it breaks, and do it on your break, before the 13th. Please. I'm so tired."`],
+      ['VISITORS.agatha.asks.then', { id: 'then', label: 'Ask who the hourglass is for', need: ['fact:agathaStory'],
+        text: `"I told you, dear. I can't." Agatha turns her cup around in its saucer. "But I'm allowed to tell you about me."\n\n"I was nineteen the night Crane came. I was in the crowd with everyone else, dressed up, right where he wanted us. I'd have walked straight in." She looks out at the square. "Somebody didn't let me. Didn't let any of us."\n\n"I've never once said thank you. Not properly. I thought I'd have the time."` }],
+      ['PROFILES.agatha.3.#1', `She hasn't missed a midnight show at the Rialto since the night it opened, in 1926. She says it's for the pictures.`],
+      ['PROFILES.agatha.4.#1', `Something happened on the Rialto's opening night. She won't say what. Only that somebody stood in a doorway for her, once.`],
+      ['SCENES.shopFind.text', { swap: ['Tucked into the brass fittings is an old photograph, soft and brown with age: two young women on the clock tower steps. One is seven feet of stone in a work jacket, scowling at the camera. The other is small and grinning, in a fishing vest. On the back, in pencil: <em>Bea and me. Spring, 1925.</em>',
+        `Tucked into the brass fittings is a ticket stub, soft and brown with age. <em>THE RIALTO. GRAND OPENING. 1926. ADMIT ONE.</em> It was never torn. On the back, in pencil, in a young woman's handwriting: <em>Didn't go in. Thank God.</em>`] }],
+
+      /* the clues that change */
+      ['VISITORS.lolly.asks.sand.text', `"Strange? Ay, it's Fogbottom." Then she thinks. "Agatha Pell, though. I'm coming home from the boathouse at three in the morning, and there she is, on her knees on the Rialto's front steps with a whisk broom and a bucket, sweeping up sand. White sand. She poured it there herself, an hour before. I saw her."\n\nShe shakes her head. "Who sweeps a theater at three in the morning? Not even Jo."`],
+      ['VISITORS.tala.asks.carry.text', { swap: ['Sandbags off the lake beach, the white sand by the willow. Fine. Easy.', 'Sandbags from Marigold\'s, fine white sand, over to the Rialto at two in the morning. Fine. Easy.'] }],
+      ['VISITORS.isla.asks.vest.text', { swap: ['Fine white sand, the kind from the beach by the old willow.', 'Fine white sand, with grit in it, like it\'s been lying on a doorstep.'] }],
+      ['VISITORS.nova.asks.scream.text', `Nova goes quiet. The lights flicker.\n\n"I don't get names," she says at last. "Banshees just hear the ending. This one sounds like…" She shuts her eyes. "A door. Somebody outside it, knocking, for a long time. Then it shuts, and it never opens again."\n\nShe stares into her drink. "Midnight on the 13th. I've been screaming it for a month. You try that and stay charming."`],
+      ['VISITORS.hollis.asks.curse.text', `"Shadows hear everything. That's mostly what we do." Their eyes drift toward the front windows, across the square.\n\n"I heard it the night it happened. 1926. A man was shouting at somebody in a doorway over there, and they wouldn't let him in. So he said all of it out loud, because men like that like the sound of themselves." Hollis says it word for word, in a voice that isn't theirs: "<em>Shut out she'll stand at every door, till none will open anymore.</em>"\n\n"There was more," Hollis says. "Only one kind of door can't shut on her: one that's open for good. Everybody's. The whole town's." A pause. "Nobody ever asked me."`],
+      ['VISITORS.hollis.asks.curse.give', ['fact:hollisCurse', 'rule:welcome']],
+      ['PROFILES.hollis.3.#1', 'They heard a curse spoken in 1926. Shadows hear everything. Nobody ever thinks to ask them.'],
+      ['VISITORS.vivian.asks.list.text', `Vivian hesitates. Reapers are not supposed to share the list. Then she turns the clipboard around anyway.\n\nThere's one entry on Friday's page. The name has been blacked out, very neatly, with a ruler. <em>Friday the 13th, 12:00 AM. Cause: curse, completion of. Address: The Rialto, upstairs.</em>\n\n"Privacy rules," Vivian says. "The name's confidential. The address is a clerical matter." She taps the line. "If the curse were to break before midnight, there'd be nothing to collect. The paperwork would be void." She looks at you over her glasses. "I'd be very happy to have void paperwork."`],
+      ['VISITORS.vivian.asks.scythe.text', { swap: [`Under Bea's name`, 'Under the blacked-out name'] }],
+      ['PROFILES.vivian.4.#1', `There's one name on her list for Friday at midnight. She'd very much like her paperwork to be void.`],
+
+      /* Jo, getting worse, a week at a time */
+      ['VISITORS.jo.asks.+', { id: 'door', label: 'Ask why she stopped in the doorway', need: ['night:2'], give: ['fact:joDoor'],
+        text: `Jo laughs, but she doesn't look at the door. "It's nothing, darling. Old bones."\n\nThen, quieter: "When you said come in, I took a step and the doorway was glass. Just for a second. Then it remembered me." She turns her glass. "I've been invited into this café a thousand times. Yours is the newest. I think it's the one that's holding."\n\nShe smiles, without the fangs. "Don't stop saying it."` }],
+      ['VISITORS.mabel.asks.+', { id: 'jo', label: 'Ask if Jo still comes to the library', need: ['fact:joDoor', 'night:8'], give: ['fact:mabelStep'],
+        text: `Mabel's antennae droop.\n\n"She came on Tuesday. She stood on the steps all night, in the rain, and she couldn't come in." She twists her napkin. "She's had a card since 1926. I checked. I checked four times. She's welcome. She's always been welcome."\n\n"I brought her books out on the step. She said it was the nicest thing anyone had done for her in sixty years." A pause. "That's sad, isn't it? That's very sad."` }],
+      ['VISITORS.gia.asks.+', { id: 'bay', label: 'Ask if anything strange happened in the ER', need: ['night:12'], give: ['fact:giaBay'],
+        text: `"Strange. Sure." Gia rubs her eyes with her real hand. "Jo brought a kid in last night. Busted lip, came off her bike outside the Rialto. Jo carried her the whole way. Ran it. In heels."\n\n"Then she stopped dead at the ambulance doors. Like there was glass. She's walked through those doors a hundred times; she drives half my night shift home. I had to come out to the bay and take the kid off her." She frowns. "She looked at that door like it had slapped her."` }],
+      ['VISITORS.jo.asks.+', { id: 'booth', label: 'Ask why she looks so tired', need: ['fact:joDoor', 'night:19'], give: ['fact:joBooth'],
+        text: `"Do I?" Jo touches her hair. "How rude of me."\n\nThen she gives up. "I've been sleeping in the projection booth, darling. On the floor, with the reels." Her voice stays very light. "My apartment won't have me. My own door. I stood on the landing for an hour saying please, like an idiot."\n\n"The booth still lets me in. For now. I think it's because I've never invited anyone up there but you."` }],
+
+      /* the town meeting */
+      ['MEETING.clock', { swap: ['Since the year Bea was cursed.', 'Since the year the Rialto opened.'] }],
+      ['MEETING_SPEECH.lollySand', `Lolly leans in from the doorway, too long to fit in a chair. "Ay, and the sand! Agatha Pell, three in the morning, sweeping white sand off the Rialto steps into a bucket." She shrugs. "Who sweeps a theater at three in the morning? Not even Jo."`],
+      ['MEETING_SPEECH.hollisCurse', `The shadow under the back of the stage gets deeper, and everyone near it shuffles their chairs away. Hollis's voice comes up out of it, soft. "I was there, in 1926. Under the stairs, with the window open. A man cursed somebody in a doorway across the square. It only breaks if a door is opened to her for good. Everybody's door." The shadow goes still. "Nobody ever asked."`],
+      ['MEETING_SPEECH.vivianList', `Vivian doesn't stand. She just turns a page on her clipboard. "For the record," she says, to the whole room, "I have one name on my list for midnight, Friday the 13th." Somebody gasps. Several people look at the window: Jo is out on the steps, in the rain, looking in. "If the curse breaks before then, the paperwork is void. I would not mind."`],
+      ['MEETING_SPEECH.novaBea', `Nova stands up, and her voice cracks on the first word. "You all hear me scream at midnight. Every night." She swallows. "Banshees scream for an ending. I don't get names. This one sounds like a door, shutting, for good. Friday the 13th, at midnight."`],
+
+      /* the big night */
+      ['FINALE.title', 'Come In'],
+      ['FINALE.text', `At 11:30 you take Agatha's brass key up the clock tower and set it right.\n\nAt midnight the clock strikes twelve. Only twelve. For the first time in a month, across town, nobody screams.\n\nThen you go and find Jo. She's on the steps of the Rialto, outside her own front door, in her velvet coat, with one hand flat on the glass. She doesn't turn around. "It won't let me in, darling," she says. "Not even here."\n\nYou hand her a sheet of paper. At the top, in your handwriting: <em>Jo, you're welcome here. Come in, any time, for good.</em> Under it, every name you could get in an hour.\n\nWord spreads the way it always does in Fogbottom: instantly, and slightly wrong. By one in the morning the line to sign it goes twice around the square.`],
+      ['FINALE.won', 'Jo walked into her own theater.'],
+      ['FINALE.keyStep', 'Agatha gave you the key to the clock. Set it to strike twelve, then work out who the curse is on, and how it breaks.'],
+      ['FINALE.sunStep', 'The clock struck twelve, and Jo came home.'],
+      ['FINALE.pieces.lollySand.#1', `Lolly sweeps the last of Agatha's sand off the Rialto steps, and signs the invitation with a flourish that takes up four lines.`],
+      ['FINALE.pieces.hollisCurse.#1', `At the edge of the crowd, where nobody looks, two soft lights blink. Hollis signs too, in the dark, very neatly. Nobody sees them do it. It counts.`],
+      ['FINALE.pieces.islaVest.#1', `Isla rolls up to the front of the line with a clipboard and a stack of blankets still warm from the dryers at The Suds. "Nobody's cold while they wait," she says.`],
+      ['FINALE.pieces.tessMoon.#1', `Tess teaches the whole line the sign for "come in": a hand held out, palm up, drawing someone toward you. Two hundred people do it at once, at the Rialto door.`],
+      ['FINALE.pieces.joMovies.#1', `The Rialto's projector starts up by itself at midnight, the way it has every night since 1926, and plays to the whole town, standing on the steps, looking in.`],
+      ['FINALE.pieces.vivianList.#1', `Vivian Tran signs the invitation in fountain pen at 11:59, with her clipboard on her knee. At 12:01 she tears Friday's page off and signs that too.`],
+      ['FINALE.pieces.novaBea.#1', `Nova gets on the air: "Fogbottom, this is KWAIL. Everybody to the Rialto. Bring a pen. Nobody sleeps tonight."`],
+
+      /* the endings */
+      ['TOWN_ENDING.text', `You don't pick one person. You pick all of them.\n\nNobody goes home. Dot and Marigold bring a thermos. Agatha cries and laughs and signs her name three times. Nova brings a boombox. Everyone who ever got a coffee at The Last Drop is on the steps of the Rialto, and at half past one, Jo takes a breath she doesn't need, and walks in.\n\nThe doors stay open all night. Somebody starts a sing-along.\n\nAt dawn the doors swing shut, gently, from the inside, and the marquee says what Pip spelled out with the spare letters at four in the morning: COME IN, FOGBOTTOM.`],
+      ['STONE_ENDING.title', 'The Last Picture Show'],
+      ['STONE_ENDING.text', `Friday the 13th. Midnight.\n\nThe clock strikes thirteen, the last time it ever will. Across town Nova screams, long and silver, and doesn't stop for a long time.\n\nIn the morning the Rialto's doors are locked, and nobody has the key. But that night at midnight the projector starts up on its own, and there she is: in the back row of the picture, forty feet tall and silver, in her velvet coat, watching the audience watch her.\n\nShe's there every night after that. Nobody ever falls asleep. And every night at ten, out of habit, you prop the café door open for someone who can't come in.`],
+      ['BORROWED_ENDING.text', `You set the clock to twelve. You did what you were sure would break it. At midnight on Friday the 13th, the last grain of sand falls through Agatha's hourglass anyway.\n\nAgatha is there when it does. She turns the hourglass over with both hands, with everything she has left, and the sand starts running again: one thin, slow thread of it.\n\n"One year," she says. "That's all it'll give. That's all I've got."\n\nAt dawn Jo is still on the Rialto steps, in the shade of the marquee, with the door shut behind her. You sit with her until she has to go down into the cellar next door, the one place left that still lets her in. You were right about her. You just weren't right about how.\n\nNext year, you'll be ready.`],
+
+      /* every sweetheart's sunrise: who's out there in the morning light */
+      ['VISITORS.pip.ending.text', { swap: ['past the clock tower where half the town is sitting up with Bea', 'past the Rialto, where half the town is in line on the steps with a pen'] }],
+      ['VISITORS.pip.ending.text', { swap: ['Down in the valley, the sun finds the clock tower. Even from the ridge you can see the gargoyle on the ledge stretch both wings out into it, wide awake. Pip whistles through her fingers, loud enough to carry. Bea waves back.',
+        'Down in the valley, the sun finds the Rialto\'s marquee. Somebody\'s changed the letters overnight: WELCOME HOME, JO. Pip whistles through her fingers, loud enough to carry. "Spelled it myself," she says.'] }],
+      ['VISITORS.ruthie.ending.text', { swap: [`Across town, the sun finds the clock tower, and on the ledge Bea is squinting straight into it, very much awake. Ruthie sees it too. "Huh," she says. "Good gears."`,
+        `Across town, the sun finds the Rialto, and the board she nailed over its door at two in the morning, every name in Fogbottom carved into it. Ruthie sees it too. "Huh," she says. "Good joinery."`] }],
+      ['VISITORS.mabel.ending.text', { swap: [`Through the colored glass you can see the clock tower across the square. On its ledge, Bea is shading her eyes with one big hand, looking at the sun like an overdue book she'd given up on ever getting back.`,
+        `Through the colored glass you can see the Rialto across the square, its doors shut tight against the morning, with somebody safe inside for the first time in a month. Mabel looks at it like an overdue book she'd given up on ever getting back.`] }],
+      ['VISITORS.tala.ending.text', { swap: [`Upstream, the clock tower catches the light. Bea is up on the ledge, wide awake, holding a thermos somebody gave her and watching the river with you from a mile away. Tala lifts her donut to her, like a toast.`,
+        `Across the square, the Rialto's doors are shut tight against the light, and somebody inside is laughing, very loud and very New Orleans. Tala lifts her donut toward it, like a toast.`] }],
+      ['VISITORS.gia.ending.text', { swap: [`From the roof you can see the clock tower. As the sky goes pink, Bea stands up on the ledge, stretches her wings, and keeps on moving. Gia snorts. "Look at that. Gargoyle's got a pulse."`,
+        `From the roof you can see the Rialto. As the sky goes pink, its front doors swing shut, slow, from the inside, by someone who's allowed to close them. Gia snorts. "Look at that. Vampire's home."`] }],
+      ['VISITORS.kay.ending.text', { swap: [`Over the hedges, the same light hits the top of the clock tower, where Bea is standing on the ledge with her wings half open, blinking, wide awake, letting the sun land on her face.`,
+        `Over the hedges, the same light hits the Rialto's marquee across the square. Somebody's changed the letters overnight: NOW SHOWING: EVERYBODY.`] }],
+      ['VISITORS.nova.ending.text', { swap: [`Around five the station phone rings. It's Bea, calling from the clock tower on somebody's phone, and she'd like to make a request. "Something for a sunrise," she says. "I haven't had one in a hundred years." Nova plays it twice.`,
+        `Around five the station phone rings. It's Jo, calling from the Rialto's box office, inside, and she'd like to make a request. "Something for coming home, darling," she says. "I haven't been invited anywhere new since 1965." Nova plays it twice.`] }],
+      ['VISITORS.lolly.ending.text', { swap: [`Across the lake, the sun comes up behind the clock tower, and on its ledge Bea lifts one big hand and waves. Lolly waves back with her whole arm. "She made it," she says.`,
+        `Across the lake, the sun comes up behind the town, and the Rialto's marquee winks out the way it does every morning, with Jo inside to see it. Lolly waves at it anyway, with her whole arm. "She made it," she says.`] }],
+      ['VISITORS.amira.ending.text', { swap: ['while the town keeps watch on the tower', 'while the town is still in line at the Rialto'] }],
+      ['VISITORS.amira.ending.text', { swap: [`From the penthouse window you can see the clock tower. As the sky turns pink, Bea stands up on the ledge, wings wide, and stays standing. Amira watches her for a moment.`,
+        `From the penthouse window you can see the Rialto. As the sky turns pink, the board over its door catches the light, every name in Fogbottom carved into it, hers at the top in very large letters. Amira admires it for a moment.`] }],
+      ['VISITORS.hollis.ending.text', { swap: [`Across the square, the sun reaches the clock tower first. Bea is on the ledge, blinking into it, very much not stone. "Two of us," Hollis whispers. "Two of us, this morning."`,
+        `Across the square, the Rialto's doors are shut tight against the light, the way they should be, with someone safe inside. "Two of us," Hollis whispers. "Two of us made it to this morning."`] }],
+      ['VISITORS.isla.ending.text', { swap: [`reporting live from the clock tower stairs: "The sun's up, Fogbottom. Bea is still Bea. I repeat: Bea is still Bea."`, `reporting live from the Rialto steps: "The sun's up, Fogbottom. Jo is inside. I repeat: Jo is inside."`] }],
+      ['VISITORS.tess.ending.text', { swap: [`Down in the valley, the clock tower is gold, and Bea is out on the ledge with her wings spread wide, stretching like she's just woken up. Tess points at her, signs "sunrise" again, slower, and grins.`,
+        `Down in the valley, the Rialto's marquee blinks off for the day, and on its steps somebody has left the invitation, weighted down with a brick, every name in town on it. Tess points at it, signs "home", slower, and grins.`] }],
+      ['VISITORS.jo.ending.text', { swap: [`At the edge of the frame is the clock tower, and on its ledge, a gargoyle who is very definitely moving. Bea spots the camera and gives it a short nod. From Bea, that's practically a standing ovation.`,
+        `At the bottom of the frame is the Rialto's own front step, and the long sheet of paper somebody has taped to the door, every name in Fogbottom on it. Jo reads them all out loud, in order, while the sun comes up.`] }],
+      ['VISITORS.vivian.ending.text', { swap: ['on a puddle on the tower stairs', 'on a puddle on the Rialto steps'] }],
+      ['VISITORS.vivian.ending.text', { swap: [`Down in town, on the clock tower ledge, a gargoyle is blinking into the light.`, `Down in town, the Rialto's marquee blinks off for the day, with somebody safe inside.`] }],
+    ] },
+  ];
+
   LC.BOOKS_URL = 'https://lesbeansbooks.com/';
   LC.BOOKS = [
     { n: 1, title: `Werewolves Don't Wear Flannel` },
@@ -1279,7 +1436,7 @@ A beat. "That's a lie, darling. I haven't had one since 1891. But it's a good li
     `<b>The tip jar.</b> Everyone tips in sugar (🪙): more for a Perfect drink, a little extra for their favourite. Spend it at the Fog Market on Sunday nights, on presents for the people you like.`,
     '<b>Your break, at 11 PM.</b> Spend it with someone you\'ve met, or go somewhere you shouldn\'t.',
     '<b>Hearts.</b> Everyone remembers you, and every ♥ lasts all month. Each person can only warm to you by one ♥ a night, so take your time. At 4♥ a break at her place becomes your moment; win her to 5♥ after that, and she might watch the sunrise with you. Not everyone in Fogbottom is looking for love: Dot, Marigold and Agatha are friends, not sweethearts. Everyone you meet knows something that helps you break the curse.',
-    '<b>Breaking the curse.</b> Find out what\'s happening to the gargoyle on the clock tower, and break the curse before midnight on Friday the 13th. The trail unfolds over the month, so there\'s time to fall for someone first. Once you have the key, every break asks if tonight\'s the night; say <b>not yet</b> and take a normal break instead, right up to Friday. Your Rules journal tracks every step, and the clues you\'ve found around town.',
+    '<b>Breaking the curse.</b> Somebody in Fogbottom is cursed, and it comes due at midnight on Friday the 13th. Find out who it\'s on, and how it breaks. Your first month it\'s the gargoyle on the clock tower; after that, it could be anyone. The trail unfolds over the month, so there\'s time to fall for someone first. Once you have the key, every break asks if tonight\'s the night; say <b>not yet</b> and take a normal break instead, right up to Friday. Your Rules journal tracks every step, and the clues you\'ve found around town.',
   ];
 
   /* ---------- town festivals: one a season, picked by the real month when you start a week ----------

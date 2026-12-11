@@ -73,10 +73,60 @@
     return s.replace(/\{(\w+)\}/g, (x, k) => (k in m ? m[k] : x));
   }
   const festOptions = v => [heartsOf(v) >= 4 && 'kiss', heartsOf(v) >= 5 && 'sneak'].filter(Boolean);
-  const endingOf = id => (id === L.TOWN_ENDING.id ? L.TOWN_ENDING : id === L.STONE_ENDING.id ? L.STONE_ENDING : vis(id).ending);
+  const endingOf = id => (id === L.TOWN_ENDING.id ? L.TOWN_ENDING : id === L.STONE_ENDING.id ? L.STONE_ENDING : id === L.BORROWED_ENDING.id ? L.BORROWED_ENDING : vis(id).ending);
+  const lostEnding = id => id === L.STONE_ENDING.id || id === L.BORROWED_ENDING.id; // the curse wasn't broken
   const endingTotal = () => loves().filter(v => v.ending).length + 1;
-  /* the stone ending is a game over, not a prize, so it isn't counted */
-  const endingsFound = () => Object.keys(loadEndings()).filter(id => id !== L.STONE_ENDING.id).length;
+  /* the stone and borrowed-time endings are game overs, not prizes, so they aren't counted */
+  const endingsFound = () => Object.keys(loadEndings()).filter(id => !lostEnding(id)).length;
+
+  /* ---------- cases: who the curse is on this month ----------
+     data.js is written as Bea's case. Every other case in LC.CASES carries a patch (see the note above LC.CURES),
+     laid over a clean copy of the data whenever a run in that case starts or is picked up again. */
+  const BASE = JSON.parse(JSON.stringify(L));
+  const CASES_DONE = 'lc-cases-v1';
+  const caseOf = id => L.CASES.find(c => c.id === id) || L.CASES[0];
+  const thisCase = () => caseOf(S && S.case);
+  let caseNow = null;
+  function patchAt(path, val) {
+    const seg = path.split('.');
+    const find = (arr, s) => s[0] === '#' ? +s.slice(1) : s[0] === '@' ? arr.findIndex(x => String(x.at) === s.slice(1))
+      : arr.findIndex(x => x && (x.id === s || (Array.isArray(x) && String(x[0]) === s)));
+    let o = L;
+    for (let i = 0; i < seg.length; i++) {
+      const s = seg[i], last = i === seg.length - 1;
+      if (last && s === '+') return o.push(val);
+      const k = Array.isArray(o) ? find(o, s) : s;
+      if (k === -1 || (!last && (o[k] === undefined || o[k] === null))) throw new Error('no ' + path);
+      if (!last) { o = o[k]; continue; }
+      if (val === null) return Array.isArray(o) ? o.splice(k, 1) : delete o[k];
+      if (val && val.swap) {
+        if (!String(o[k]).includes(val.swap[0])) throw new Error('nothing to swap at ' + path + ': ' + val.swap[0].slice(0, 40));
+        o[k] = String(o[k]).split(val.swap[0]).join(val.swap[1]); return;
+      }
+      o[k] = JSON.parse(JSON.stringify(val));
+    }
+  }
+  function useCase(id) {
+    const c = caseOf(id);
+    if (caseNow === c.id) return;
+    const touched = new Set([].concat(...L.CASES.map(k => (k.patch || []).map(([p]) => p.split('.')[0]))));
+    touched.forEach(k => { L[k] = JSON.parse(JSON.stringify(BASE[k])); });
+    (c.patch || []).forEach(([p, v]) => { try { patchAt(p, v); } catch (e) { console.error('Case ' + c.id + ': ' + e.message); } });
+    caseNow = c.id;
+  }
+  function loadCasesDone() { try { return JSON.parse(localStorage.getItem(CASES_DONE)) || {}; } catch (e) { return {}; } }
+  /* players who broke the curse before cases existed broke Bea's */
+  function casesDone() { const d = loadCasesDone(); if (!d.bea && endingsFound() > 0) d.bea = 1; return d; }
+  function solveCase(id) { const d = loadCasesDone(); if (!d[id]) { d[id] = Date.now(); localStorage.setItem(CASES_DONE, JSON.stringify(d)); } }
+  /* your first month is always Bea's. After that: a case you haven't broken yet, and never the same one twice running */
+  function pickCase() {
+    const done = casesDone(), ids = L.CASES.map(c => c.id), prev = (loadSave() || {}).case;
+    if (!Object.keys(done).length) return ids[0];
+    let pool = ids.filter(id => !done[id]);
+    if (!pool.length) pool = ids;
+    if (pool.length > 1) pool = pool.filter(id => id !== prev);
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
 
   let S = null;            // the run: everything you keep across the week, plus tonight
   let sheet = null;        // an open bottom sheet: 'drink' | 'ask'
@@ -95,7 +145,7 @@
   }
   const savePlayer = () => localStorage.setItem(PLAYER, JSON.stringify(player));
   function save() { if (S) localStorage.setItem(SAVE, JSON.stringify(S)); }
-  function loadSave() { try { const s = JSON.parse(localStorage.getItem(SAVE)); return s && s.v === 3 ? s : null; } catch (e) { return null; } }
+  function loadSave() { try { const s = JSON.parse(localStorage.getItem(SAVE)); if (s && s.v === 3) { s.case = s.case || 'bea'; return s; } return null; } catch (e) { return null; } }
   function loadEndings() { try { return JSON.parse(localStorage.getItem(ENDINGS)) || {}; } catch (e) { return {}; } }
   function foundEnding(id) { const e = loadEndings(), fresh = !e[id]; e[id] = e[id] || Date.now(); localStorage.setItem(ENDINGS, JSON.stringify(e)); return fresh; }
   /* the café keeps hours: two nights a day (by the player's own calendar), until they've broken the curse once.
@@ -217,7 +267,8 @@
   /* ---------- a new run, and a new night ---------- */
   function freshNight() { return { with: null, served: {}, asked: {}, logs: {}, learned: [], warmed: {} }; }
   function newRun() {
-    S = { v: 3, player: Object.assign({}, player), fest: festNow().id, loop: 1, rules: {}, facts: {}, keeps: {}, known: {}, asked: {}, met: {}, seen: {},
+    const kase = pickCase(); useCase(kase);
+    S = { case: kase, v: 3, player: Object.assign({}, player), fest: festNow().id, loop: 1, rules: {}, facts: {}, keeps: {}, known: {}, asked: {}, met: {}, seen: {},
       rulesSeen: 0, screen: 'prologue', page: 0, idx: 0, night: freshNight(), scene: null, ending: null, back: null };
     save();
   }
@@ -304,7 +355,7 @@
 
   /* the furthest step you've reached wins */
   function hunch() {
-    if (has('fact:blessing')) return `You know how to end this. On your break you'll choose who to watch the sunrise with. They need to have had their moment with you (a break at their place at 4♥) and all ${BOND.needs}♥. Before midnight on Friday.`;
+    if (has('fact:blessing')) return `You have the key. On your break you'll have to say who the curse is on, and how it breaks. Get both right, and you'll choose who to watch the sunrise with. They need to have had their moment with you (a break at their place at 4♥) and all ${BOND.needs}♥. Before midnight on Friday.`;
     if (has('fact:agathaSpell') && !has('night:11')) return `You found the hourglass. Agatha knows you were in there, and she's avoiding your eye. Give her time: she'll be ready to talk on ${L.DAYS[10].name}.`;
     if (has('fact:agathaStory')) return has('night:15') ? `Agatha has the clock key ready for you. Ask her for it.` : `Agatha will give you the clock key on ${L.DAYS[14].name}. Until then, get to know people.`;
     if (has('fact:agathaSpell')) return `You found the hourglass. Tell Agatha.`;
@@ -324,14 +375,14 @@
      Winning is breaking the curse: six steps, the last one being a sunrise. The town clues are extra: each one
      brings someone to the clock tower on the big night. */
   function curseSteps() {
-    const won = S.screen === 'ending' && S.ending && S.ending.id !== L.STONE_ENDING.id;
+    const won = S.screen === 'ending' && S.ending && !lostEnding(S.ending.id);
     const steps = [
       { done: has('proven:clock13'), title: 'The thirteenth bell', got: 'You counted. The town clock struck thirteen, and somebody screamed.' },
       { done: has('fact:agathaClock'), title: 'Who keeps the clock', got: L.FACTS.agathaClock },
       { done: has('fact:agathaNervous') || has('fact:kayLock'), title: `Agatha's secret`, got: has('fact:agathaNervous') ? L.FACTS.agathaNervous : has('fact:kayLock') ? L.FACTS.kayLock : '', skip: `Agatha had something to hide. You found it.` },
       { done: has('fact:agathaSpell'), title: 'The back room', got: L.FACTS.agathaSpell },
-      { done: has('fact:blessing'), title: 'The key to the clock', got: `Agatha told you everything. Set the clock to strike twelve, and somebody can stay with Bea until dawn.` },
-      { done: won, title: 'Sunrise', got: 'The clock struck twelve, and Bea saw the sun come up.' },
+      { done: has('fact:blessing'), title: 'The key to the clock', got: L.FINALE.keyStep },
+      { done: won, title: 'Sunrise', got: L.FINALE.sunStep },
     ];
     for (let k = steps.length - 2; k >= 0; k--) if (!steps[k].done && steps[k + 1].done) Object.assign(steps[k], { done: true, got: steps[k].skip || steps[k].got });
     return steps;
@@ -437,7 +488,8 @@
   }
 
   /* ---------- the break ---------- */
-  const finaleReady = () => has('fact:blessing') && has('rule:dawn') && !stormNight(); // nobody leaves the café in the storm
+  const curesKnown = () => L.CURES.filter(c => has('rule:' + c.rule));
+  const finaleReady = () => has('fact:blessing') && curesKnown().length > 0 && !stormNight(); // nobody leaves the café in the storm
   const placeOpen = p => !p.locked || ((has('fact:agathaNervous') || has('fact:kayLock')) && S.loop >= (p.from || 1));
   const placeWhy = p => (has('fact:agathaNervous') || has('fact:kayLock')) && p.early ? `${p.early} (Try again ${dayOf(p.from).name}.)` : p.locked;
   /* the break places: the shop, plus every love interest you've sat with */
@@ -472,14 +524,16 @@
     diaryDay().brk = { place, title: S.scene.title, who: (byPlace(place) || {}).id || S.night.fested || S.night.stormed || S.night.met || S.night.marketed || null };
     S.screen = 'scene';
   }
-  function ending(id) {
-    const fresh = foundEnding(id);
-    S.ending = { id, fresh }; if (id !== L.STONE_ENDING.id) apply(['prove:dawn']); S.screen = 'ending'; N.haptic('heavy');
+  function ending(id, wrong) {
+    const fresh = foundEnding(id), C = thisCase();
+    S.ending = { id, fresh, wrong: wrong || null };
+    if (!lostEnding(id)) { apply(['prove:' + byId(L.CURES, C.cure).rule]); solveCase(C.id); }
+    S.screen = 'ending'; N.haptic('heavy');
   }
 
   /* ---------- actions ---------- */
   const A = {
-    continue() { S = loadSave(); if (S) render(); },
+    continue() { S = loadSave(); if (S) { useCase(S.case); render(); } },
     newRun() { S = null; menuScreen = 'you'; renderMenu(); },
     begin() { player.name = (player.name || '').trim(); player.own = (player.own || '').trim(); if (!canClockIn()) return; savePlayer(); newRun(); render(); },
     nextPage() { S.page++; if (S.page >= L.PROLOGUE.length) startNight(); save(); render(); },
@@ -517,9 +571,22 @@
       else enterHour();
       save(); render();
     },
-    notYet() { if (isLastNight()) return; S.screen = 'break'; save(); render(); },
+    notYet() { if (isLastNight()) return; S.night.fin = null; S.screen = 'break'; save(); render(); },
+    /* who is it on, then how to break it: right on both and the night goes on to the sunrise */
+    finWho(el) { if (!S.met[el.dataset.id]) return; S.night.fin = { who: el.dataset.id }; N.haptic('light'); save(); render(); },
+    finBack() { S.night.fin = null; render(); },
+    finHow(el) {
+      const fin = S.night.fin, C = thisCase(), cure = byId(L.CURES, el.dataset.id);
+      if (!fin || !fin.who || !cure || !has('rule:' + cure.rule)) return;
+      fin.how = cure.id;
+      if (fin.who !== C.victim) { ending(L.STONE_ENDING.id, 'who'); fx('gong'); striking = true; }
+      else if (fin.how !== C.cure) { ending(L.BORROWED_ENDING.id); fx('gong'); striking = true; }
+      else { fin.ok = true; N.haptic('medium'); }
+      save(); render();
+    },
     sunrise(el) {
       const id = el.dataset.id;
+      if (!(S.night.fin || {}).ok) return; // name who it's on, and how, first
       if (id !== L.TOWN_ENDING.id && notReady(vis(id))) return;
       ending(id); save(); render();
     },
@@ -1133,6 +1200,26 @@
       </section>`;
     }
 
+    else if (scr === 'finale' && !(S.night.fin || {}).ok) {
+      /* first: who is it on, and how do you break it. One try. */
+      const F = L.FINALE, fin = S.night.fin || {}, who = fin.who && vis(fin.who);
+      const people = L.VISITORS.filter(v => S.met[v.id]);
+      h = hud('11 PM') + `<section class="page scene finale">
+        <p class="kicker">✦ ${dayOf(S.loop).name} ✦</p>
+        <h2>${F.choose}</h2>
+        <div class="story">${paras(F.intro)}</div>
+        ${!who ? `<h3>${F.who}</h3>
+          <div class="places">${people.map(v => `<button class="place sunrise" data-act="finWho" data-id="${v.id}" style="--c:${v.color}">
+            ${portrait(v, 'xs')}<span><b>${v.name}</b><small>${v.what}</small></span></button>`).join('')}</div>`
+        : `<div class="fin-picked">${portrait(who, 'xs')}<span>${F.picked} <b>${who.name}</b>.</span> <button class="btn ghost small" data-act="finBack">Change</button></div>
+          <h3>${F.how}</h3>
+          <div class="places">${curesKnown().map(c => `<button class="place sunrise" data-act="finHow" data-id="${c.id}">
+            <span class="p-icon">${c.icon}</span><span><b>${c.label}</b><small>${c.desc}</small></span></button>`).join('')}</div>
+          <p class="fin-once">${F.once}</p>`}
+        ${isLastNight() ? `<p class="last-chance">${F.lastNight}</p>` : `<button class="btn ghost" data-act="notYet">${F.notYet}</button>`}
+      </section>`;
+    }
+
     else if (scr === 'finale') {
       const F = L.FINALE, pieces = F.pieces.filter(([f]) => has('fact:' + f));
       h = hud('11 PM') + `<section class="page scene finale">
@@ -1152,7 +1239,6 @@
             <span><b>The whole town</b><small>Everybody, on the clock tower, together.</small></span>
           </button>
         </div>
-        ${isLastNight() ? `<p class="last-chance">${F.lastNight}</p>` : `<button class="btn ghost" data-act="notYet">${F.notYet}</button>`}
       </section>`;
     }
 
@@ -1232,15 +1318,19 @@
     }
 
     else if (scr === 'ending') {
-      const e = endingOf(S.ending.id), found = endingsFound(), stone = S.ending.id === L.STONE_ENDING.id;
+      const e = endingOf(S.ending.id), found = endingsFound(), stone = lostEnding(S.ending.id), borrowed = S.ending.id === L.BORROWED_ENDING.id;
       const her = S.ending.id === L.TOWN_ENDING.id || stone ? null : vis(S.ending.id);
+      const lostWhy = borrowed ? `You found who the curse was on, but not how to break it. Agatha bought them one more year.`
+        : S.ending.wrong === 'who' ? `You named the wrong person, and the curse came due anyway. Watch who's getting worse.`
+        : stepsDone() >= curseSteps().length - 1 ? `You had Agatha's key, but nobody set the clock in time. Next time, use it on your break before the 13th.`
+        : `You got ${stepsDone()} of ${curseSteps().length - 1} steps of the way before midnight on the 13th. Your Rules journal shows the next one.`;
       h = `<section class="page ending ${S.ending.id}">
         ${stone ? `<h2 class="thirteen${striking ? ' strike' : ''}">XIII</h2>` : `<div class="pair">${me(null, 'sm')}<span class="pair-h">♥</span>${her ? portrait(her, 'sm', 'blush') : '<div class="portrait sm" style="--c:#ffd23a"><span class="sigil">🌅</span></div>'}</div>`}
-        ${stone ? `<div class="verdict lost"><b>The curse wasn't broken</b><span>${stepsDone() >= curseSteps().length - 1 ? `You had Agatha's key, but nobody set the clock in time. Next time, use it on your break before the 13th.` : `You got ${stepsDone()} of ${curseSteps().length - 1} steps of the way before midnight on the 13th. Your Rules journal shows the next one.`}</span></div>`
-          : `<div class="verdict won"><b>✦ You broke the curse ✦</b><span>Bea saw the sunrise. It took you ${S.loop} ${S.loop === 1 ? 'night' : 'nights'}, and you found ${townClues().filter(c => c.got).length} of ${townClues().length} clues around town.</span></div>`}
+        ${stone ? `<div class="verdict lost"><b>${borrowed ? 'Not quite' : 'The curse wasn\'t broken'}</b><span>${lostWhy}</span></div>`
+          : `<div class="verdict won"><b>✦ You broke the curse ✦</b><span>${L.FINALE.won} It took you ${S.loop} ${S.loop === 1 ? 'night' : 'nights'}, and you found ${townClues().filter(c => c.got).length} of ${townClues().length} clues around town.</span></div>`}
         <p class="kicker">✦ ${e.kicker} ✦</p>
         <h2>${e.title}</h2>
-        <div class="story">${paras(e.text)}</div>
+        <div class="story">${S.ending.wrong === 'who' ? paras(L.STONE_ENDING.wrong) : ''}${paras(e.text)}</div>
         <div class="afterglow"><small>Afterwards</small>${fill(e.after)}</div>
         <p class="endings-found">${stone || !S.ending.fresh ? '' : 'New ending! '}Endings found: <b>${found} / ${endingTotal()}</b></p>
         <button class="btn primary" data-act="again">${stone ? 'Start the month again' : 'Live the month again'}</button>
@@ -1256,7 +1346,7 @@
     const y = key === lastView ? $screen.scrollTop : 0;
     lastView = key;
     // the score follows the story: the clock gets its own music, and so do the romantic scenes and endings
-    const mood = !S ? 'main' : S.screen === 'midnight' || (S.screen === 'ending' && S.ending.id === 'stone') ? 'midnight'
+    const mood = !S ? 'main' : S.screen === 'midnight' || (S.screen === 'ending' && lostEnding(S.ending.id)) ? 'midnight'
       : S.screen === 'ending' ? (S.ending.id === 'friends' ? 'main' : 'love')
       : S.screen === 'scene' && S.scene.place !== 'shop' ? 'love' : 'main';
     Music.mood(mood);
@@ -1315,6 +1405,6 @@
   // sound may only start from a completed tap on iOS, so try on every tap and touch end
   ['click', 'touchend'].forEach(ev => document.addEventListener(ev, () => Music.start(), { capture: true, passive: true }));
 
-  window.LCDebug = { state: () => S, render, gate: n => { localStorage.setItem(GATE, JSON.stringify({ day: today(), n })); render(); } }; // handy while testing in a browser
+  window.LCDebug = { state: () => S, render, case: id => { if (S) { S.case = id; caseNow = null; useCase(id); save(); render(); } }, gate: n => { localStorage.setItem(GATE, JSON.stringify({ day: today(), n })); render(); } }; // handy while testing in a browser
   renderMenu();
 })();
