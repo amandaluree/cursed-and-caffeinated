@@ -98,6 +98,20 @@
   function loadSave() { try { const s = JSON.parse(localStorage.getItem(SAVE)); return s && s.v === 3 ? s : null; } catch (e) { return null; } }
   function loadEndings() { try { return JSON.parse(localStorage.getItem(ENDINGS)) || {}; } catch (e) { return {}; } }
   function foundEnding(id) { const e = loadEndings(), fresh = !e[id]; e[id] = e[id] || Date.now(); localStorage.setItem(ENDINGS, JSON.stringify(e)); return fresh; }
+  /* the café keeps hours: two nights a day (by the player's own calendar), until they've broken the curse once.
+     Every night that starts counts, in any run. The count lives outside the save, so starting over doesn't reset it. */
+  const GATE = 'lc-gate-v1', NIGHTS_A_DAY = 2;
+  const today = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+  function loadGate() { try { const g = JSON.parse(localStorage.getItem(GATE)); return g && g.day === today() ? g : { day: today(), n: 0 }; } catch (e) { return { day: today(), n: 0 }; } }
+  function countNight() { const g = loadGate(); g.n++; localStorage.setItem(GATE, JSON.stringify(g)); }
+  const gated = () => endingsFound() === 0 && loadGate().n >= NIGHTS_A_DAY;
+  function untilTomorrow() { const n = new Date(), m = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1), mins = Math.max(1, Math.ceil((m - n) / 60000)); return mins >= 60 ? `${Math.floor(mins / 60)}h ${mins % 60}m` : `${mins}m`; }
+  let gateTimer = null; // while the café is shut, tick the countdown and open up when the day turns
+  function watchGate(on) {
+    clearInterval(gateTimer); gateTimer = null;
+    if (!on) return;
+    gateTimer = setInterval(() => { const el = document.querySelector('.gate-time'); if (!gated()) { clearInterval(gateTimer); gateTimer = null; if (S && S.screen === 'midnight') render(); } else if (el) el.textContent = untilTomorrow(); }, 30000);
+  }
   /* the scrapbook: everything you've found in any week, kept across every week you play.
      kinds: met (people), favs (favourite drinks), scenes ('id:at' break scenes), fests ('fest:id', 'fest:kiss', 'fest:sneak'), rules (proven) */
   const BOOK = 'lc-book-v1';
@@ -208,7 +222,7 @@
     save();
   }
   function startNight() {
-    S.idx = 0; S.scene = null; cardAt = null; S.night.steps0 = stepsDone();
+    S.idx = 0; S.scene = null; cardAt = null; S.night.steps0 = stepsDone(); countNight();
     enterHour();
   }
   /* a new hour: with one regular in, you sit with her; with more, you choose */
@@ -291,10 +305,13 @@
   /* the furthest step you've reached wins */
   function hunch() {
     if (has('fact:blessing')) return `You know how to end this. On your break you'll choose who to watch the sunrise with. They need to have had their moment with you (a break at their place at 4♥) and all ${BOND.needs}♥. Before midnight on Friday.`;
+    if (has('fact:agathaSpell') && !has('night:11')) return `You found the hourglass. Agatha knows you were in there, and she's avoiding your eye. Give her time: she'll be ready to talk on ${L.DAYS[10].name}.`;
     if (has('fact:agathaStory')) return has('night:15') ? `Agatha has the clock key ready for you. Ask her for it.` : `Agatha will give you the clock key on ${L.DAYS[14].name}. Until then, get to know people.`;
     if (has('fact:agathaSpell')) return `You found the hourglass. Tell Agatha.`;
+    if ((has('fact:agathaNervous') || has('fact:kayLock')) && !has('night:8')) return `Agatha is hiding something in the back of her shop, but she checks that lock twice a night. From ${L.DAYS[7].name} she gets careless. Until then, get to know people.`;
     if (has('fact:agathaNervous')) return `Agatha is hiding something. Spend your break at her shop.`;
     if (has('fact:kayLock')) return `Kay built a vault lock on the bait shop's back room, and she can open it. Spend your break at Agatha's shop.`;
+    if ((has('fact:mabelBook') || has('fact:agathaSand') || has('fact:agathaClock')) && !has('night:4')) return `Agatha winds that clock, but she hardly knows you yet. She won't talk about it before ${L.DAYS[3].name}. Until then, get to know people.`;
     if (has('fact:mabelBook')) return `Agatha has had a book on time spells out of the library since 1926. Ask her about it.`;
     if (has('fact:agathaSand')) return `Agatha's been hauling white sand around. Ask Agatha what it's for.`;
     if (has('fact:agathaClock')) return `Agatha winds that clock. Ask her why it struck thirteen.`;
@@ -421,7 +438,8 @@
 
   /* ---------- the break ---------- */
   const finaleReady = () => has('fact:blessing') && has('rule:dawn') && !stormNight(); // nobody leaves the café in the storm
-  const placeOpen = p => !p.locked || has('fact:agathaNervous') || has('fact:kayLock');
+  const placeOpen = p => !p.locked || ((has('fact:agathaNervous') || has('fact:kayLock')) && S.loop >= (p.from || 1));
+  const placeWhy = p => (has('fact:agathaNervous') || has('fact:kayLock')) && p.early ? `${p.early} (Try again ${dayOf(p.from).name}.)` : p.locked;
   /* the break places: the shop, plus every love interest you've sat with */
   const breakPlaces = () => loves().filter(v => S.met[v.id] && v.place).map(v => v.place).concat(L.SHOP);
   /* her break scene: the highest "at" her hearts reach, whose need you meet */
@@ -643,7 +661,7 @@
       if (S.loop === 1) apply(['rule:clock13', 'prove:clock13']);
       S.screen = 'midnight'; N.haptic('heavy'); fx('gong'); striking = true; save(); render();
     },
-    nextNight() { nextNight(); save(); render(); },
+    nextNight() { if (gated()) return render(); nextNight(); save(); render(); },
 
     profile(el) {
       if (S.screen !== 'profile') S.pback = S.screen;
@@ -1109,7 +1127,7 @@
           const open = placeOpen(p), v = byPlace(p.id);
           return `<button class="place${open ? '' : ' locked'}" data-act="go" data-id="${p.id}" ${open ? '' : 'disabled'} style="background-image:linear-gradient(90deg,#2c1942f2 45%,#2c194299),url(art/places/${p.id}.jpg)">
             <span class="p-icon">${open ? p.icon : '🔒'}</span>
-            <span><b>${p.name}</b><small>${open ? p.desc : p.locked}</small>${v ? bond(v) : ''}</span>
+            <span><b>${p.name}</b><small>${open ? p.desc : placeWhy(p)}</small>${v ? bond(v) : ''}</span>
           </button>`;
         }).join('')}</div>
       </section>`;
@@ -1154,7 +1172,7 @@
     }
 
     else if (scr === 'midnight') {
-      const m = L.MIDNIGHT, left = LAST - S.loop, next = dayOf(S.loop + 1);
+      const m = L.MIDNIGHT, left = LAST - S.loop, next = dayOf(S.loop + 1), shut = gated();
       h = hud('Midnight') + `<section class="page midnight">
         <p class="kicker">✦ Midnight ✦</p>
         <h2 class="thirteen${striking ? ' strike' : ''}">XIII</h2>
@@ -1169,8 +1187,12 @@
         ${L.STORM && S.loop === L.STORM.night - 1 ? `<div class="fest-poster"><small>${L.STORM.icon} On the radio</small>${L.STORM.warn}</div>` : ''}
         ${S.loop === L.FESTIVAL_NIGHT - 1 ? `<div class="fest-poster"><small>${festival().icon} Posted on every lamppost</small>${festival().announce} Take someone on your break.</div>` : ''}
         ${casePanel(false)}
-        <button class="btn primary" data-act="nextNight">6 PM · ${next.name} →</button>
+        ${shut ? `<div class="gate"><b>☕ The café's closed till tomorrow</b>
+          <p>Fogbottom keeps café hours: two nights a day, until you've broken the curse once. ${next.name} opens in <span class="gate-time">${untilTomorrow()}</span>.</p>
+          <p class="gate-also">In the meantime, your Rules journal and the Scrapbook are open.</p></div>`
+          : `<button class="btn primary" data-act="nextNight">6 PM · ${next.name} →</button>`}
       </section>`;
+      watchGate(shut);
     }
 
     else if (scr === 'rules') {
@@ -1293,6 +1315,6 @@
   // sound may only start from a completed tap on iOS, so try on every tap and touch end
   ['click', 'touchend'].forEach(ev => document.addEventListener(ev, () => Music.start(), { capture: true, passive: true }));
 
-  window.LCDebug = { state: () => S, render }; // handy while testing in a browser
+  window.LCDebug = { state: () => S, render, gate: n => { localStorage.setItem(GATE, JSON.stringify({ day: today(), n })); render(); } }; // handy while testing in a browser
   renderMenu();
 })();

@@ -508,15 +508,15 @@ She looks more tired than yesterday, and she keeps glancing out of the window, u
       loved: { text: '"Oh, bless you." She downs it scalding.\n\n"You know what they say: a banshee only screams when something ends forever. So if you hear one tonight…" She stops. She snaps the watch shut. "Well. You won\'t. Good night!"', give: ['rule:scream', 'known:agatha'] },
       other: { text: '"Mm. Interesting choice." She drinks it anyway, eyes on the watch. "Lovely. Must dash. Busy night."' },
       asks: [
-        { id: 'clock', label: 'Ask why the clock struck thirteen', need: ['fact:agathaClock'], give: ['rule:witch13', 'fact:agathaNervous'],
+        { id: 'clock', label: 'Ask why the clock struck thirteen', need: ['fact:agathaClock', 'night:4'], give: ['rule:witch13', 'fact:agathaNervous'],
           text: 'Agatha drops her spoon. Then her watch. Then very nearly the mug.\n\n"Thirteen? Don\'t be silly, dear. Witches don\'t cast spells on Friday the 13th. Terrible luck. Everyone knows that."\n\nNobody asked her about spells.' },
-        { id: 'sand', label: 'Ask what all the sand is for', need: ['fact:agathaSand'], give: ['fact:agathaNervous'],
+        { id: 'sand', label: 'Ask what all the sand is for', need: ['fact:agathaSand', 'night:4'], give: ['fact:agathaNervous'],
           text: '"Sand? Bait. For sand worms. Very popular." She is sweating. "In the… sand worm… community."' },
-        { id: 'book', label: `Ask about her overdue library book`, need: ['fact:mabelBook'], give: ['rule:witch13', 'fact:agathaNervous'],
+        { id: 'book', label: `Ask about her overdue library book`, need: ['fact:mabelBook', 'night:4'], give: ['rule:witch13', 'fact:agathaNervous'],
           text: `"<em>The Held Night?</em> Overdue? Me?" Agatha laughs, very high. "Must be another A. Pell. Common name."
 
 It is not a common name. She checks her watch three times before she finishes her coffee.` },
-        { id: 'dawn', label: 'Tell her you found the hourglass', need: ['fact:agathaSpell'], give: ['rule:dawn', 'fact:agathaStory'], now: AGATHA_KEY,
+        { id: 'dawn', label: 'Tell her you found the hourglass', need: ['fact:agathaSpell', 'night:11'], give: ['rule:dawn', 'fact:agathaStory'], now: AGATHA_KEY,
           text: `Agatha looks at you for a long moment, and all the bustle goes out of her. She sits down on the stool by the register, which she has never once done.
 
 "It's for Bea," she says. "All of it. The sand, the book, the clock. It's always been for Bea."
@@ -947,7 +947,8 @@ A beat. "That's a lie, darling. I haven't had one since 1891. But it's a good li
   LC.HOURS = ['6 PM', '7 PM', '8 PM', '9 PM', '10 PM'];
 
   /* ---------- the one place that isn't a person's: the mystery ---------- */
-  LC.SHOP = { id: 'shop', name: 'Pell\'s Bait & Hex', icon: '🪱', desc: 'Closed. Lights on in the back.', locked: 'You have no reason to snoop… yet.' };
+  LC.SHOP = { id: 'shop', name: 'Pell\'s Bait & Hex', icon: '🪱', desc: 'Closed. Lights on in the back.', locked: 'You have no reason to snoop… yet.',
+    from: 8, early: 'The back room door is locked tight. Agatha checks it twice every night.' }; // the hourglass waits until the second week
 
   LC.SCENES = {
     shopFind: { title: 'Pell\'s Bait & Hex', text: 'The bait shop door is unlocked. Of course it is. It\'s Fogbottom.\n\nPast the worm fridge and a rack of rubber frogs, the back room has a steel door, far too much door for a bait shop. Tonight it\'s standing ajar. Behind it, taller than you, is an hourglass. Fine white sand. Brass fittings. It hums.\n\nIt\'s almost empty. The last of the sand is trickling down, grain by grain, and a little brass plate on the base says, in Agatha\'s handwriting, <em>FRIDAY THE 13TH</em>.\n\nTucked into the brass fittings is an old photograph, soft and brown with age: two young women on the clock tower steps. One is seven feet of stone in a work jacket, scowling at the camera. The other is small and grinning, in a fishing vest. On the back, in pencil: <em>Bea and me. Spring, 1925.</em>\n\nSo much for witches not casting spells on Friday the 13th.' },
@@ -1267,16 +1268,18 @@ A beat. "That's a lie, darling. I haven't had one since 1891. But it's a good li
     { n: 6, title: `Vampires Don't Have Houseplants` },
   ];
 
+  /* pacing the curse across the month (see the needs on Agatha's asks and LC.SHOP.from):
+     night 4 Agatha will talk about the clock, night 8 the back room is left open, night 11 she tells you everything, night 15 the key */
   LC.HOWTO = [
     `<b>Profiles.</b> Tap anyone's portrait (📖) to see everything you know about them. It fills in as you get to know them.`,
-    '<b>You have four weeks.</b> Saturday the 16th to Friday the 13th, 6 PM to midnight every night. At midnight on Friday the 13th, the curse comes due. Tap the date in the corner to see your calendar.',
+    '<b>You have four weeks.</b> Saturday the 16th to Friday the 13th, 6 PM to midnight every night. At midnight on Friday the 13th, the curse comes due. Tap the date in the corner to see your calendar. The café opens for <b>two nights a day</b>, so the month plays out over about two weeks; once you\'ve broken the curse, it stays open as long as you like.',
     '<b>Two or three regulars come in every hour.</b> You sit with one. Some people only turn up once you know where to look.',
     '<b>Serve a drink.</b> Her favourite gets you more. Then make it yourself: steam, pour, shake, and trace latte art on the foam with your finger. A Perfect drink makes an impression, and a heart in the foam says something. (Rather skip it? Turn on <b>Quick serve</b> below.) <b>Ask one question</b> per visit. New questions open up as you learn more.',
-    '<b>Rules.</b> Fogbottom runs on rules about monsters. Some are true, some are rumors. Your Rules journal stamps each one when you prove it.',
+    '<b>Rules.</b> Fogbottom runs on rules about monsters, and not all of them hold up. Your Rules journal stamps each one once you\'ve seen for yourself: <b>TRUE</b> if it\'s real, <b>RUMOR</b> if it turned out to be nonsense.',
     `<b>The tip jar.</b> Everyone tips in sugar (🪙): more for a Perfect drink, a little extra for their favourite. Spend it at the Fog Market on Sunday nights, on presents for the people you like.`,
     '<b>Your break, at 11 PM.</b> Spend it with someone you\'ve met, or go somewhere you shouldn\'t.',
-    '<b>Hearts.</b> Everyone remembers you, and every ♥ lasts all month. Each person can only warm to you by one ♥ a night, so take your time. At 4♥ a break at her place becomes your moment; win her to 5♥ after that, and she might watch the sunrise with you.',
-    '<b>Breaking the curse.</b> Find out what\'s happening to the gargoyle on the clock tower, and break the curse before midnight on Friday the 13th. Your Rules journal tracks every step, and the clues you\'ve found around town.',
+    '<b>Hearts.</b> Everyone remembers you, and every ♥ lasts all month. Each person can only warm to you by one ♥ a night, so take your time. At 4♥ a break at her place becomes your moment; win her to 5♥ after that, and she might watch the sunrise with you. Not everyone in Fogbottom is looking for love: Dot, Marigold and Agatha are friends, not sweethearts. Everyone you meet knows something that helps you break the curse.',
+    '<b>Breaking the curse.</b> Find out what\'s happening to the gargoyle on the clock tower, and break the curse before midnight on Friday the 13th. The trail unfolds over the month, so there\'s time to fall for someone first. Once you have the key, every break asks if tonight\'s the night; say <b>not yet</b> and take a normal break instead, right up to Friday. Your Rules journal tracks every step, and the clues you\'ve found around town.',
   ];
 
   /* ---------- town festivals: one a season, picked by the real month when you start a week ----------

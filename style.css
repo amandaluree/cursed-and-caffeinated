@@ -203,6 +203,11 @@ body.hud-on .mute { display: none; }
 .remember h3 { margin-top: 12px; }
 .learned { list-style: none; padding: 0; margin: 0 0 8px; display: flex; flex-direction: column; gap: 8px; font-size: 18px; line-height: 1.4; }
 .learned .stamped.true { color: #6fe08f; } .learned .stamped.rumor { color: #c48af0; }
+.gate { background: #ffffff0d; border: 2px dashed #ffffff2e; border-radius: 14px; padding: 12px 14px; margin-top: 14px; text-align: center; }
+.gate b { font-size: 19px; }
+.gate p { margin: 8px 0 0; }
+.gate-time { font-weight: 700; white-space: nowrap; }
+.gate-also { color: var(--muted); font-size: 15px; font-style: italic; }
 .resets { color: var(--muted); font-size: 16px; font-style: italic; margin: 6px 0 0; }
 .hunch { background: var(--paper); color: var(--paper-ink); border: 2px solid #000; box-shadow: 3px 3px 0 #000; border-radius: 6px; padding: 10px 14px;
   font-family: var(--type); font-size: 17px; line-height: 1.45; transform: rotate(-.6deg); }
