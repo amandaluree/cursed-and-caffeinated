@@ -1549,6 +1549,7 @@ A beat. "That's a lie, darling. I haven't had one since 1891. But it's a good li
       ['FACTS.mabelLamp', `The green lamp in the library won't turn off. Mabel unplugged it. It's still on.`],
       ['RULES.scream.proof', 'Nova told you what she hears at midnight: a lamp, clicking off.'],
       ['MIDNIGHT.knows', 'You know what Nova hears now: a lamp, clicking off.'],
+      ['RULES.moth.proof', 'Every light in Fogbottom went out, and Mabel walked home by the moon.'],
 
       /* Dot */
       ['VISITORS.dot.asks.clock.text', { swap: ['Same year Bea was cursed, now that I think of it.', 'Same year Hester Moth ran a man out of the library with a lamp, now that I think of it.'] }],
