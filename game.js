@@ -409,29 +409,46 @@
   const readyLoves = () => loves().filter(v => S.met[v.id] && v.ending && !notReady(v));
   /* the journal: three tabs, picked from the menu on the HUD */
   let jmenu = false; // the menu is open
-  const JTABS = [['steps', '🗝️', 'The steps', 'Breaking the curse, step by step', 'Steps'], ['clues', '🔍', 'Clues & casebook', 'What you know, and who you suspect', 'Clues'], ['rules', '📜', 'Rules & rumors', 'What Fogbottom says about monsters', 'Rules']];
-  const jtab = () => (JTABS.some(t => t[0] === S.tab) ? S.tab : 'steps');
+  const JTABS = [['steps', '🗝️', 'The steps', 'Breaking the curse, step by step'], ['casebook', '🔍', 'Clues & casebook', 'What you know, and who you suspect'], ['rules', '📜', 'Rules & rumors', 'What Fogbottom says about monsters']];
+  /* the journal's pages, in swipe order: the menu above opens three of them */
+  const JPANES = [['steps', '🗝️', 'Steps'], ['casebook', '📓', 'Casebook'], ['clues', '🔍', 'Clues'], ['people', '👥', 'People'], ['rules', '📜', 'Rules']];
+  const jtab = () => (JPANES.some(t => t[0] === S.tab) ? S.tab : 'steps');
+
+  /* ---------- swiping ----------
+     A screen split into pages has one .swipe area. data-prev / data-next say what a swipe right / left does:
+     "act|key=value", run like a tap on a button with those data- attributes. Tabs and arrows still work too. */
+  let slide = null; // 'next' or 'prev': the next paint slides the new page in from that side
+  const turnAttrs = (list, at, act, key) => {
+    const i = list.findIndex(x => x[0] === at), p = list[i - 1], n = list[i + 1];
+    return `${p ? ` data-prev="${act}|${key}=${p[0]}"` : ''}${n ? ` data-next="${act}|${key}=${n[0]}"` : ''}`;
+  };
+  const slideFrom = (list, from, to) => { const a = list.findIndex(x => x[0] === from), b = list.findIndex(x => x[0] === to); if (a !== b && !slide) slide = b > a ? 'next' : 'prev'; };
+  /* a row of tabs: icon over a short word, the current one lit */
+  const tabBar = (list, at, act, badge) => `<nav class="pg-tabs" role="tablist">${list.map(([id, ic, name]) => `<button role="tab" aria-selected="${id === at}" class="${id === at ? 'on' : ''}" data-act="${act}" data-tab="${id}"><span aria-hidden="true">${ic}</span>${name}${badge && badge(id) ? `<em class="badge">${badge(id)}</em>` : ''}</button>`).join('')}</nav>`;
+  const pageDots = (n, at) => `<div class="pg-dots" aria-hidden="true">${Array.from({ length: n }, (_, k) => `<i class="${k === at ? 'on' : ''}"></i>`).join('')}</div>`;
   /* the casebook: your own marks, like a detective's notebook */
-  const MARKS = [['', '', 'Tap to mark'], ['maybe', '❓', 'Maybe'], ['no', '✗', 'Ruled out'], ['yes', '★', 'It\'s them']];
+  const MARKS = [['', '', 'Tap to mark'], ['maybe', '?', 'Maybe'], ['no', '✗', 'Ruled out'], ['yes', '✓', 'It\'s them']];
   const markOf = (k, id) => ((S.notes || {})[k] || {})[id] || '';
   const markWord = (k, m) => (k === 'how' && m[0] === 'yes' ? 'This is how' : m[2]);
   const markChip = (k, id) => { const m = MARKS.find(x => x[0] === markOf(k, id)); return m[0] ? `<span class="cb-mark m-${m[0]}">${m[1]} ${markWord(k, m)}</span>` : ''; };
   const byMark = k => (a, b) => { const r = id => ({ yes: 0, maybe: 1, '': 2, no: 3 })[markOf(k, id)]; return r(a.id) - r(b.id); };
   function casebook() {
     const people = L.VISITORS.filter(v => S.met[v.id]);
-    const row = (k, id, inner, c) => { const m = MARKS.find(x => x[0] === markOf(k, id)); return `<button class="cb-row m-${m[0] || 'none'}" data-act="note" data-k="${k}" data-id="${id}" ${c ? `style="--c:${c}"` : ''} aria-label="${markWord(k, m)}. Tap to change">${inner}<span class="cb-mark m-${m[0] || 'none'}">${m[1] || '○'} ${markWord(k, m)}</span></button>`; };
+    /* a grid of faces (and of ways to break it): each tap goes maybe, ruled out, it's them, blank */
+    const tile = (k, id, inner, name, c) => { const m = MARKS.find(x => x[0] === markOf(k, id)); return `<button class="cb-tile m-${m[0] || 'none'}" data-act="note" data-k="${k}" data-id="${id}" ${c ? `style="--c:${c}"` : ''} aria-label="${name}: ${markWord(k, m)}. Tap to change">${inner}${m[0] ? `<span class="cb-badge m-${m[0]}" aria-hidden="true">${m[1]}</span>` : ''}</button>`; };
     return `<div class="casebook">
       <div class="case-top"><small>Your casebook</small><b>Who, and how?</b></div>
-      <p class="muted small">Your own notes. Tap to mark: ❓ maybe, ✗ ruled out, ★ that's it. On the big night you'll have one try to name who the curse is on and how it breaks, and your marks will be there to help.</p>
+      <p class="muted small">Your own notes. Tap a face to mark it: <b>?</b> maybe, <b>✗</b> ruled out, <b>✓</b> that's it. On the big night you get one try, and your marks will be there to help.</p>
       <h4>Who is the curse on?</h4>
-      <div class="cb-list">${people.map(v => row('who', v.id, `${portrait(v, 'xs')}<span class="cb-text"><b>${v.name}</b><small>${v.what.split(' · ')[0]}</small></span>`, v.color)).join('')}</div>
+      <div class="cb-grid">${people.map(v => tile('who', v.id, `${portrait(v, 'sm')}<b>${v.name}</b>`, v.name, v.color)).join('')}</div>
       <h4>How does it break?</h4>
-      <div class="cb-list">${L.CURES.map(c => has('rule:' + c.rule)
-        ? row('how', c.id, `<span class="p-icon">${c.icon}</span><span class="cb-text"><b>${c.label}</b><small>${L.RULES[c.rule].text}</small></span>`)
-        : `<div class="cb-row locked"><span class="p-icon">🔒</span><span class="cb-text"><b>???</b><small>A way to break a curse you haven't heard about yet.</small></span></div>`).join('')}</div>
+      <div class="cb-grid how">${L.CURES.map(c => has('rule:' + c.rule)
+        ? tile('how', c.id, `<span class="p-icon">${c.icon}</span><b>${c.label}</b>`, c.label)
+        : `<div class="cb-tile locked"><span class="p-icon">🔒</span><b>Not heard yet</b></div>`).join('')}</div>
     </div>`;
   }
   /* the town clues, all of them (the Clues tab) */
+  let clueOpen = null; // the town clue you tapped, read out under the grid
   function cluesPanel() {
     const clues = townClues(), got = clues.filter(c => c.got).length;
     const known = clues.filter(c => !c.got && c.who && S.met[c.who.id]), hidden = clues.filter(c => !c.got).length - known.length;
@@ -439,7 +456,13 @@
       <div class="case-top"><small>Clues around town</small><b>${got} / ${clues.length}</b></div>
       <div class="case-bar thin">${clues.map(c => `<i class="${c.got ? 'on' : ''}"></i>`).join('')}</div>
       <p class="muted small">Not needed to win, but each one brings someone to the clock tower on the big night.</p>
-      <ul class="clue-list">${clues.filter(c => c.got).map(c => `<li class="got">🧠 ${L.FACTS[c.f]}</li>`).join('')}${known.map(c => `<li>🔒 Something ${c.who.name} knows. Keep asking.</li>`).join('')}${hidden ? `<li>🔒 ${hidden} more, from people you haven't met yet.</li>` : ''}</ul>
+      <div class="cb-grid clue-grid">${clues.map(c => {
+        const met = c.who && S.met[c.who.id], on = clueOpen === c.f;
+        return met ? `<button class="cb-tile${c.got ? ' m-got' : ' m-no-yet'}${on ? ' open' : ''}" data-act="clue" data-f="${c.f}" style="--c:${c.who.color}" aria-expanded="${on}" aria-label="${c.who.name}: ${c.got ? 'read the clue' : 'not found yet'}">${portrait(c.who, 'sm')}<b>${c.who.name}</b><span class="cb-badge ${c.got ? 'm-yes' : 'm-lock'}" aria-hidden="true">${c.got ? '✓' : '🔒'}</span></button>`
+          : `<div class="cb-tile locked"><span class="p-icon">❔</span><b>Not met</b></div>`;
+      }).join('')}</div>
+      ${(c => c ? `<p class="clue-open${c.got ? '' : ' muted'}">${c.got ? '🧠 ' + L.FACTS[c.f] : `🔒 Something ${c.who.name} knows. Keep asking.`}</p>`
+        : `<p class="muted small clue-tip">Tap a face to read what they told you.${hidden ? ` ${hidden} more from people you haven't met yet.` : ''}</p>`)(clues.find(c => c.f === clueOpen))}
     </div>`;
   }
   /* full: every step (the journal's Steps tab); otherwise the bar and what to do next (midnight) */
@@ -458,7 +481,7 @@
       ${full ? `<ol class="case-steps">${steps.map(step).join('')}</ol>` : at >= 0 ? `<p class="case-next"><small>Next</small>${hunch()}</p>` : ''}
       <div class="case-clues"><div class="case-top"><small>Clues around town</small><b>${got} / ${clues.length}</b></div>
         <div class="case-bar thin">${clues.map(c => `<i class="${c.got ? 'on' : ''}"></i>`).join('')}</div>
-        ${full ? `<button class="btn ghost small" data-act="rules" data-tab="clues">🔍 See your clues and casebook ›</button>` : `<p class="muted small">Not needed to win, but each one brings someone to the clock tower on the big night.</p>`}
+        ${full ? `<button class="btn ghost small" data-act="rules" data-tab="clues">🔍 See your clues ›</button>` : `<p class="muted small">Not needed to win, but each one brings someone to the clock tower on the big night.</p>`}
       </div>
       ${full && has('fact:blessing') ? `<p class="case-ready"><small>Ready to watch the sunrise with you</small>${ready.length ? ready.map(v => v.name).join(', ') + ', or the whole town.' : `The whole town. For a sweetheart, win ${BOND.needs}♥ and have your moment together.`}</p>` : ''}
     </div>`;
@@ -485,6 +508,11 @@
   const fx = name => window.Sfx && Sfx.play(name);
   const QUICK = 'lc-quick-v1', BREWS = 'lc-brew-v1';
   const quickServe = () => localStorage.getItem(QUICK) === 'on';
+  /* Larger text: for anyone who'd rather not squint. Everything is compact by default. */
+  const BIG = 'lc-bigtext-v1';
+  const bigText = () => localStorage.getItem(BIG) === 'on';
+  const drawBig = () => document.documentElement.classList.toggle('big-text', bigText());
+  drawBig();
   /* Perfect pours, counted across every week: they earn new latte art */
   function loadBrews() { try { return JSON.parse(localStorage.getItem(BREWS)) || {}; } catch (e) { return {}; } }
   const artShapes = () => (L.ART_UNLOCKS || [['heart', 0]]).filter(([, n]) => (loadBrews().perfect || 0) >= n).map(([k]) => k);
@@ -811,7 +839,7 @@
     meBack() { S.screen = S.mback || 'shift'; S.mback = null; save(); render(); },
     journal() { jmenu = !jmenu; N.haptic('light'); render(); },
     rules(el) {
-      if (S.screen !== 'rules') S.back = S.screen;
+      if (S.screen !== 'rules') { S.back = S.screen; slide = null; } else slideFrom(JPANES, jtab(), el && el.dataset.tab);
       S.screen = 'rules'; S.tab = (el && el.dataset.tab) || jtab(); jmenu = false;
       if (S.tab === 'rules') S.rulesSeen = ruleCount() + provenCount();
       sheet = null; save(); render(); window.scrollTo(0, 0);
@@ -828,14 +856,18 @@
     again() { newRun(); S.page = L.PROLOGUE.length; startNight(); save(); render(); },
 
     title() { S = null; menuScreen = 'title'; renderMenu(); },
-    howto() { S = null; menuScreen = 'howto'; renderMenu(); },
+    clue(el) { clueOpen = clueOpen === el.dataset.f ? null : el.dataset.f; N.haptic('light'); render(); },
+    howto() { S = null; menuScreen = 'howto'; howAt = 0; renderMenu(); },
+    howTurn(el) { const d = +el.dataset.d; howAt = clamp(howAt + d, 0, L.HOWTO.length); if (!slide) slide = d > 0 ? 'next' : 'prev'; fx('swish'); renderMenu(); },
+    meTab(el) { slideFrom(ME_TABS, meTab, el.dataset.tab); meTab = el.dataset.tab; N.haptic('light'); render(); },
     book() { S = null; menuScreen = 'book'; renderMenu(); window.scrollTo(0, 0); },
-    bookTab(el) { bookTab = el.dataset.tab; N.haptic('light'); renderMenu(); },
+    bookTab(el) { slideFrom(BOOK_TABS, bookTab, el.dataset.tab); bookTab = el.dataset.tab; N.haptic('light'); renderMenu(); },
     bookWho(el) { bookAt = +el.dataset.i; fx('swish'); renderMenu(); },
-    bookTurn(el) { bookAt += +el.dataset.d; fx('swish'); renderMenu(); },
+    bookTurn(el) { const d = +el.dataset.d; if (!slide) slide = d > 0 ? 'next' : 'prev'; bookAt += d; fx('swish'); renderMenu(); },
     myPr(el) { player.pr = el.dataset.g; savePlayer(); N.haptic('light'); renderMenu(); if (player.pr === 'own') { const i = document.getElementById('my-pr'); i && i.focus(); } },
     sfx() { window.Sfx && Sfx.toggle(); N.haptic('light'); S ? render() : renderMenu(); },
     spice(el) { const want = el && el.dataset.g ? el.dataset.g : tasteful() ? 'steamy' : 'tasteful'; localStorage.setItem(SPICE, want); N.haptic('light'); fx('clink'); S ? render() : renderMenu(); },
+    bigText() { localStorage.setItem(BIG, bigText() ? 'off' : 'on'); drawBig(); N.haptic('light'); fx('clink'); S ? render() : renderMenu(); },
     quick() { localStorage.setItem(QUICK, quickServe() ? 'off' : 'on'); N.haptic('light'); fx('clink'); S ? render() : renderMenu(); },
     myLook(el) { player.look = el.dataset.id; savePlayer(); N.haptic('light'); renderMenu(); },
   };
@@ -868,9 +900,11 @@
     : scr === 'me' && S.mback && S.mback !== 'me' ? timeOf(S.mback) : scr === 'rules' && S.back && S.back !== 'rules' ? timeOf(S.back) : '11 PM');
   function hud(time) {
     const n = unseenRules();
+    /* the pages you step away to get a back button up top, beside the day and the time */
+    const back = { rules: 'back', me: 'meBack', profile: 'profileBack' }[S.screen];
     return `<header class="hud">
-      <button class="when${isLastNight() ? ' last' : ''}${S.screen === 'me' ? ' on' : ''}" data-act="me" aria-label="${dayOf(S.loop).name}. Your calendar"><small>${dayOf(S.loop).short}</small><b>${dayOf(S.loop).date}</b></button>
-      <div class="clock">${time}</div>
+      ${back ? `<button class="hud-back" data-act="${back}" aria-label="Back">‹</button>` : ''}
+      <button class="when${isLastNight() ? ' last' : ''}${S.screen === 'me' ? ' on' : ''}" data-act="me" aria-label="${dayOf(S.loop).name}, ${time}. Your calendar"><small>${dayOf(S.loop).short} ${dayOf(S.loop).date}</small><b class="clock">${time}</b></button>
       ${time === 'Midnight' ? '' : `<span class="jar${popJar ? ' pop' : ''}" role="img" aria-label="${sugar()} sugar in the tip jar">${icon('jar', '🪙')}<b>${sugar()}</b></span>`}
       <button class="music-btn" data-act="music">${musicIcon()}</button>
       <button class="rules-btn${S.screen === 'rules' || jmenu ? ' on' : ''}" data-act="journal" aria-haspopup="menu" aria-expanded="${jmenu}" ${n ? `aria-label="Journal, ${n} new"` : 'aria-label="Journal"'}>📜<span>Journal</span><i class="caret" aria-hidden="true">▾</i>${n && !jmenu ? `<em class="badge" aria-hidden="true">${n}</em>` : ''}</button>
@@ -973,8 +1007,8 @@
     return { got: items.filter(Boolean).length, all: items.length };
   }
   /* the scrapbook is a book: tabs along the top, and the sweethearts section is one page each */
-  const BOOK_TABS = [['loves', '💕', 'Sweethearts'], ['curses', '🗝️', 'Curses'], ['fests', '🎉', 'Festivals'], ['gifts', '🎁', 'Presents'], ['rules', '📜', 'Rules']];
-  let bookTab = 'loves', bookAt = 0;
+  const BOOK_TABS = [['loves', '💕', 'Hearts'], ['curses', '🗝️', 'Curses'], ['fests', '🎉', 'Festivals'], ['gifts', '🎁', 'Presents'], ['rules', '📜', 'Rules']];
+  let bookTab = 'loves', bookAt = 0, howAt = 0;
   function bookPage() {
     bookFrom(loadSave());
     const e = bookEntries(), t = bookTally(), now = festNow();
@@ -1024,7 +1058,7 @@
     const p = people[bookAt];
     const body = bookTab === 'loves' ? `
         <p class="muted small">A page for each sweetheart. Tap a face, or turn the pages.</p>
-        <div class="bk-strip">${people.map((x, k) => `<button class="bk-thumb${k === bookAt ? ' on' : ''}${x.met ? '' : ' unmet'}${count(x.items) === x.items.length ? ' done' : ''}" data-act="bookWho" data-i="${k}" style="--c:${x.v.color}" aria-label="${x.met ? x.v.name : 'Not met yet'}">${portrait(x.v, 'xs')}</button>`).join('')}</div>
+        <div class="bk-strip no-swipe">${people.map((x, k) => `<button class="bk-thumb${k === bookAt ? ' on' : ''}${x.met ? '' : ' unmet'}${count(x.items) === x.items.length ? ' done' : ''}" data-act="bookWho" data-i="${k}" style="--c:${x.v.color}" aria-label="${x.met ? x.v.name : 'Not met yet'}">${portrait(x.v, 'xs')}</button>`).join('')}</div>
         <div class="bk-turn">
           <button class="btn ghost" data-act="bookTurn" data-d="-1" ${bookAt === 0 ? 'disabled' : ''} aria-label="Previous page">‹</button>
           <span>Page ${bookAt + 1} of ${people.length}</span>
@@ -1043,14 +1077,16 @@
       <p class="muted">Everything you've found, in every month you've worked. Some things only happen with the right person, on the right night, or at the right time of year. Play again to fill it in.</p>
       <div class="bk-total"><b>${t.got}<small> / ${t.all}</small></b><span class="bk-bar"><i style="width:${Math.round(100 * t.got / t.all)}%"></i></span></div>
       <nav class="bk-tabs" role="tablist">${BOOK_TABS.map(([id, ic, name]) => `<button role="tab" aria-selected="${id === bookTab}" class="${id === bookTab ? 'on' : ''}" data-act="bookTab" data-tab="${id}"><span>${ic}</span>${name}<small>${tabGot[id][0]}/${tabGot[id][1]}</small></button>`).join('')}</nav>
-      <div class="bk-section">${body}</div>
-      <button class="btn" data-act="title">← Title screen</button>
+      <div class="bk-section swipe"${bookTab === 'loves' ? `${bookAt > 0 ? ' data-prev="bookTurn|d=-1"' : ''}${bookAt < people.length - 1 ? ' data-next="bookTurn|d=1"' : ''}` : turnAttrs(BOOK_TABS, bookTab, 'bookTab', 'tab')}>${body}</div>
+      <button class="btn primary" data-act="title">← Title screen</button>
     </section>`;
   }
 
   /* ---------- you: your name tag, the week on a calendar, and a diary of each night ---------- */
   const FULL_MOON = L.FULL_MOON; // Tess comes in as a wolf
   const diaryDay = () => { S.diary = S.diary || {}; return (S.diary[S.loop] = S.diary[S.loop] || { sat: [], brk: null }); };
+  const ME_TABS = [['cal', '📅', 'Calendar'], ['diary', '📖', 'Diary'], ['jar', '🪙', 'Tips'], ['settings', '⚙️', 'Settings']];
+  let meTab = 'cal';
   function mePage() {
     const p = S.player || player, f = festival(), left = LAST - S.loop + 1;
     const now = new Date(), mName = (k, o) => new Date(now.getFullYear(), now.getMonth() + k, 1).toLocaleString('en-US', { month: o || 'long' });
@@ -1080,15 +1116,17 @@
           <p class="me-pr">${esc(myPronouns(p))}</p>
         </div>
       </div>
-      <div class="calendar">
+      ${tabBar(ME_TABS, meTab, 'meTab')}
+      <div class="swipe"${turnAttrs(ME_TABS, meTab, 'meTab', 'tab')}>
+      ${meTab === 'cal' ? `<div class="calendar">
         <div class="cal-top"><span class="ring"></span><span class="ring"></span><b>${mName(0)} · ${mName(1)}</b><small>${L.TOWN} · ${L.CAFE}</small></div>
         <ol class="cal-days">${cells}</ol>
         <div class="cal-left${isLastNight() ? ' last' : ''}">${isLastNight() ? `<b>Last night</b><span>The curse comes due at midnight.</span>` : `<b>${left}</b><span>nights left, counting tonight.<br>The curse comes due at midnight on Friday the 13th.</span>`}</div>
         ${ahead ? `<ul class="cal-ahead">${ahead}</ul>` : ''}
-      </div>
-      <h3>Your month so far</h3>
-      <ul class="diary">${diary || '<li><p class="muted">Nothing yet. Go sit with someone.</p></li>'}</ul>
-      <h3>The tip jar</h3>
+      </div>`
+      : meTab === 'diary' ? `<h3>Your month so far</h3>
+      <ul class="diary">${diary || '<li><p class="muted">Nothing yet. Go sit with someone.</p></li>'}</ul>`
+      : meTab === 'jar' ? `<h3>The tip jar</h3>
       <div class="me-jar">
         <p><span class="jar big">${icon('jar', '🪙')}<b>${sugar()}</b></span> sugar, from tips. ${L.MARKET ? `Spend it at the Fog Market on Sunday nights${S.loop > L.MARKET.nights[L.MARKET.nights.length - 1] ? ' (the last one has been and gone this month)' : ''}.` : ''}</p>
         ${pocket().length ? `<p class="muted small">In your apron pocket, to give at the counter:</p><ul class="pocket">${pocket().map(id => byId(L.GIFTS, id)).filter(Boolean).map(g => `<li>${g.icon} <b>${g.name}</b> <small>for ${vis(g.for).name}</small></li>`).join('')}</ul>` : ''}
@@ -1099,9 +1137,10 @@
         <li><b>${nProven}</b><small>proven</small></li>
         <li><b>${nMet}</b><small>love interests met</small></li>
         <li><b>${endingsFound()}/${loves().filter(v => v.ending).length + 1}</b><small>endings found</small></li>
-      </ul>
-      ${settings()}
-      <button class="btn" data-act="meBack">← Back</button>
+      </ul>`
+      : settings()}
+      </div>
+      <button class="btn primary" data-act="meBack">← Back</button>
     </section>`;
   }
 
@@ -1111,6 +1150,7 @@
     return `<h3>Settings</h3><div class="settings">
       ${sw('sfx', !!(window.Sfx && Sfx.on()), 'Sound effects', 'The door bell, pouring, steaming, the clock. Separate from the music.')}
       ${sw('spice', !tasteful(), 'Steamy scenes', tasteful() ? 'Off: love scenes stop at the door and pick up afterwards. The story is the same.' : 'On: love scenes play out in full. Turn off to skip to afterwards.')}
+      ${sw('bigText', bigText(), 'Larger text', 'Bigger words in the story, the journal and the scrapbook.')}
       ${sw('quick', quickServe(), 'Quick serve', 'Skip making the drinks: every drink comes out Good. The story is the same.')}
     </div>`;
   }
@@ -1154,7 +1194,7 @@
       <ul class="learned">${rules.map(id => `<li class="${S.rules[id].proven ? 'stamped ' + L.RULES[id].truth : ''}">📜 ${L.RULES[id].text}${S.rules[id].proven ? ` <b>${stampWord(id)}</b>` : ''}</li>`).join('')}${facts.map(f => `<li>🧠 ${L.FACTS[f]}</li>`).join('')}</ul>` : ''}
       ${moments.length || talks.length || ended || presents ? `<h3>Your time together</h3>
       <ul class="prof-time">${ended ? `<li class="sun">🌅 In another month, you watched the sunrise together: <em>${v.ending.title}</em></li>` : ''}${moments.map(t => `<li>✦ Your break together: <b>${t}</b></li>`).join('')}${presents}${talks.map(t => `<li>💬 ${t}</li>`).join('')}</ul>` : ''}
-      <button class="btn" data-act="profileBack">← Back</button>
+      <button class="btn primary" data-act="profileBack">← Back</button>
     </section>`;
   }
 
@@ -1207,9 +1247,14 @@
     } else if (menuScreen === 'howto') {
       h = `<section class="page">
         <h2>How to play</h2>
-        <ol class="howto">${L.HOWTO.map(x => `<li>${x}</li>`).join('')}</ol>
-        ${settings()}
-        <button class="btn primary" data-act="title">Got it</button>
+        ${(n => `<div class="swipe how-deck"${howAt > 0 ? ` data-prev="howTurn|d=-1"` : ''}${howAt < n - 1 ? ` data-next="howTurn|d=1"` : ''}>
+          ${howAt < L.HOWTO.length ? `<div class="how-card"><small>${howAt + 1} of ${L.HOWTO.length}</small><p>${L.HOWTO[howAt]}</p></div>` : settings()}
+        </div>
+        ${pageDots(n, howAt)}
+        <div class="pg-turn">
+          <button class="btn ghost" data-act="howTurn" data-d="-1" ${howAt ? '' : 'disabled'} aria-label="Previous">‹</button>
+          ${howAt < n - 1 ? `<button class="btn primary" data-act="howTurn" data-d="1">Next ›</button>` : `<button class="btn primary" data-act="title">Got it</button>`}
+        </div>`)(L.HOWTO.length + 1)}
       </section>`;
     }
     const back = { you: 'title', howto: 'title', book: 'title' }[menuScreen];
@@ -1329,9 +1374,10 @@
           <button class="btn ${open ? 'ghost' : 'act'}" data-act="market">${open ? 'Go on your own' : `${L.MARKET.icon} Go to the market`}</button>
         </div>
         <h3 class="or-go">Or go somewhere</h3>`)(marketOpening()) : ''}
-        <div class="places">${(stormNight() ? [] : breakPlaces()).map(p => {
+        ${stormNight() ? '' : `<p class="swipe-hint">Swipe for more places ›</p>`}
+        <div class="places carousel no-swipe">${(stormNight() ? [] : breakPlaces().slice().sort((a, b) => placeOpen(b) - placeOpen(a))).map(p => {
           const open = placeOpen(p), v = byPlace(p.id);
-          return `<button class="place${open ? '' : ' locked'}" data-act="go" data-id="${p.id}" ${open ? '' : 'disabled'} style="background-image:linear-gradient(90deg,#2c1942f2 45%,#2c194299),url(art/places/${p.id}.jpg)">
+          return `<button class="place${open ? '' : ' locked'}" data-act="go" data-id="${p.id}" ${open ? '' : 'disabled'} style="background-image:linear-gradient(180deg,#2c194222 15%,#2c1942f2 70%),url(art/places/${p.id}.jpg)">
             <span class="p-icon">${open ? p.icon : '🔒'}</span>
             <span><b>${p.name}</b><small>${open ? p.desc : placeWhy(p)}</small>${v ? bond(v) : ''}</span>
           </button>`;
@@ -1426,9 +1472,10 @@
       const facts = Object.keys(L.FACTS).filter(f => S.facts[f]);
       const n = unseenRules();
       const body = tab === 'steps' ? casePanel(true)
-        : tab === 'clues' ? `${casebook()}${cluesPanel()}
-        ${facts.length ? `<h3>What you know</h3><ul class="learned">${facts.map(f => `<li>🧠 ${L.FACTS[f]}</li>`).join('')}</ul>` : ''}
-        <h3>The people</h3>
+        : tab === 'casebook' ? casebook()
+        : tab === 'clues' ? `${(own => own.length ? `<h3>What you know</h3><ul class="learned">${own.map(f => `<li>🧠 ${L.FACTS[f]}</li>`).join('')}</ul>` : '')(facts.filter(f => !L.FINALE.pieces.some(([p]) => p === f)))}
+        ${cluesPanel()}`
+        : tab === 'people' ? `
         <p class="muted small">Tap anyone to see everything you know about them.</p>
         <div class="people">
           <div class="person you-card" style="--c:${(byId(L.LOOKS, S.player.look) || L.LOOKS[0]).color}">${me()}<div><b>${esc(S.player.name || 'You')}</b><small class="muted">${esc(myPronouns(S.player))} · night barista at The Last Drop</small></div></div>
@@ -1447,9 +1494,9 @@
       h = hud(timeOf(S.back)) + `<section class="page rules">
         <p class="kicker">Kept behind the register</p>
         <h2>Your Journal</h2>
-        <nav class="j-tabs" role="tablist">${JTABS.map(([id, ic, name, , short]) => `<button role="tab" aria-selected="${id === tab}" aria-label="${name}" class="${id === tab ? 'on' : ''}" data-act="rules" data-tab="${id}">${ic} ${short}${id === 'rules' && n ? ` <em class="badge">${n}</em>` : ''}</button>`).join('')}</nav>
-        ${body}
-        <button class="btn" data-act="back">← Back to work</button>
+        ${tabBar(JPANES, tab, 'rules', id => id === 'rules' && n)}
+        <div class="swipe"${turnAttrs(JPANES, tab, 'rules', 'tab')}>${body}</div>
+        <button class="btn primary" data-act="back">← Back to work</button>
       </section>`;
     }
 
@@ -1495,6 +1542,7 @@
       : S.screen === 'scene' && S.scene.place !== 'shop' ? 'love' : 'main';
     Music.mood(mood);
     $screen.innerHTML = iconize(h); $screen.scrollTop = y; drawMute();
+    if (slide) { const sw = $screen.querySelector('.swipe'); if (sw) sw.classList.add('slide-' + slide); slide = null; }
     if (striking) { document.querySelector('.phone').classList.remove('quake'); void document.body.offsetWidth; document.querySelector('.phone').classList.add('quake'); }
     arriving = false; popHeart = null; popJar = false; striking = false;
     if (revealCard) {
@@ -1518,6 +1566,23 @@
     if (fn) fn(el);
   });
 
+  /* a sideways swipe on a .swipe area: left for the next page or a later card, right for the one before (see turnAttrs) */
+  let swipeAt = null;
+  $screen.addEventListener('touchstart', e => {
+    const t = e.touches[0], el = e.touches.length === 1 && !e.target.closest('input, textarea, select, .no-swipe') && e.target.closest('.swipe');
+    swipeAt = el ? { x: t.clientX, y: t.clientY, el } : null;
+  }, { passive: true });
+  $screen.addEventListener('touchend', e => {
+    if (!swipeAt) return;
+    const t = e.changedTouches[0], dx = t.clientX - swipeAt.x, dy = t.clientY - swipeAt.y, el = swipeAt.el; swipeAt = null;
+    if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    const spec = el.dataset[dx < 0 ? 'next' : 'prev']; if (!spec) return;
+    const [act, ...kv] = spec.split('|'), b = document.createElement('button');
+    kv.forEach(p => { const [k, v] = p.split('='); b.dataset[k] = v; });
+    if (!kv.length) { const own = el.querySelector(`[data-act="${act}"]`); if (own && own.disabled) return; } // the card stack and the prologue have their own buttons
+    if (A[act]) { N.haptic('light'); A[act](b); }
+  }, { passive: true });
+
   $screen.addEventListener('input', ev => {
     if (ev.target.id === 'my-name') player.name = ev.target.value.slice(0, NAME_MAX);
     else if (ev.target.id === 'my-pr') player.own = ev.target.value.slice(0, OWN_MAX);
@@ -1526,18 +1591,6 @@
     const b = document.getElementById('clock-in'); if (b) b.disabled = !canClockIn();
   });
   $screen.addEventListener('keydown', ev => { if ((ev.target.id === 'my-name' || ev.target.id === 'my-pr') && ev.key === 'Enter') { ev.target.blur(); A.begin(); } });
-
-  /* swipe left for the next page or a later card, right for the one before */
-  let touch = null;
-  $screen.addEventListener('touchstart', ev => { const t = ev.touches[0]; touch = { x: t.clientX, y: t.clientY, el: ev.target.closest('.swipe') }; }, { passive: true });
-  $screen.addEventListener('touchend', ev => {
-    if (!touch || !touch.el) return;
-    const t = ev.changedTouches[0], dx = t.clientX - touch.x, dy = t.clientY - touch.y, el = touch.el; touch = null;
-    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-    const act = dx < 0 ? el.dataset.next : el.dataset.prev, btn = el.querySelector(`[data-act=${act}]`);
-    if (btn && btn.disabled) return;
-    if (A[act]) { N.haptic('light'); A[act](); }
-  }, { passive: true });
 
   /* the music toggle: in the top bar during play, in the corner everywhere else */
   const $mute = document.getElementById('mute');

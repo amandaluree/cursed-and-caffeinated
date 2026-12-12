@@ -108,7 +108,11 @@ h1 span::after { content: ""; position: absolute; left: 12%; right: 20%; bottom:
   box-shadow: 4px 4px 0 #000; font-family: var(--display); font-weight: 700; font-size: 18px; margin: 12px 0; }
 .warning-label b { display: block; text-transform: uppercase; letter-spacing: .14em; font-size: 15px; }
 .menu-bar { display: flex; margin-bottom: 4px; }
-.back-arrow { background: none; border: 0; color: var(--muted); padding: 8px 4px; font-size: 20px; min-height: 44px; }
+/* the same green as every other back button, just smaller */
+.back-arrow { background: linear-gradient(180deg, var(--slime2), var(--slime)); border: 2px solid #000; color: #12200a; border-radius: 12px;
+  padding: 6px 14px; font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: .04em; font-size: 16px;
+  min-height: 44px; box-shadow: 3px 3px 0 #000; }
+.back-arrow:active { box-shadow: 1px 1px 0 #000; transform: translate(2px, 2px); }
 
 /* the top bar */
 .hud { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 10px; padding: calc(10px + var(--safe-top)) 14px 10px;
@@ -786,3 +790,102 @@ body.storm::after { content: ''; position: fixed; inset: 0; pointer-events: none
 .place .cb-mark { display: table; }
 .bk-tabs { overflow: visible; gap: 4px; }
 .bk-tabs button { flex: 1 1 0; min-width: 0; padding: 6px 2px; font-size: 12px; white-space: normal; line-height: 1.1; }
+
+/* ---------- pages you swipe through (journal, your month, how to play, the scrapbook) ---------- */
+.pg-tabs { display: flex; gap: 4px; margin: 10px 0 14px; }
+.pg-tabs button { position: relative; flex: 1 1 0; min-width: 0; min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  padding: 6px 2px; border-radius: 12px 12px 4px 4px; border: 2px solid #000; background: var(--panel2); color: var(--ink);
+  font-size: 12px; line-height: 1.1; font-family: var(--display); text-transform: uppercase; letter-spacing: .02em; }
+.pg-tabs button span { font-size: 20px; line-height: 1; }
+.pg-tabs button.on { background: var(--paper); color: var(--paper-ink); box-shadow: 0 3px 0 var(--slime); }
+.pg-tabs .badge { position: absolute; top: -6px; right: -2px; }
+.swipe { touch-action: pan-y; }
+.slide-next { animation: slide-next .28s ease-out; }
+.slide-prev { animation: slide-prev .28s ease-out; }
+@keyframes slide-next { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+@keyframes slide-prev { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .slide-next, .slide-prev { animation: none; } }
+.pg-dots { display: flex; justify-content: center; gap: 7px; margin: 14px 0 10px; }
+.pg-dots i { width: 8px; height: 8px; border-radius: 50%; background: #ffffff33; }
+.pg-dots i.on { background: var(--slime); transform: scale(1.25); }
+.pg-turn { display: flex; gap: 10px; }
+.pg-turn .btn.ghost { flex: 0 0 64px; }
+.pg-turn .btn.primary { flex: 1; }
+.how-deck { min-height: 300px; }
+.how-card { padding: 22px 20px; border-radius: 16px; border: 2px solid #000; background: var(--panel2); box-shadow: 4px 4px 0 #000; font-size: 19px; line-height: 1.5; }
+.how-card small { display: block; color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 8px; }
+.how-card b:first-child { display: block; font-family: var(--display); font-size: 24px; text-transform: uppercase; margin-bottom: 6px; color: var(--slime); }
+
+/* the break: places in a row you swipe along, open ones first */
+.swipe-hint { color: var(--muted); font-size: 14px; text-align: right; margin: 4px 2px 6px; }
+.places.carousel { flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; gap: 12px;
+  margin: 0 -18px; padding: 4px 18px 14px; scroll-padding: 0 18px; }
+.places.carousel::-webkit-scrollbar { display: none; }
+.places.carousel .place { flex: 0 0 78%; scroll-snap-align: start; flex-direction: column; align-items: flex-start; justify-content: flex-end; min-height: 220px; }
+.places.carousel .place .p-icon { font-size: 40px; }
+
+/* the casebook as a grid: faces for who, tiles for how, a mark in the corner */
+.cb-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px 6px; }
+.cb-grid.how { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.cb-tile { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 2px 4px; border-radius: 10px;
+  border: 2px dashed #2a1c1033; background: #fffaf0; color: var(--paper-ink); min-height: 44px; }
+.cb-tile .portrait.sm { width: 54px; height: 54px; }
+.cb-tile b { font-size: 13px; line-height: 1.15; text-align: center; overflow-wrap: anywhere; }
+.cb-grid.how .cb-tile { flex-direction: row; text-align: left; padding: 8px 10px; min-height: 64px; }
+.cb-grid.how .cb-tile b { text-align: left; font-size: 13px; }
+.cb-tile .p-icon { font-size: 24px; flex: none; }
+.cb-tile.m-yes { border: 2px solid #000; background: #ffd23a; }
+.cb-tile.m-maybe { border: 2px solid #2a1c1066; background: #fff; }
+.cb-tile.m-no { opacity: .5; }
+.cb-tile.m-no b { text-decoration: line-through; }
+.cb-tile.locked { opacity: .55; }
+.cb-badge { position: absolute; top: -6px; right: -4px; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%;
+  border: 2px solid #000; font: 800 15px/1 var(--body); box-shadow: 2px 2px 0 #000; }
+.cb-badge.m-yes { background: var(--slime); color: #12200a; }
+.cb-badge.m-maybe { background: #fff; color: var(--purple); }
+.cb-badge.m-no { background: var(--blood); color: #fff; }
+/* town clues: a face for each, tap to read */
+.clue-grid { margin-top: 10px; }
+.case-clues .cb-tile { background: var(--panel); color: var(--ink); border: 2px solid #000; }
+.case-clues .cb-tile.m-no-yet { opacity: .55; }
+.case-clues .cb-tile.open { background: var(--paper); color: var(--paper-ink); box-shadow: 0 3px 0 var(--slime); }
+.case-clues .cb-tile.locked { border-style: dashed; border-color: #ffffff33; }
+.cb-badge.m-lock { background: var(--panel2); font-size: 12px; }
+.clue-open { margin: 12px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--paper); color: var(--paper-ink); border: 2px solid #000; line-height: 1.45; }
+.clue-tip { margin-top: 10px; }
+/* rule cards, tighter: the stamp sits under the rule instead of holding a column open beside it */
+.rule-list { gap: 8px; }
+.rule-card { padding: 10px 12px; }
+.rule-card > p { font-size: 18px; line-height: 1.35; padding-right: 0; }
+.rule-card > small:first-child, .rule-card.proven > small:first-child { padding-right: 0; font-size: 12px; }
+.rule-card .stamp, .rule-card .unproven { position: static; display: inline-block; margin-top: 6px; }
+.rule-card .stamp { transform: rotate(-4deg); }
+.rule-card .stamp { font-size: 18px; }
+.rule-card .unproven { font-size: 12px; }
+.rule-card .proof { font-size: 15px; margin-top: 4px; }
+
+/* Settings › Larger text */
+.big-text .story { font-size: 24px; }
+.big-text .rule-card > p { font-size: 22px; }
+.big-text .rule-card > small:first-child { font-size: 14px; }
+.big-text .rule-card .proof { font-size: 17px; }
+.big-text .learned, .big-text .clue-open, .big-text .case-steps span { font-size: 20px; }
+.big-text .how-card { font-size: 22px; }
+.big-text .muted.small, .big-text p.small { font-size: 17px; }
+.big-text .cb-tile b { font-size: 15px; }
+.big-text .cb-grid.how .cb-tile b { font-size: 15px; }
+.big-text .bk-page li, .big-text .bk-fest p { font-size: 18px; }
+.big-text .place small { font-size: 19px; }
+
+/* the top bar: back (where there's somewhere to go back to), then the day and the time in one cream square */
+.hud { gap: 8px; }
+.hud .hud-back { flex: none; width: 44px; height: 48px; display: grid; place-items: center; border-radius: 10px; border: 2px solid #000;
+  background: linear-gradient(180deg, var(--slime2), var(--slime)); color: #12200a; font: 800 30px/1 var(--display); box-shadow: 2px 2px 0 #000; padding-bottom: 4px; }
+.hud .hud-back:active { box-shadow: none; transform: translate(2px, 2px); }
+.hud .when { flex: none; align-items: flex-start; gap: 2px; padding: 5px 10px; background: var(--paper); color: var(--paper-ink); min-height: 48px; justify-content: center; }
+.hud .when small { font-size: 12px; letter-spacing: .12em; font-weight: 700; color: #8a5a20; }
+.hud .when .clock { flex: none; font-family: var(--display); font-weight: 800; font-size: 22px; color: var(--paper-ink); white-space: nowrap; }
+.hud .when.on { background: var(--paper); box-shadow: 0 0 0 3px var(--slime), 2px 2px 0 #000; }
+.hud .when.last { background: var(--pumpkin); }
+.hud .when.last small, .hud .when.last .clock { color: #000; }
+.hud .jar { margin-left: auto; }

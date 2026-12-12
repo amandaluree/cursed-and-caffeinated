@@ -998,10 +998,10 @@ A beat. "That's a lie, darling. I haven't had one since 1891. But it's a good li
     /* the lines about this month's curse that the game shows elsewhere (curse steps, the verdict) */
     /* the two things you have to know before the big night can come (see LC.CASES: who, how) */
     whoStep: 'Who it\'s on',
-    whoGot: 'You\'ve found enough to know who the curse is on. Mark them ★ in your casebook.',
+    whoGot: 'You\'ve found enough to know who the curse is on. Mark them ✓ in your casebook.',
     whoHint: `Agatha can't say whose curse it is. Find out who: ask Vivian who's on her list, and watch for anyone things have started going wrong for.`,
     howStep: 'How it breaks',
-    howGot: 'You\'ve heard how this curse breaks. Mark it ★ in your casebook.',
+    howGot: 'You\'ve heard how this curse breaks. Mark it ✓ in your casebook.',
     notReady: 'You have the key, but you can\'t climb the tower until you know who the curse is on, and how it breaks.',
     keyStep: 'Agatha told you everything. Set the clock to strike twelve, and somebody can stay with Bea until dawn.',
     sunStep: 'The clock struck twelve, and Bea saw the sun come up.',
