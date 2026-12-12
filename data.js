@@ -31,7 +31,7 @@ const AGATHA_KEY = { need: ['night:9'], give: ['fact:blessing'],
 
 She closes your fingers over it. "It can't be me. My heart won't take those stairs anymore. Before the 13th. Please. I'm so tired."`,
   /* the key is a choice: take it and the big night can come on any break from then on */
-  warn: `<b>The end is near.</b> Once you take the key, every break asks if tonight's the night. You'll have to say who the curse is on, and how it breaks, and you only get one try. Not sure yet? Leave it with her and keep asking around. You can come back for it any night before the 13th.`,
+  warn: `<b>The end is near.</b> Once you have the key, and you've found out who the curse is on and how it breaks, every break asks if tonight's the night. You only get one try. Not sure yet? Leave it with her and keep asking around. You can come back for it any night before the 13th.`,
   take: 'Take the key', leave: 'Not yet',
   took: `You close your hand around it. It's heavier than it looks.`,
   left: `You fold her fingers back over the key. "Not yet. I'm not sure yet."\n\nAgatha nods slowly and tucks it back into her vest. "Don't leave it too long, dear. Ask me when you're sure. Before the 13th."` };
@@ -996,6 +996,13 @@ A beat. "That's a lie, darling. I haven't had one since 1891. But it's a good li
     once: 'There\'s only one chance at this. Be sure.',
     picked: 'You\'re sure it\'s',
     /* the lines about this month's curse that the game shows elsewhere (curse steps, the verdict) */
+    /* the two things you have to know before the big night can come (see LC.CASES: who, how) */
+    whoStep: 'Who it\'s on',
+    whoGot: 'You\'ve found enough to know who the curse is on. Mark them ★ in your casebook.',
+    whoHint: `Agatha can't say whose curse it is. Find out who: ask Vivian who's on her list, and watch for anyone things have started going wrong for.`,
+    howStep: 'How it breaks',
+    howGot: 'You\'ve heard how this curse breaks. Mark it ★ in your casebook.',
+    notReady: 'You have the key, but you can\'t climb the tower until you know who the curse is on, and how it breaks.',
     keyStep: 'Agatha told you everything. Set the clock to strike twelve, and somebody can stay with Bea until dawn.',
     sunStep: 'The clock struck twelve, and Bea saw the sun come up.',
     won: 'Bea saw the sunrise.',
@@ -1284,7 +1291,9 @@ A beat. "That's a lie, darling. I haven't had one since 1891. But it's a good li
        path: keys for objects; for lists, an item's id, or the first cell of a [key, text] row (FINALE.pieces,
              PROFILES); '@4' is the break scene at 4♥; '#1' is a plain index; a last step of '+' adds to a list.
        value: replaces what's there; null removes it; { swap: [old, new] } changes one piece of a string.
-     At the big night you have to say who it's on (victim) and how it breaks (cure, from LC.CURES). */
+     At the big night you have to say who it's on (victim) and how it breaks (cure, from LC.CURES).
+     The big night only comes once both are knowable: at least whoNeed (default 2) of the who facts, and one of
+     the how facts plus the cure's rule. howHint is the nudge toward the how. */
   LC.CURES = [
     { id: 'dawn', rule: 'dawn', icon: '🌅', label: 'Stay with them until dawn', desc: 'Set the clock to twelve, and keep them company till the sun comes up.' },
     { id: 'welcome', rule: 'welcome', icon: '📜', label: 'A standing invitation from the whole town', desc: 'Every name in Fogbottom, on one sheet of paper: come in, any time, for good.' },
@@ -1343,9 +1352,11 @@ A beat. "That's a lie, darling. I haven't had one since 1891. But it's a good li
   const sunrise = news => Object.entries(news).flatMap(([id, nw]) => SUNRISE[id].map((old, i) => [`VISITORS.${id}.ending.text`, { swap: [old, nw[i]] }]));
 
   LC.CASES = [
-    { id: 'bea', victim: 'bea', cure: 'dawn', title: 'The Hundred-Year Night' },
+    { id: 'bea', victim: 'bea', cure: 'dawn', title: 'The Hundred-Year Night',
+      who: ['agathaStory', 'novaBea', 'vivianList'], whoNeed: 1, how: ['agathaStory', 'hollisCurse'], howHint: `Hollis has lived under the café's back stairs since 1926, and shadows hear everything. Take them a coffee and ask what they've heard.` },
 
-    { id: 'jo', victim: 'jo', cure: 'welcome', title: 'No Vacancy', patch: [
+    { id: 'jo', victim: 'jo', cure: 'welcome', title: 'No Vacancy',
+      who: ['vivianList', 'lollySand', 'joDoor', 'mabelStep', 'giaBay', 'joBooth'], how: ['hollisCurse'], howHint: `Hollis has lived under the café's back stairs since 1926, and shadows hear everything. Take them a coffee and ask what they've heard.`, patch: [
       ...notBea(beaTellMeAgain('Half the town is on the Rialto steps, signing their names.', 'The vampire', `She doesn't drink coffee.`, 'She can owe you one anyway.')),
       /* what Fogbottom knows */
       ['FACTS.agathaClock', 'Agatha Pell winds the clock. She started in 1926, the year the Rialto opened.'],
@@ -1439,7 +1450,9 @@ A beat. "That's a lie, darling. I haven't had one since 1891. But it's a good li
     ] },
 
     /* Hollis: the town forgets them, one person a week. It breaks if everyone looks at once. */
-    { id: 'hollis', victim: 'hollis', cure: 'look', title: 'Out of Mind', fades: { who: 'hollis', from: 10 }, patch: [
+    { id: 'hollis', victim: 'hollis', cure: 'look', title: 'Out of Mind', fades: { who: 'hollis', from: 10 },
+      who: ['vivianList', 'lollySand', 'dotForgot', 'ruthieDoor', 'novaRequest', 'hollisFading'], how: ['dotCurse'],
+      howHint: [`Hollis has lived under the café's back stairs since 1926, and shadows hear everything. Take them a coffee and ask what they've heard.`, `Hollis heard the curse spoken in 1926 and can't remember a word of it. Somebody else was in the café that night. Ask Dot.`], patch: [
       ...notBea(beaTellMeAgain('Half the town is crowded into the café, looking under the stairs.', 'The shadow', `They only drink what's left in the pot.`, 'They can owe you one anyway.')),
       /* what Fogbottom knows */
       ['FACTS.agathaClock', 'Agatha Pell winds the clock. She started in 1926, the spring a stranger rented the room over the café.'],
@@ -1540,7 +1553,8 @@ A beat. "That's a lie, darling. I haven't had one since 1891. But it's a good li
     ] },
 
     /* Mabel: her family's curse pulls her toward the light. It breaks if every light goes out. */
-    { id: 'mabel', victim: 'mabel', cure: 'dark', title: 'The Last Light', patch: [
+    { id: 'mabel', victim: 'mabel', cure: 'dark', title: 'The Last Light',
+      who: ['vivianList', 'lollySand', 'mabelPorch', 'kayLight', 'giaWing', 'mabelLamp'], how: ['hollisCurse'], howHint: `Hollis has lived under the café's back stairs since 1926, and shadows hear everything. Take them a coffee and ask what they've heard.`, patch: [
       ...notBea(beaTellMeAgain('Half the town is on the library steps in the dark, keeping quiet so as not to wake the books.', 'The moth', 'She only drinks warm milk.', 'She can owe you one anyway.')),
       /* what Fogbottom knows */
       ['FACTS.agathaClock', 'Agatha Pell winds the clock. She started in 1926, the year Hester Moth ran a man out of the library.'],

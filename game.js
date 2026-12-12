@@ -358,6 +358,8 @@
 
   /* the furthest step you've reached wins */
   function hunch() {
+    if (has('fact:agathaStory') && !whoKnown()) return L.FINALE.whoHint;
+    if (has('fact:agathaStory') && !howKnown()) return howHint();
     if (has('fact:blessing')) return `You have the key. On your break you'll have to say who the curse is on, and how it breaks. Get both right, and you'll choose who to watch the sunrise with. They need to have had their moment with you (a break at their place at 4♥) and all ${BOND.needs}♥. Before midnight on Friday.`;
     if (has('fact:agathaSpell') && !has('night:' + L.PACE.story)) return `You found the hourglass. Agatha knows you were in there, and she's avoiding your eye. Give her time: she'll be ready to talk on ${dayOf(L.PACE.story).name}.`;
     if (has('fact:agathaStory')) return has('night:' + L.PACE.key) ? `Agatha has the clock key ready for you. Ask her for it once you're sure who the curse is on, and how it breaks: after that, the end comes fast.` : `Agatha will give you the clock key on ${dayOf(L.PACE.key).name}. Until then, get to know people.`;
@@ -384,10 +386,17 @@
       { done: has('fact:agathaClock'), title: 'Who keeps the clock', got: L.FACTS.agathaClock },
       { done: has('fact:agathaNervous') || has('fact:kayLock'), title: `Agatha's secret`, got: has('fact:agathaNervous') ? L.FACTS.agathaNervous : has('fact:kayLock') ? L.FACTS.kayLock : '', skip: `Agatha had something to hide. You found it.` },
       { done: has('fact:agathaSpell'), title: 'The back room', got: L.FACTS.agathaSpell },
+      { done: whoKnown(), own: true, title: L.FINALE.whoStep, got: L.FINALE.whoGot },
+      { done: howKnown(), own: true, title: L.FINALE.howStep, got: L.FINALE.howGot },
       { done: has('fact:blessing'), title: 'The key to the clock', got: L.FINALE.keyStep },
       { done: won, title: 'Sunrise', got: L.FINALE.sunStep },
     ];
-    for (let k = steps.length - 2; k >= 0; k--) if (!steps[k].done && steps[k + 1].done) Object.assign(steps[k], { done: true, got: steps[k].skip || steps[k].got });
+    /* a later step done means the ones before it are too; who and how (own) are only done when you actually know */
+    for (let k = steps.length - 2; k >= 0; k--) {
+      if (steps[k].own && !won) continue;
+      const next = steps.slice(k + 1).find(x => !x.own);
+      if (!steps[k].done && next && next.done) Object.assign(steps[k], { done: true, got: steps[k].skip || steps[k].got });
+    }
     return steps;
   }
   const stepsDone = () => curseSteps().filter(x => x.done).length;
@@ -525,7 +534,11 @@
 
   /* ---------- the break ---------- */
   const curesKnown = () => L.CURES.filter(c => has('rule:' + c.rule));
-  const finaleReady = () => has('fact:blessing') && curesKnown().length > 0 && !stormNight(); // nobody leaves the café in the storm
+  /* the two things you have to know before the big night: who it's on, and how it breaks (LC.CASES who / how) */
+  const whoKnown = () => { const C = thisCase(); return !C.who || C.who.filter(f => has('fact:' + f)).length >= (C.whoNeed || 2); };
+  const howKnown = () => { const C = thisCase(), cure = byId(L.CURES, C.cure); return has('rule:' + cure.rule) && (!C.how || C.how.some(f => has('fact:' + f))); };
+  const howHint = () => { const h = thisCase().howHint || ''; return Array.isArray(h) ? h[has('fact:hollisCurse') ? 1 : 0] : h; };
+  const finaleReady = () => has('fact:blessing') && whoKnown() && howKnown() && !stormNight(); // nobody leaves the café in the storm
   const placeOpen = p => !p.locked || ((has('fact:agathaNervous') || has('fact:kayLock')) && S.loop >= (p.from || 1));
   const placeWhy = p => (has('fact:agathaNervous') || has('fact:kayLock')) && p.early ? `${p.early} (Try again ${dayOf(p.from).name}.)` : p.locked;
   /* the break places: the shop, plus every love interest you've sat with */
