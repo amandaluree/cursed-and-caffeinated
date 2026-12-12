@@ -889,3 +889,6 @@ body.storm::after { content: ''; position: fixed; inset: 0; pointer-events: none
 .hud .when.last { background: var(--pumpkin); }
 .hud .when.last small, .hud .when.last .clock { color: #000; }
 .hud .jar { margin-left: auto; }
+/* notifications float just under the top bar, so the day, time and journal stay visible; tap × (or swipe up) to dismiss */
+.toast { top: calc(80px + var(--safe-top)); }
+.toast .toast-x { font-size: 18px; opacity: .8; padding: 6px; right: 4px; }
