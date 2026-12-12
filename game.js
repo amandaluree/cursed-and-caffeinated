@@ -18,7 +18,7 @@
   const loves = () => L.VISITORS.filter(v => v.love);
   const heartsOf = v => S.keeps[v.id] || 0;
   const maxOf = () => BOND.max, needsOf = () => BOND.needs;
-  /* the month: S.loop is the night number, 1 (Saturday the 16th) to 28 (Friday the 13th) */
+  /* the curse's last two weeks: S.loop is the night number, 1 (Saturday the 31st) to 14 (Friday the 13th) */
   const LAST = L.DAYS.length;
   const dayOf = n => L.DAYS[clamp(n, 1, LAST) - 1];
   const isLastNight = () => S.loop >= LAST;
@@ -46,7 +46,7 @@
   };
   const isUpset = v => !!(v && S.night.upset === v.id);
   const meetingClue = () => Object.keys(L.MEETING_SPEECH).find(f => !S.facts[f]);
-  /* the tip jar, and the Fog Market: Sunday nights from the second week. On opening night you can bring someone. */
+  /* the tip jar, and the Fog Market: Sunday nights. On opening night you can bring someone. */
   const sugar = () => S.sugar || 0;
   const pocket = () => (S.pocket = S.pocket || []);
   const marketNight = () => !!(L.MARKET && S && L.MARKET.nights.includes(S.loop));
@@ -163,7 +163,8 @@
     gateTimer = setInterval(() => { const el = document.querySelector('.gate-time'); if (!gated()) { clearInterval(gateTimer); gateTimer = null; if (S && S.screen === 'midnight') render(); } else if (el) el.textContent = untilTomorrow(); }, 30000);
   }
   /* the scrapbook: everything you've found in any week, kept across every week you play.
-     kinds: met (people), favs (favourite drinks), scenes ('id:at' break scenes), fests ('fest:id', 'fest:kiss', 'fest:sneak'), rules (proven) */
+     kinds: met (people), favs (favourite drinks), scenes ('id:at' break scenes), fests ('fest:id', 'fest:kiss', 'fest:sneak'), rules (proven),
+     gifts (presents you gave, by gift id), got (who gave you something at the market), cases ('case:won', 'case:stone', 'case:borrowed') */
   const BOOK = 'lc-book-v1';
   function loadBook() { try { return JSON.parse(localStorage.getItem(BOOK)) || {}; } catch (e) { return {}; } }
   function keep(kind, id, loud) {
@@ -179,6 +180,8 @@
     Object.keys(s.known || {}).forEach(id => keep('favs', id));
     Object.keys(s.rules || {}).filter(id => s.rules[id].proven).forEach(id => keep('rules', id));
     L.VISITORS.forEach(v => (v.break || []).forEach(b => ((s.memories || {})[v.id] || []).includes(b.title) && keep('scenes', v.id + ':' + b.at)));
+    Object.keys(s.given || {}).forEach(id => keep('gifts', id));
+    Object.keys(s.gifted || {}).forEach(id => keep('got', id));
   }
 
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -304,7 +307,7 @@
   function has(token) {
     if (token[0] === '!') return !has(token.slice(1)); // !fact:blessing = not yet
     const [k, x] = token.split(':');
-    if (k === 'night') return S.loop >= +x; // night:15 = from the 15th night on
+    if (k === 'night') return S.loop >= +x; // night:9 = from the 9th night on
     if (k === 'rule') return !!S.rules[x];
     if (k === 'proven') return !!(S.rules[x] && S.rules[x].proven);
     if (k === 'fact') return !!S.facts[x];
@@ -356,13 +359,13 @@
   /* the furthest step you've reached wins */
   function hunch() {
     if (has('fact:blessing')) return `You have the key. On your break you'll have to say who the curse is on, and how it breaks. Get both right, and you'll choose who to watch the sunrise with. They need to have had their moment with you (a break at their place at 4♥) and all ${BOND.needs}♥. Before midnight on Friday.`;
-    if (has('fact:agathaSpell') && !has('night:11')) return `You found the hourglass. Agatha knows you were in there, and she's avoiding your eye. Give her time: she'll be ready to talk on ${L.DAYS[10].name}.`;
-    if (has('fact:agathaStory')) return has('night:15') ? `Agatha has the clock key ready for you. Ask her for it.` : `Agatha will give you the clock key on ${L.DAYS[14].name}. Until then, get to know people.`;
+    if (has('fact:agathaSpell') && !has('night:' + L.PACE.story)) return `You found the hourglass. Agatha knows you were in there, and she's avoiding your eye. Give her time: she'll be ready to talk on ${dayOf(L.PACE.story).name}.`;
+    if (has('fact:agathaStory')) return has('night:' + L.PACE.key) ? `Agatha has the clock key ready for you. Ask her for it once you're sure who the curse is on, and how it breaks: after that, the end comes fast.` : `Agatha will give you the clock key on ${dayOf(L.PACE.key).name}. Until then, get to know people.`;
     if (has('fact:agathaSpell')) return `You found the hourglass. Tell Agatha.`;
-    if ((has('fact:agathaNervous') || has('fact:kayLock')) && !has('night:8')) return `Agatha is hiding something in the back of her shop, but she checks that lock twice a night. From ${L.DAYS[7].name} she gets careless. Until then, get to know people.`;
+    if ((has('fact:agathaNervous') || has('fact:kayLock')) && !has('night:' + L.SHOP.from)) return `Agatha is hiding something in the back of her shop, but she checks that lock twice a night. From ${dayOf(L.SHOP.from).name} she gets careless. Until then, get to know people.`;
     if (has('fact:agathaNervous')) return `Agatha is hiding something. Spend your break at her shop.`;
     if (has('fact:kayLock')) return `Kay built a vault lock on the bait shop's back room, and she can open it. Spend your break at Agatha's shop.`;
-    if ((has('fact:mabelBook') || has('fact:agathaSand') || has('fact:agathaClock')) && !has('night:4')) return `Agatha winds that clock, but she hardly knows you yet. She won't talk about it before ${L.DAYS[3].name}. Until then, get to know people.`;
+    if ((has('fact:mabelBook') || has('fact:agathaSand') || has('fact:agathaClock')) && !has('night:' + L.PACE.talk)) return `Agatha winds that clock, but she hardly knows you yet. She won't talk about it before ${dayOf(L.PACE.talk).name}. Until then, get to know people.`;
     if (has('fact:mabelBook')) return `Agatha has had a book on time spells out of the library since 1926. Ask her about it.`;
     if (has('fact:agathaSand')) return `Agatha's been hauling white sand around. Ask Agatha what it's for.`;
     if (has('fact:agathaClock')) return `Agatha winds that clock. Ask her why it struck thirteen.`;
@@ -395,7 +398,42 @@
     });
   }
   const readyLoves = () => loves().filter(v => S.met[v.id] && v.ending && !notReady(v));
-  /* full: every step and clue (the Rules journal); otherwise the bar and what to do next (midnight) */
+  /* the journal: three tabs, picked from the menu on the HUD */
+  let jmenu = false; // the menu is open
+  const JTABS = [['steps', '🗝️', 'The steps', 'Breaking the curse, step by step', 'Steps'], ['clues', '🔍', 'Clues & casebook', 'What you know, and who you suspect', 'Clues'], ['rules', '📜', 'Rules & rumors', 'What Fogbottom says about monsters', 'Rules']];
+  const jtab = () => (JTABS.some(t => t[0] === S.tab) ? S.tab : 'steps');
+  /* the casebook: your own marks, like a detective's notebook */
+  const MARKS = [['', '', 'Tap to mark'], ['maybe', '❓', 'Maybe'], ['no', '✗', 'Ruled out'], ['yes', '★', 'It\'s them']];
+  const markOf = (k, id) => ((S.notes || {})[k] || {})[id] || '';
+  const markWord = (k, m) => (k === 'how' && m[0] === 'yes' ? 'This is how' : m[2]);
+  const markChip = (k, id) => { const m = MARKS.find(x => x[0] === markOf(k, id)); return m[0] ? `<span class="cb-mark m-${m[0]}">${m[1]} ${markWord(k, m)}</span>` : ''; };
+  const byMark = k => (a, b) => { const r = id => ({ yes: 0, maybe: 1, '': 2, no: 3 })[markOf(k, id)]; return r(a.id) - r(b.id); };
+  function casebook() {
+    const people = L.VISITORS.filter(v => S.met[v.id]);
+    const row = (k, id, inner, c) => { const m = MARKS.find(x => x[0] === markOf(k, id)); return `<button class="cb-row m-${m[0] || 'none'}" data-act="note" data-k="${k}" data-id="${id}" ${c ? `style="--c:${c}"` : ''} aria-label="${markWord(k, m)}. Tap to change">${inner}<span class="cb-mark m-${m[0] || 'none'}">${m[1] || '○'} ${markWord(k, m)}</span></button>`; };
+    return `<div class="casebook">
+      <div class="case-top"><small>Your casebook</small><b>Who, and how?</b></div>
+      <p class="muted small">Your own notes. Tap to mark: ❓ maybe, ✗ ruled out, ★ that's it. On the big night you'll have one try to name who the curse is on and how it breaks, and your marks will be there to help.</p>
+      <h4>Who is the curse on?</h4>
+      <div class="cb-list">${people.map(v => row('who', v.id, `${portrait(v, 'xs')}<span class="cb-text"><b>${v.name}</b><small>${v.what.split(' · ')[0]}</small></span>`, v.color)).join('')}</div>
+      <h4>How does it break?</h4>
+      <div class="cb-list">${L.CURES.map(c => has('rule:' + c.rule)
+        ? row('how', c.id, `<span class="p-icon">${c.icon}</span><span class="cb-text"><b>${c.label}</b><small>${L.RULES[c.rule].text}</small></span>`)
+        : `<div class="cb-row locked"><span class="p-icon">🔒</span><span class="cb-text"><b>???</b><small>A way to break a curse you haven't heard about yet.</small></span></div>`).join('')}</div>
+    </div>`;
+  }
+  /* the town clues, all of them (the Clues tab) */
+  function cluesPanel() {
+    const clues = townClues(), got = clues.filter(c => c.got).length;
+    const known = clues.filter(c => !c.got && c.who && S.met[c.who.id]), hidden = clues.filter(c => !c.got).length - known.length;
+    return `<div class="case case-clues">
+      <div class="case-top"><small>Clues around town</small><b>${got} / ${clues.length}</b></div>
+      <div class="case-bar thin">${clues.map(c => `<i class="${c.got ? 'on' : ''}"></i>`).join('')}</div>
+      <p class="muted small">Not needed to win, but each one brings someone to the clock tower on the big night.</p>
+      <ul class="clue-list">${clues.filter(c => c.got).map(c => `<li class="got">🧠 ${L.FACTS[c.f]}</li>`).join('')}${known.map(c => `<li>🔒 Something ${c.who.name} knows. Keep asking.</li>`).join('')}${hidden ? `<li>🔒 ${hidden} more, from people you haven't met yet.</li>` : ''}</ul>
+    </div>`;
+  }
+  /* full: every step (the journal's Steps tab); otherwise the bar and what to do next (midnight) */
   function casePanel(full) {
     const steps = curseSteps(), n = steps.filter(x => x.done).length, at = steps.findIndex(x => !x.done);
     const clues = townClues(), got = clues.filter(c => c.got).length, fresh = !full && S.night.steps0 != null && n > S.night.steps0;
@@ -411,9 +449,7 @@
       ${full ? `<ol class="case-steps">${steps.map(step).join('')}</ol>` : at >= 0 ? `<p class="case-next"><small>Next</small>${hunch()}</p>` : ''}
       <div class="case-clues"><div class="case-top"><small>Clues around town</small><b>${got} / ${clues.length}</b></div>
         <div class="case-bar thin">${clues.map(c => `<i class="${c.got ? 'on' : ''}"></i>`).join('')}</div>
-        <p class="muted small">Not needed to win, but each one brings someone to the clock tower on the big night.</p>
-        ${full ? (() => { const known = clues.filter(c => !c.got && c.who && S.met[c.who.id]), hidden = clues.filter(c => !c.got).length - known.length;
-          return `<ul class="clue-list">${clues.filter(c => c.got).map(c => `<li class="got">🧠 ${L.FACTS[c.f]}</li>`).join('')}${known.map(c => `<li>🔒 Something ${c.who.name} knows. Keep asking.</li>`).join('')}${hidden ? `<li>🔒 ${hidden} more, from people you haven't met yet.</li>` : ''}</ul>`; })() : ''}
+        ${full ? `<button class="btn ghost small" data-act="rules" data-tab="clues">🔍 See your clues and casebook ›</button>` : `<p class="muted small">Not needed to win, but each one brings someone to the clock tower on the big night.</p>`}
       </div>
       ${full && has('fact:blessing') ? `<p class="case-ready"><small>Ready to watch the sunrise with you</small>${ready.length ? ready.map(v => v.name).join(', ') + ', or the whole town.' : `The whole town. For a sweetheart, win ${BOND.needs}♥ and have your moment together.`}</p>` : ''}
     </div>`;
@@ -528,6 +564,7 @@
     const fresh = foundEnding(id), C = thisCase();
     S.ending = { id, fresh, wrong: wrong || null };
     if (!lostEnding(id)) { apply(['prove:' + byId(L.CURES, C.cure).rule]); solveCase(C.id); }
+    keep('cases', C.id + ':' + (id === L.STONE_ENDING.id ? 'stone' : id === L.BORROWED_ENDING.id ? 'borrowed' : 'won'));
     S.screen = 'ending'; N.haptic('heavy');
   }
 
@@ -561,12 +598,30 @@
       const notes = apply(a.give, v.id);
       /* now: what follows if its need is met tonight (Agatha's key); wait: what she says instead */
       const now = a.now && (a.now.need || []).every(has), more = now ? a.now.text : a.wait || '';
-      addCard(v.id, `<div class="you-said">${a.label}.</div>` + paras(a.text) + (more ? paras(more) : '') + notes + (now ? apply(a.now.give, v.id) : ''));
+      const offer = now && a.now.warn; // the key: she holds it out, and you choose
+      if (offer) S.night.offer = { who: v.id, ask: a.id };
+      addCard(v.id, `<div class="you-said">${a.label}.</div>` + paras(a.text) + (more ? paras(more) : '') + notes
+        + (offer ? `<p class="end-warn">⏳ ${a.now.warn}</p>` : now ? apply(a.now.give, v.id) : ''));
       N.haptic('light'); save(); render();
     },
     sit(el) { sit(el.dataset.id); N.haptic('light'); save(); render(); },
+    /* Agatha's key: take it (the big night can come on any break after this) or leave it with her */
+    takeKey() {
+      const o = S.night.offer, v = here(), a = o && v && v.id === o.who && byId(v.asks, o.ask);
+      if (!a || !a.now) return;
+      S.night.offer = null;
+      addCard(v.id, `<div class="you-did">🗝️ ${a.now.take}.</div>` + paras(a.now.took) + apply(a.now.give, v.id));
+      N.haptic('medium'); fx('coin'); save(); render();
+    },
+    leaveKey() {
+      const o = S.night.offer, v = here(), a = o && v && v.id === o.who && byId(v.asks, o.ask);
+      if (!a || !a.now) return;
+      S.night.offer = null;
+      addCard(v.id, `<div class="you-did">${a.now.leave}.</div>` + paras(a.now.left));
+      N.haptic('light'); save(); render();
+    },
     next() {
-      S.idx++; cardAt = null;
+      S.idx++; cardAt = null; S.night.offer = null;
       if (S.idx >= L.HOURS.length) { S.night.with = null; S.screen = finaleReady() ? 'finale' : 'break'; }
       else enterHour();
       save(); render();
@@ -670,7 +725,7 @@
         if (S.night.warmed) delete S.night.warmed[v.id]; // like the other special nights, worth one more ♥
         S.memories = S.memories || {}; const mem = (S.memories[v.id] = S.memories[v.id] || []);
         if (!mem.includes(T.title)) mem.push(T.title);
-        if (ML.gift) { S.gifted = S.gifted || {}; S.gifted[v.id] = ML.gift; extra = `<div class="gain gift">🎁 ${v.name} got you something: <b>${ML.gift}</b></div>`; }
+        if (ML.gift) { S.gifted = S.gifted || {}; S.gifted[v.id] = ML.gift; keep('got', v.id, true); extra = `<div class="gain gift">🎁 ${v.name} got you something: <b>${ML.gift}</b></div>`; }
       }
       const text = [marketOpening() ? T.text : T.again, v ? ML.line : marketOpening() ? T.alone : ''].filter(Boolean).join('\n\n');
       sceneThen({ title: T.title, text }, (v ? apply(['love+1'], v.id) : '') + extra, T.id);
@@ -679,15 +734,15 @@
     },
     buy(el) {
       const g = byId(L.GIFTS || [], el.dataset.id);
-      if (!g || !S.scene || !S.scene.market || owned(g) || sugar() < g.price) return;
-      S.sugar = sugar() - g.price; pocket().push(g.id); popJar = true;
+      if (!g || !S.scene || !S.scene.market || owned(g) || sugar() < g.price || boughtOut()) return;
+      S.sugar = sugar() - g.price; pocket().push(g.id); popJar = true; S.night.bought = (S.night.bought || 0) + 1;
       toast(`${g.icon} You bought ${giftName(g)}. Give it to ${vis(g.for).name} at the counter.`);
       fx('coin'); N.haptic('light'); save(); render();
     },
     give(el) {
       const v = here(), g = byId(L.GIFTS || [], el.dataset.id);
       if (!v || !g || g.for !== v.id || !pocket().includes(g.id)) return;
-      S.pocket = pocket().filter(x => x !== g.id); S.given = S.given || {}; S.given[g.id] = true;
+      S.pocket = pocket().filter(x => x !== g.id); S.given = S.given || {}; S.given[g.id] = true; keep('gifts', g.id, true);
       if (S.night.warmed) delete S.night.warmed[v.id]; // a present is worth one more ♥ tonight
       S.night.face = S.night.face || {}; S.night.face[v.id] = 'blush';
       addCard(v.id, `<div class="you-did">🎁 You give ${v.name} ${giftName(g)}.</div>` + paras(g.give) + apply(['love+1'], v.id));
@@ -741,13 +796,30 @@
       S.mback = S.screen === 'rules' ? S.back || 'shift' : S.screen; S.screen = 'me'; sheet = null; N.haptic('light'); save(); render(); window.scrollTo(0, 0);
     },
     meBack() { S.screen = S.mback || 'shift'; S.mback = null; save(); render(); },
-    rules() { if (S.screen !== 'rules') S.back = S.screen; S.screen = 'rules'; S.rulesSeen = ruleCount() + provenCount(); sheet = null; save(); render(); },
+    journal() { jmenu = !jmenu; N.haptic('light'); render(); },
+    rules(el) {
+      if (S.screen !== 'rules') S.back = S.screen;
+      S.screen = 'rules'; S.tab = (el && el.dataset.tab) || jtab(); jmenu = false;
+      if (S.tab === 'rules') S.rulesSeen = ruleCount() + provenCount();
+      sheet = null; save(); render(); window.scrollTo(0, 0);
+    },
+    /* the casebook: tap to mark someone (or a way to break it) maybe, ruled out, or it's them */
+    note(el) {
+      const k = el.dataset.k, id = el.dataset.id;
+      S.notes = S.notes || {}; const m = (S.notes[k] = S.notes[k] || {});
+      const i = MARKS.findIndex(x => x[0] === (m[id] || ''));
+      m[id] = MARKS[(i + 1) % MARKS.length][0]; if (!m[id]) delete m[id];
+      N.haptic('light'); save(); render();
+    },
     back() { S.screen = S.back || 'shift'; S.back = null; save(); render(); },
     again() { newRun(); S.page = L.PROLOGUE.length; startNight(); save(); render(); },
 
     title() { S = null; menuScreen = 'title'; renderMenu(); },
     howto() { S = null; menuScreen = 'howto'; renderMenu(); },
     book() { S = null; menuScreen = 'book'; renderMenu(); window.scrollTo(0, 0); },
+    bookTab(el) { bookTab = el.dataset.tab; N.haptic('light'); renderMenu(); },
+    bookWho(el) { bookAt = +el.dataset.i; fx('swish'); renderMenu(); },
+    bookTurn(el) { bookAt += +el.dataset.d; fx('swish'); renderMenu(); },
     myPr(el) { player.pr = el.dataset.g; savePlayer(); N.haptic('light'); renderMenu(); if (player.pr === 'own') { const i = document.getElementById('my-pr'); i && i.focus(); } },
     sfx() { window.Sfx && Sfx.toggle(); N.haptic('light'); S ? render() : renderMenu(); },
     spice(el) { const want = el && el.dataset.g ? el.dataset.g : tasteful() ? 'steamy' : 'tasteful'; localStorage.setItem(SPICE, want); N.haptic('light'); fx('clink'); S ? render() : renderMenu(); },
@@ -788,7 +860,8 @@
       <div class="clock">${time}</div>
       ${time === 'Midnight' ? '' : `<span class="jar${popJar ? ' pop' : ''}" role="img" aria-label="${sugar()} sugar in the tip jar">${icon('jar', '🪙')}<b>${sugar()}</b></span>`}
       <button class="music-btn" data-act="music">${musicIcon()}</button>
-      <button class="rules-btn${S.screen === 'rules' ? ' on' : ''}" data-act="rules" ${n ? `aria-label="Rules, ${n} new"` : ''}>📜<span>Rules</span>${n && S.screen !== 'rules' ? `<em class="badge" aria-hidden="true">${n}</em>` : ''}</button>
+      <button class="rules-btn${S.screen === 'rules' || jmenu ? ' on' : ''}" data-act="journal" aria-haspopup="menu" aria-expanded="${jmenu}" ${n ? `aria-label="Journal, ${n} new"` : 'aria-label="Journal"'}>📜<span>Journal</span><i class="caret" aria-hidden="true">▾</i>${n && !jmenu ? `<em class="badge" aria-hidden="true">${n}</em>` : ''}</button>
+      ${jmenu ? `<nav class="j-menu" role="menu">${JTABS.map(([id, ic, name, sub]) => `<button role="menuitem" data-act="rules" data-tab="${id}" class="${S.screen === 'rules' && jtab() === id ? 'on' : ''}"><span class="j-ic">${ic}</span><span><b>${name}</b><small>${sub}</small></span>${id === 'rules' && n ? `<em class="badge">${n}</em>` : ''}</button>`).join('')}</nav>` : ''}
     </header>`;
   }
   function cardStack(id) {
@@ -817,11 +890,14 @@
   }
 
   /* ---------- the Fog Market's stalls: everything for sale, and what you've already bought ---------- */
+  /* you can carry MARKET.limit presents home from each market */
+  const boughtOut = () => !!(L.MARKET.limit && (S.night.bought || 0) >= L.MARKET.limit);
   function stallsPanel() {
-    const T = L.MARKET;
+    const T = L.MARKET, n = S.night.bought || 0;
     return `<div class="market">
       <div class="market-top"><h3>${T.shop}</h3><span class="jar${popJar ? ' pop' : ''}">${icon('jar', '🪙')}<b>${sugar()}</b></span></div>
       <p class="muted small">${T.shopSub}</p>
+      ${T.limit ? `<p class="apron">${Array.from({ length: T.limit }, (_, k) => k < n ? '🎁' : '◻️').join(' ')} <span>${boughtOut() ? 'Your apron is full. That\'s all you can carry tonight.' : `Room for ${T.limit - n} more tonight.`}</span></p>` : ''}
       ${L.STALLS.map(st => `<div class="stall">
         <h4>${st.icon} ${st.name}</h4>
         <p class="stall-keeper">${st.keeper}</p>
@@ -830,7 +906,7 @@
           return `<div class="gift${got ? ' got' : ''}" style="--c:${to.color}">
             <span class="g-icon" aria-hidden="true">${g.icon}</span>
             <span class="g-text"><b>${g.name}</b><small>${g.desc}</small><em>${S.met[to.id] ? `♥ ${to.name} would love this` : `Somebody you haven't met yet would love this`}</em></span>
-            <button class="buy" data-act="buy" data-id="${g.id}" ${got || sugar() < g.price ? 'disabled' : ''} aria-label="${got ? `${g.name}: yours` : `Buy ${g.name} for ${g.price} sugar`}">${got ? (given ? 'Given ✓' : 'Yours ✓') : `${icon('coin', '🪙')} ${g.price}`}</button>
+            <button class="buy" data-act="buy" data-id="${g.id}" ${got || sugar() < g.price || boughtOut() ? 'disabled' : ''} aria-label="${got ? `${g.name}: yours` : `Buy ${g.name} for ${g.price} sugar`}">${got ? (given ? 'Given ✓' : 'Yours ✓') : `${icon('coin', '🪙')} ${g.price}`}</button>
           </div>`;
         }).join('')}
       </div>`).join('')}
@@ -852,38 +928,69 @@
 
   /* ---------- the scrapbook page: everything there is to find, and what you've found ---------- */
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  /* every keepsake there is, each with got / not, in the order the page shows them */
+  /* every keepsake there is, each with got / not, in the order the page shows them.
+     Each sweetheart has a page of her own: her drink, every break scene (one of them your moment), a sunrise,
+     a festival together, the present you gave her, the one she gave you, and, if the curse can fall on her, breaking it. */
   function bookEntries() {
-    const b = loadBook(), ends = loadEndings(), has = (k, id) => !!(b[k] || {})[id];
-    const people = loves().map(v => ({ v, met: has('met', v.id), items: [
-      { k: 'fav', got: has('favs', v.id) },
-      ...(v.break || []).map(br => ({ k: 'scene', br, got: has('scenes', v.id + ':' + br.at) })),
-      ...(v.ending ? [{ k: 'end', got: !!ends[v.id] }] : []),
-    ] }));
+    const b = loadBook(), ends = loadEndings(), solved = casesDone(), has = (k, id) => !!(b[k] || {})[id];
+    const caseOf = id => (L.CASES || []).find(c => c.victim === id);
+    const people = loves().map(v => {
+      const gift = (L.GIFTS || []).find(g => g.for === v.id), back = ((L.MARKET_LINES || {})[v.id] || {}).gift, kase = caseOf(v.id);
+      const fests = L.FESTIVALS.filter(f => has('fests', f.id + ':' + v.id));
+      return { v, met: has('met', v.id), items: [
+        { k: 'fav', got: has('favs', v.id) },
+        ...(v.break || []).map(br => ({ k: 'scene', br, got: has('scenes', v.id + ':' + br.at) })),
+        ...(v.ending ? [{ k: 'end', got: !!ends[v.id] }] : []),
+        { k: 'fest', fests, got: fests.length > 0 },
+        ...(gift ? [{ k: 'gift', gift, got: has('gifts', gift.id) }] : []),
+        ...(back ? [{ k: 'got', back, got: has('got', v.id) }] : []),
+        ...(kase ? [{ k: 'case', kase, got: !!solved[kase.id] }] : []),
+      ] };
+    });
     const fests = L.FESTIVALS.map(f => ({ f, who: loves().filter(v => has('fests', f.id + ':' + v.id)), kiss: has('fests', f.id + ':kiss'), sneak: has('fests', f.id + ':sneak') }));
     const rules = Object.keys(L.RULES).map(id => ({ id, got: has('rules', id) }));
-    return { people, town: !!ends[L.TOWN_ENDING.id], fests, rules };
+    const cases = (L.CASES || []).map(c => ({ c, won: !!solved[c.id], stone: has('cases', c.id + ':stone'), borrowed: has('cases', c.id + ':borrowed') }));
+    const gifts = (L.GIFTS || []).map(g => ({ g, got: has('gifts', g.id) }));
+    return { people, town: !!ends[L.TOWN_ENDING.id], fests, rules, cases, gifts };
   }
   function bookTally() {
     const e = bookEntries();
-    const items = [].concat(...e.people.map(p => p.items)).map(i => i.got).concat(e.town, e.fests.map(x => x.who.length > 0), e.rules.map(r => r.got));
+    const items = [].concat(...e.people.map(p => p.items)).map(i => i.got)
+      .concat(e.town, e.fests.map(x => x.who.length > 0), e.rules.map(r => r.got), e.cases.map(c => c.won), e.gifts.map(g => g.got));
     return { got: items.filter(Boolean).length, all: items.length };
   }
+  /* the scrapbook is a book: tabs along the top, and the sweethearts section is one page each */
+  const BOOK_TABS = [['loves', '💕', 'Sweethearts'], ['curses', '🗝️', 'Curses'], ['fests', '🎉', 'Festivals'], ['gifts', '🎁', 'Presents'], ['rules', '📜', 'Rules']];
+  let bookTab = 'loves', bookAt = 0;
   function bookPage() {
     bookFrom(loadSave());
     const e = bookEntries(), t = bookTally(), now = festNow();
-    const person = ({ v, met, items }) => {
-      const p = P(v), n = items.filter(i => i.got).length, done = n === items.length;
-      const line = i => {
-        if (i.k === 'fav') { const d = byId(L.DRINKS, v.fav); return i.got ? `<li class="got">${d.icon} ${d.name}</li>` : `<li>🔒 ${p.She === 'They' ? 'Their' : 'Her'} favourite drink</li>`; }
-        if (i.k === 'scene') return i.got ? `<li class="got">✦ ${i.br.title}</li>`
-          : `<li>🔒 ${i.br.beat ? 'Your moment: a' : 'A'} break at ${v.place.name}${i.br.at ? ` at ${i.br.at}♥` : ''}${i.br.need ? `, once you know ${p.her} rule` : ''}</li>`;
-        return i.got ? `<li class="got sun">🌅 ${v.ending.title}</li>` : `<li>🔒 Watch the sunrise together</li>`;
-      };
-      return `<div class="bk-person${done ? ' done' : ''}${met ? '' : ' unmet'}" style="--c:${v.color}">
-        <div class="bk-who">${portrait(v, 'xs', done ? 'blush' : n ? 'smile' : '')}<div><b>${met ? v.name : '???'}</b><small>${met ? v.what.split(' · ')[0] : 'Not met yet'}</small></div><span class="bk-n">${done ? '★' : `${n}/${items.length}`}</span></div>
-        <ul>${items.map(line).join('')}</ul>
-      </div>`;
+    const people = e.people.slice().sort((a, b) => b.met - a.met);
+    bookAt = clamp(bookAt, 0, people.length - 1);
+    const count = list => list.filter(i => i.got).length;
+    const tabGot = { loves: [count([].concat(...e.people.map(p => p.items))), [].concat(...e.people.map(p => p.items)).length + 1],
+      curses: [count(e.cases.map(c => ({ got: c.won }))), e.cases.length], fests: [e.fests.filter(x => x.who.length).length, e.fests.length],
+      gifts: [count(e.gifts), e.gifts.length], rules: [count(e.rules), e.rules.length] };
+    tabGot.loves[0] += e.town ? 1 : 0;
+
+    const line = (v, p, i) => {
+      const poss = p.hers;
+      if (i.k === 'fav') { const d = byId(L.DRINKS, v.fav); return i.got ? `<li class="got">${d.icon} ${d.name}</li>` : `<li>🔒 ${poss[0].toUpperCase() + poss.slice(1)} favourite drink</li>`; }
+      if (i.k === 'scene') return i.got ? `<li class="got${i.br.beat ? ' beat' : ''}">${i.br.beat ? '💋 Your moment: ' : '✦ '}${i.br.title}</li>`
+        : `<li>🔒 ${i.br.beat ? 'Your moment: a' : 'A'} break at ${v.place.name}${i.br.at ? ` at ${i.br.at}♥` : ''}${i.br.need ? `, once you know ${poss} rule` : ''}</li>`;
+      if (i.k === 'end') return i.got ? `<li class="got sun">🌅 ${v.ending.title}</li>` : `<li>🔒 Watch the sunrise together</li>`;
+      if (i.k === 'fest') return i.got ? `<li class="got">${i.fests.map(f => f.icon).join(' ')} Went to ${i.fests.map(f => f.name).join(', ')} together</li>` : `<li>🔒 Take ${p.her} to a festival</li>`;
+      if (i.k === 'gift') return i.got ? `<li class="got">${i.gift.icon} You gave ${p.her} ${giftName(i.gift)}</li>` : `<li>🔒 Find ${p.her} the perfect present at the Fog Market</li>`;
+      if (i.k === 'got') return i.got ? `<li class="got">🎀 ${p.She} got you ${i.back[0].toLowerCase() + i.back.slice(1)}</li>` : `<li>🔒 Take ${p.her} to the Fog Market on opening night</li>`;
+      return i.got ? `<li class="got sun">🗝️ You broke ${poss} curse: ${i.kase.title}</li>` : `<li>🔒 A month when the curse falls on ${p.her}</li>`;
+    };
+    const personPage = ({ v, met, items }) => {
+      const p = P(v), n = count(items), done = n === items.length;
+      return `<article class="bk-page${done ? ' done' : ''}${met ? '' : ' unmet'}" style="--c:${v.color}">
+        <span class="tape" aria-hidden="true"></span>
+        <div class="bk-who">${portrait(v, 'sm', done ? 'blush' : n ? 'smile' : '')}<div><b>${met ? v.name : '???'}</b><small>${met ? v.what.split(' · ')[0] : 'Not met yet'}</small></div><span class="bk-n">${done ? '★' : `${n}/${items.length}`}</span></div>
+        <ul>${items.map(i => line(v, p, i)).join('')}</ul>
+      </article>`;
     };
     const fest = ({ f, who, kiss, sneak }) => {
       const when = `${MONTHS[f.months[0]]}–${MONTHS[f.months[1]]}`, on = f.id === now.id;
@@ -893,21 +1000,37 @@
         <p>${who.length ? `You went with ${who.map(v => v.name).join(', ')}.${kiss ? ' 💋' : ''}${sneak ? ' 🌙' : ''}` : on ? `On this season. Take someone on ${dayOf(L.FESTIVAL_NIGHT).name}.` : `Comes round in ${when}. Play then to find it.`}</p></div>
       </div>`;
     };
+    const curse = ({ c, won, stone, borrowed }) => {
+      const v = vis(c.victim), seen = won || stone || borrowed;
+      return `<div class="bk-fest bk-case${won ? ' got' : ''}" style="--c:${v.color}">
+        <span class="bk-f-icon">${won ? '🗝️' : '🔒'}</span>
+        <div><b>${seen || c.id === 'bea' ? c.title : '???'}</b><small>${seen ? `The curse on ${v.name}` : 'A month you haven\'t lived yet'}</small>
+        <p class="stamps"><span class="${won ? 'on' : ''}">🌅 Broken</span><span class="${borrowed ? 'on' : ''}">⏳ Right person, wrong way</span><span class="${stone ? 'on' : ''}">🪨 Too late, or the wrong person</span></p></div>
+      </div>`;
+    };
+    const p = people[bookAt];
+    const body = bookTab === 'loves' ? `
+        <p class="muted small">A page for each sweetheart. Tap a face, or turn the pages.</p>
+        <div class="bk-strip">${people.map((x, k) => `<button class="bk-thumb${k === bookAt ? ' on' : ''}${x.met ? '' : ' unmet'}${count(x.items) === x.items.length ? ' done' : ''}" data-act="bookWho" data-i="${k}" style="--c:${x.v.color}" aria-label="${x.met ? x.v.name : 'Not met yet'}">${portrait(x.v, 'xs')}</button>`).join('')}</div>
+        <div class="bk-turn">
+          <button class="btn ghost" data-act="bookTurn" data-d="-1" ${bookAt === 0 ? 'disabled' : ''} aria-label="Previous page">‹</button>
+          <span>Page ${bookAt + 1} of ${people.length}</span>
+          <button class="btn ghost" data-act="bookTurn" data-d="1" ${bookAt === people.length - 1 ? 'disabled' : ''} aria-label="Next page">›</button>
+        </div>
+        ${personPage(p)}
+        <div class="bk-fest${e.town ? ' got' : ''}"><span class="bk-f-icon">${e.town ? '🌅' : '🔒'}</span><div><b>${e.town ? L.TOWN_ENDING.title : 'The whole town'}</b><p>${e.town ? 'You watched the sunrise with all of Fogbottom.' : 'Break the curse, and choose the whole town.'}</p></div></div>`
+      : bookTab === 'curses' ? `<p class="muted small">Every month the curse falls on someone. Break each one, and see every way it can end.</p><div class="bk-fests">${e.cases.map(curse).join('')}</div>`
+      : bookTab === 'fests' ? `<p class="muted small">One a season, by the real calendar. 💋 a kiss, 🌙 snuck off.</p><div class="bk-fests">${e.fests.map(fest).join('')}</div>`
+      : bookTab === 'gifts' ? `<p class="muted small">The Fog Market only lets you carry a few home each month. Give every sweetheart the perfect present.</p>
+        <div class="bk-gifts">${e.gifts.map(({ g, got }) => { const v = vis(g.for); return `<div class="bk-gift${got ? ' got' : ''}" style="--c:${v.color}"><span class="g-icon">${got ? g.icon : '🎁'}</span><b>${got ? g.name : '???'}</b><small>For ${loadBook().met && loadBook().met[v.id] ? v.name : 'someone'}</small></div>`; }).join('')}</div>`
+      : `<ul class="bk-rules">${e.rules.map(r => r.got ? `<li class="got ${L.RULES[r.id].truth}"><b>${stampWord(r.id)}</b> ${L.RULES[r.id].text}</li>` : `<li>🔒 ???</li>`).join('')}</ul>`;
     return `<section class="page book">
       <p class="kicker">Kept behind the register</p>
       <h2>The Scrapbook</h2>
-      <p class="muted">Everything you've found, in every week you've worked. Some things only happen with the right person, on the right night, or at the right time of year. Play again to fill it in.</p>
+      <p class="muted">Everything you've found, in every month you've worked. Some things only happen with the right person, on the right night, or at the right time of year. Play again to fill it in.</p>
       <div class="bk-total"><b>${t.got}<small> / ${t.all}</small></b><span class="bk-bar"><i style="width:${Math.round(100 * t.got / t.all)}%"></i></span></div>
-      <h3>Your sweethearts</h3>
-      <p class="muted small">For each one: a favourite drink, every break scene, and a sunrise.</p>
-      <div class="bk-people">${e.people.slice().sort((a, b) => b.items.filter(i => i.got).length - a.items.filter(i => i.got).length || b.met - a.met).map(person).join('')}</div>
-      <h3>Everybody</h3>
-      <div class="bk-fest${e.town ? ' got' : ''}"><span class="bk-f-icon">${e.town ? '🌅' : '🔒'}</span><div><b>${e.town ? L.TOWN_ENDING.title : 'The whole town'}</b><p>${e.town ? 'You watched the sunrise with all of Fogbottom.' : 'Break the curse, and choose the whole town.'}</p></div></div>
-      <h3>Festivals</h3>
-      <p class="muted small">One a season, by the real calendar. 💋 a kiss, 🌙 snuck off.</p>
-      <div class="bk-fests">${e.fests.map(fest).join('')}</div>
-      <h3>Rules proven</h3>
-      <ul class="bk-rules">${e.rules.map(r => r.got ? `<li class="got ${L.RULES[r.id].truth}"><b>${stampWord(r.id)}</b> ${L.RULES[r.id].text}</li>` : `<li>🔒 ???</li>`).join('')}</ul>
+      <nav class="bk-tabs" role="tablist">${BOOK_TABS.map(([id, ic, name]) => `<button role="tab" aria-selected="${id === bookTab}" class="${id === bookTab ? 'on' : ''}" data-act="bookTab" data-tab="${id}"><span>${ic}</span>${name}<small>${tabGot[id][0]}/${tabGot[id][1]}</small></button>`).join('')}</nav>
+      <div class="bk-section">${body}</div>
       <button class="btn" data-act="title">← Title screen</button>
     </section>`;
   }
@@ -1034,7 +1157,7 @@
           <p class="kicker">✦ Reader beware ✦</p>
           <h1>Cursed &amp;<br><span>Caffeinated</span></h1>
           <p class="sub">A Sapphic Monster Dating Sim</p>
-          <p class="tag">A café full of monsters.<br>Four weeks to break a curse.</p>
+          <p class="tag">A café full of monsters.<br>Two weeks to break a curse.</p>
           <div class="stack">
             ${live ? `<button class="btn primary" data-act="continue">Continue · ${dayOf(saved.loop).name}</button>` : ''}
             <button class="btn ${live ? '' : 'primary'}" data-act="newRun">${live ? 'Start over' : 'Open the café'}</button>
@@ -1132,6 +1255,7 @@
           ${served ? '' : `<button class="btn act" data-act="openSheet" data-kind="drink">${icon('serve', '☕')} Serve a drink<small>${P(v).She === 'They' ? 'Their' : 'Her'} favourite gets you more</small></button>`}
           ${(g => g ? `<button class="btn act gift-give" data-act="give" data-id="${g.id}">🎁 Give ${P(v).her} the ${bare(g)}<small>${L.MARKET.giveSub}</small></button>` : '')(giftFor(v))}
           ${isUpset(v) && !S.night.listened ? `<button class="btn act upset-ask" data-act="listen">💜 ${L.UPSET.ask}<small>${L.UPSET.sub}</small></button>` : ''}
+          ${S.night.offer && S.night.offer.who === v.id && !has('fact:blessing') ? (k => `<div class="key-offer"><button class="btn primary" data-act="takeKey">🗝️ ${k.take}<small>The big night can come on any break after this</small></button><button class="btn act" data-act="leaveKey">${k.leave}<small>Leave it with her and keep asking around</small></button></div>`)(byId(v.asks, S.night.offer.ask).now) : ''}
           ${asked || !asks.length ? '' : `<button class="btn act" data-act="openSheet" data-kind="ask">💬 Ask ${P(v).her} something<small>One question per visit${asks.some(a => !S.asked[v.id + ':' + a.id]) ? ' · <b class="new">new</b>' : ''}</small></button>`}
           <button class="btn primary" data-act="next">${nextHour ? `Next hour · ${nextHour} →` : 'Take your break · 11 PM →'}</button>
         </div>
@@ -1211,12 +1335,12 @@
         <h2>${F.choose}</h2>
         <div class="story">${paras(F.intro)}</div>
         ${!who ? `<h3>${F.who}</h3>
-          <div class="places">${people.map(v => `<button class="place sunrise" data-act="finWho" data-id="${v.id}" style="--c:${v.color}">
-            ${portrait(v, 'xs')}<span><b>${v.name}</b><small>${v.what}</small></span></button>`).join('')}</div>`
+          <div class="places">${people.sort(byMark('who')).map(v => `<button class="place sunrise" data-act="finWho" data-id="${v.id}" style="--c:${v.color}">
+            ${portrait(v, 'xs')}<span><b>${v.name}</b><small>${v.what}</small>${markChip('who', v.id)}</span></button>`).join('')}</div>`
         : `<div class="fin-picked">${portrait(who, 'xs')}<span>${F.picked} <b>${who.name}</b>.</span> <button class="btn ghost small" data-act="finBack">Change</button></div>
           <h3>${F.how}</h3>
-          <div class="places">${curesKnown().map(c => `<button class="place sunrise" data-act="finHow" data-id="${c.id}">
-            <span class="p-icon">${c.icon}</span><span><b>${c.label}</b><small>${c.desc}</small></span></button>`).join('')}</div>
+          <div class="places">${curesKnown().sort(byMark('how')).map(c => `<button class="place sunrise" data-act="finHow" data-id="${c.id}">
+            <span class="p-icon">${c.icon}</span><span><b>${c.label}</b><small>${c.desc}</small>${markChip('how', c.id)}</span></button>`).join('')}</div>
           <p class="fin-once">${F.once}</p>`}
         ${isLastNight() ? `<p class="last-chance">${F.lastNight}</p>` : `<button class="btn ghost" data-act="notYet">${F.notYet}</button>`}
       </section>`;
@@ -1284,13 +1408,20 @@
     }
 
     else if (scr === 'rules') {
+      const tab = jtab();
       const ids = Object.keys(S.rules).sort((a, b) => S.rules[a].n - S.rules[b].n), left = Object.keys(L.RULES).length - ids.length;
       const facts = Object.keys(L.FACTS).filter(f => S.facts[f]);
-      h = hud(timeOf(S.back)) + `<section class="page rules">
-        <p class="kicker">Kept behind the register</p>
-        <h2>Rules for Fogbottom</h2>
-        ${casePanel(true)}
-        <h3>The rules</h3>
+      const n = unseenRules();
+      const body = tab === 'steps' ? casePanel(true)
+        : tab === 'clues' ? `${casebook()}${cluesPanel()}
+        ${facts.length ? `<h3>What you know</h3><ul class="learned">${facts.map(f => `<li>🧠 ${L.FACTS[f]}</li>`).join('')}</ul>` : ''}
+        <h3>The people</h3>
+        <p class="muted small">Tap anyone to see everything you know about them.</p>
+        <div class="people">
+          <div class="person you-card" style="--c:${(byId(L.LOOKS, S.player.look) || L.LOOKS[0]).color}">${me()}<div><b>${esc(S.player.name || 'You')}</b><small class="muted">${esc(myPronouns(S.player))} · night barista at The Last Drop</small></div></div>
+          ${L.VISITORS.filter(v => S.met[v.id]).sort((a, b) => (b.love ? 1 : 0) - (a.love ? 1 : 0)).map(v => `<button class="person" data-act="profile" data-id="${v.id}" style="--c:${v.color}">${portrait(v, 'xs')}<div><b>${v.name}${S.seen[v.id] ? ' <small class="moment">✦ your moment</small>' : ''}</b>${v.love ? bond(v) : `<small class="muted">${v.what}</small>`}</div><span class="chev" aria-hidden="true">›</span></button>`).join('')}
+        </div>`
+        : `<p class="muted small">Fogbottom runs on rules about monsters. Some are true, and some are rumors. Each one gets stamped once you've seen for yourself.</p>
         <div class="rule-list">${ids.map(id => {
           const r = S.rules[id], R = L.RULES[id], by = r.by && vis(r.by);
           return `<div class="rule-card${r.proven ? ' proven ' + R.truth : ''}">
@@ -1299,14 +1430,12 @@
             ${r.proven ? `<span class="stamp">${icon('stamp-' + R.truth, '')}${stampWord(id)}</span><p class="proof">${R.proof}</p>` : '<span class="unproven">Unproven</span>'}
           </div>`;
         }).join('')}
-        ${left ? `<div class="rule-card ghost"><small>${left} more ${left === 1 ? 'rule' : 'rules'} to find</small><p>???</p></div>` : ''}</div>
-        <h3>The people</h3>
-        <p class="muted small">Tap anyone to see everything you know about them.</p>
-        <div class="people">
-          <div class="person you-card" style="--c:${(byId(L.LOOKS, S.player.look) || L.LOOKS[0]).color}">${me()}<div><b>${esc(S.player.name || 'You')}</b><small class="muted">${esc(myPronouns(S.player))} · night barista at The Last Drop</small></div></div>
-          ${L.VISITORS.filter(v => S.met[v.id]).sort((a, b) => (b.love ? 1 : 0) - (a.love ? 1 : 0)).map(v => `<button class="person" data-act="profile" data-id="${v.id}" style="--c:${v.color}">${portrait(v, 'xs')}<div><b>${v.name}${S.seen[v.id] ? ' <small class="moment">✦ your moment</small>' : ''}</b>${v.love ? bond(v) : `<small class="muted">${v.what}</small>`}</div><span class="chev" aria-hidden="true">›</span></button>`).join('')}
-        </div>
-        ${facts.length ? `<h3>What you know</h3><ul class="learned">${facts.map(f => `<li>🧠 ${L.FACTS[f]}</li>`).join('')}</ul>` : ''}
+        ${left ? `<div class="rule-card ghost"><small>${left} more ${left === 1 ? 'rule' : 'rules'} to find</small><p>???</p></div>` : ''}</div>`;
+      h = hud(timeOf(S.back)) + `<section class="page rules">
+        <p class="kicker">Kept behind the register</p>
+        <h2>Your Journal</h2>
+        <nav class="j-tabs" role="tablist">${JTABS.map(([id, ic, name, , short]) => `<button role="tab" aria-selected="${id === tab}" aria-label="${name}" class="${id === tab ? 'on' : ''}" data-act="rules" data-tab="${id}">${ic} ${short}${id === 'rules' && n ? ` <em class="badge">${n}</em>` : ''}</button>`).join('')}</nav>
+        ${body}
         <button class="btn" data-act="back">← Back to work</button>
       </section>`;
     }
@@ -1370,6 +1499,7 @@
   /* ---------- wiring ---------- */
   $screen.addEventListener('click', ev => {
     const el = ev.target.closest('[data-act]');
+    if (jmenu && (!el || el.dataset.act !== 'journal')) { jmenu = false; if (!el || el.disabled) return render(); }
     if (!el || el.disabled) return;
     const fn = A[el.dataset.act];
     if (fn) fn(el);

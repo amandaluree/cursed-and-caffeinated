@@ -1,12 +1,12 @@
 # Cursed & Caffeinated
 
-*A café full of monsters. Four weeks to break a curse.*
+*A café full of monsters. Two weeks to break a curse.*
 
 A sapphic monster dating sim and small-town mystery for iPhone (and Android), in the spirit of the *Rules for Sapphic Monsters* books: book-fair horror for grown-ups. Built the same way as Kiss Me, Killer and Swoonfolk: a plain web game wrapped with Capacitor 9 and built in the cloud by Codemagic, so no Mac is needed.
 
 ## The game
 
-- You work the night shift at **The Last Drop**, the only café in Fogbottom open after dark. You start on Saturday the 16th. Every midnight the old clock strikes **thirteen**, a countdown to a curse that comes due at midnight on **Friday the 13th**. You have seven nights to work out what's going on and stop it.
+- You work the night shift at **The Last Drop**, the only café in Fogbottom open after dark. You start on Saturday the 31st. Every midnight the old clock strikes **thirteen**, a countdown to a curse that comes due at midnight on **Friday the 13th**. You have fourteen nights to work out what's going on and stop it.
 - **Two or three regulars an hour** (6 to 10 PM). You sit with one: serve her a drink (her favourite gets you more) and ask one question. Side characters: Dot (mummy), Agatha (witch), Marigold (swamp creature). Love interests: Bea (gargoyle), Nova (banshee), Pip (harpy), Ruthie (golem), Tala (troll), Lolly (lake monster), Mabel (mothwoman), Gia (stitched woman), Kay (minotaur), Amira (sphinx), Isla (selkie), Tess (werewolf), Jo (vampire), Hollis (a shadow), who only turns up once you find the owner's note about the stairs, and Vivian (a reaper), who's in the corner booth from night 2.
 - **The books.** A shelf of the six *Rules for Sapphic Monsters* covers (art/books/book1-6.jpg, listed in LC.BOOKS) after every ending. Every cover links to lesbeansbooks.com (LC.BOOKS_URL), never to a store, so the app sells nothing itself.
 - **The Scrapbook.** On the title screen: everything found across every week you play, kept in localStorage (lc-book-v1). For each love interest, her favourite drink, every break scene and her sunrise; the whole-town ending; the six festivals (who you took, and whether you kissed or snuck off); and every rule proven. Locked entries hint at how to find them.

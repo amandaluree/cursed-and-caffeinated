@@ -1,6 +1,6 @@
 # Cursed & Caffeinated: cast bible
 
-The writing guide for everyone in Fogbottom. Eleven love interests, three side characters, four weeks.
+The writing guide for everyone in Fogbottom. Eleven love interests, three side characters, two weeks.
 
 **Status:** Bea, Nova, Dot, Marigold and Agatha are written in `data.js` (Bea and Nova need small updates to match this bible). The other nine are designed here and not written yet.
 
@@ -27,7 +27,7 @@ The writing guide for everyone in Fogbottom. Eleven love interests, three side c
 
 The curse on **Bea** was spoken a hundred years ago this Friday, and at midnight on Friday the 13th she'll be stone forever. **Agatha** has been holding it back with an enchanted **hourglass** locked in her bait shop, and the sand is almost out. The thirteenth bell every midnight is the countdown. Holding it back is killing her. **Nova** has been screaming at midnight for a month, because banshees hear an ending coming.
 
-The game runs four weeks, Saturday the 16th to Friday the 13th. To break the curse in time you need the pieces, and each love interest holds one:
+The game runs two weeks, Saturday the 31st to Friday the 13th. To break the curse in time you need the pieces, and each love interest holds one:
 
 | Who | Her piece |
 |---|---|
@@ -70,7 +70,7 @@ The café is busier now: two or three people come in each hour, and you can only
 - **Rule:** "Gargoyles don't move while you're watching." **TRUE.** She can only get close when you look away, so to be kissed you close your eyes.
 - **Rumor about her:** "Never serve a gargoyle anything hot." **RUMOR.** Cocoa is her weakness.
 - **Wound:** cursed in 1926 for turning down the wrong man. Hasn't seen a sunrise in a hundred years.
-- **A hundred years without a sunrise.** You have four weeks to give her one.
+- **A hundred years without a sunrise.** You have two weeks to give her one.
 - **Beats:** ♥ the marshmallow mustache · ♥♥ the dare on the tower · ♥♥♥ "You know me. Somehow."
 - **Ending:** *Sunrise, Finally.* Her first sunrise in a century, wings around you both.
 

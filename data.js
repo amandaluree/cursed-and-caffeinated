@@ -15,21 +15,26 @@
    loved.again is used instead of loved once you already know her favourite (a shorter "you remembered" moment).
    greet.first is the first time you ever sit with someone; greet.again is every time after that.
    Everything you learn, and every heart, lasts the whole month. Someone can only warm to you by one heart a night,
-   however many nice things happen, so a romance takes a few weeks.
+   however many nice things happen, so a romance takes most of the two weeks.
 
    Each hour, two or three regulars come in. You sit with one of them.
    A love interest (love: true) has a place for your 11 PM break. Her break scenes go up with her hearts:
    the one used is the highest "at" you've reached (and whose need you meet). The one marked beat: true is
    "your moment" (at 4♥). You need it, and all 5♥, before she'll watch the sunrise with you. */
-/* Agatha hands over the clock key: after her story from the 30th on, or when you come back for it */
-const AGATHA_KEY = { need: ['night:15'], give: ['fact:blessing'],
+/* Agatha hands over the clock key: after her story from the 8th on, or when you come back for it */
+const AGATHA_KEY = { need: ['night:9'], give: ['fact:blessing'],
   text: `She presses a tiny brass key into your hand, warm from her vest pocket. "The clock's key. Climb up before midnight and set it to strike twelve. Only twelve. Then nobody falls asleep, and somebody can stay with Bea until the sun comes up. That's all it takes, dear. Somebody staying."
 
 "And if the 13th comes first?"
 
 "Midnight on the 13th is when it means to count to thirteen for the last time. Take away its thirteenth bell and it can't finish counting. It'll hold its breath till sunrise, and if somebody's still with her when the sun comes up, it lets go."
 
-She closes your fingers over it. "It can't be me. My heart won't take those stairs anymore. Before the 13th. Please. I'm so tired."` };
+She closes your fingers over it. "It can't be me. My heart won't take those stairs anymore. Before the 13th. Please. I'm so tired."`,
+  /* the key is a choice: take it and the big night can come on any break from then on */
+  warn: `<b>The end is near.</b> Once you take the key, every break asks if tonight's the night. You'll have to say who the curse is on, and how it breaks, and you only get one try. Not sure yet? Leave it with her and keep asking around. You can come back for it any night before the 13th.`,
+  take: 'Take the key', leave: 'Not yet',
+  took: `You close your hand around it. It's heavier than it looks.`,
+  left: `You fold her fingers back over the key. "Not yet. I'm not sure yet."\n\nAgatha nods slowly and tucks it back into her vest. "Don't leave it too long, dear. Ask me when you're sure. Before the 13th."` };
 
 window.LC = (() => {
   const LC = {};
@@ -60,8 +65,8 @@ window.LC = (() => {
   LC.PROLOGUE = [
     'Reader beware: this is a story about monsters.<br><br>Worse. It is a story about <em>small-town monsters</em>, who know everybody\'s business.',
     'You took the job sight unseen. Night shift at The Last Drop, the only café in Fogbottom that stays open past sundown.<br><br>"Easy work," said the owner, handing you the keys. "Regulars are sweet. Just don\'t stare."',
-    'It\'s Saturday the 16th. The fog is thick enough to lean on. Across the square, the old clock tower ticks toward evening, and a gargoyle on its ledge stretches her stone wings and yawns.<br><br>At 6 PM sharp, the bell over the door rings.',
-    `A café full of regulars. One seat at the counter, one hour each. Four weeks until Friday the 13th.<br><br>Pay attention to the <em>rules</em>. Some of them are true.`,
+    'It\'s Saturday the 31st. The fog is thick enough to lean on. Across the square, the old clock tower ticks toward evening, and a gargoyle on its ledge stretches her stone wings and yawns.<br><br>At 6 PM sharp, the bell over the door rings.',
+    `A café full of regulars. One seat at the counter, one hour each. Two weeks until Friday the 13th.<br><br>Pay attention to the <em>rules</em>. Some of them are true.`,
   ];
 
   LC.DRINKS = [
@@ -258,7 +263,7 @@ window.LC = (() => {
     agathaSand: 'Agatha has been buying bags of fine white sand.',
     agathaNervous: 'Agatha is hiding something. Her shop might be worth a look on your break.',
     agathaSpell: `In the back of Agatha's shop: a giant hourglass, almost out of sand.`,
-    agathaStory: `It's all for Bea. Agatha has held off Silas Crane's curse with that hourglass since 1926, and the clock can only be set right in the last two weeks.`,
+    agathaStory: `It's all for Bea. Agatha has held off Silas Crane's curse with that hourglass since 1926, and the clock can only be set right in the last week.`,
     blessing: 'Agatha gave you the brass key to the clock. She wants this over.',
     novaWeek: `Nova has screamed at midnight every night for a month. Banshees hear an ending coming.`,
     novaBea: `Nova screams for Bea. At midnight on Friday the 13th, the curse takes her forever.`,
@@ -271,7 +276,7 @@ window.LC = (() => {
     amiraTower: `Amira owns the clock tower. Nobody touches it without answering her riddle.`,
     hollisCurse: `Hollis heard the curse spoken in 1926: it breaks if someone stays with her until dawn.`,
     islaVest: `Every night at three, Agatha empties fine white sand from her vest pockets at The Suds.`,
-    tessMoon: `Full moon on Wednesday the 27th. Tess will be a wolf all night, and wolves don't sleep.`,
+    tessMoon: `Full moon on Wednesday the 11th. Tess will be a wolf all night, and wolves don't sleep.`,
     joMovies: `Jo has run a midnight show every night since 1926, and never once let an audience fall asleep.`,
     vivianList: `Bea is on Vivian's list for midnight, Friday the 13th. If the curse breaks first, the paperwork's void.`,
     lollySand: `Agatha dug her white sand from the beach by the old willow, where Bea was cursed.`,
@@ -510,15 +515,15 @@ She looks more tired than yesterday, and she keeps glancing out of the window, u
       loved: { text: '"Oh, bless you." She downs it scalding.\n\n"You know what they say: a banshee only screams when something ends forever. So if you hear one tonight…" She stops. She snaps the watch shut. "Well. You won\'t. Good night!"', give: ['rule:scream', 'known:agatha'] },
       other: { text: '"Mm. Interesting choice." She drinks it anyway, eyes on the watch. "Lovely. Must dash. Busy night."' },
       asks: [
-        { id: 'clock', label: 'Ask why the clock struck thirteen', need: ['fact:agathaClock', 'night:4'], give: ['rule:witch13', 'fact:agathaNervous'],
+        { id: 'clock', label: 'Ask why the clock struck thirteen', need: ['fact:agathaClock', 'night:3'], give: ['rule:witch13', 'fact:agathaNervous'],
           text: 'Agatha drops her spoon. Then her watch. Then very nearly the mug.\n\n"Thirteen? Don\'t be silly, dear. Witches don\'t cast spells on Friday the 13th. Terrible luck. Everyone knows that."\n\nNobody asked her about spells.' },
-        { id: 'sand', label: 'Ask what all the sand is for', need: ['fact:agathaSand', 'night:4'], give: ['fact:agathaNervous'],
+        { id: 'sand', label: 'Ask what all the sand is for', need: ['fact:agathaSand', 'night:3'], give: ['fact:agathaNervous'],
           text: '"Sand? Bait. For sand worms. Very popular." She is sweating. "In the… sand worm… community."' },
-        { id: 'book', label: `Ask about her overdue library book`, need: ['fact:mabelBook', 'night:4'], give: ['rule:witch13', 'fact:agathaNervous'],
+        { id: 'book', label: `Ask about her overdue library book`, need: ['fact:mabelBook', 'night:3'], give: ['rule:witch13', 'fact:agathaNervous'],
           text: `"<em>The Held Night?</em> Overdue? Me?" Agatha laughs, very high. "Must be another A. Pell. Common name."
 
 It is not a common name. She checks her watch three times before she finishes her coffee.` },
-        { id: 'dawn', label: 'Tell her you found the hourglass', need: ['fact:agathaSpell', 'night:11'], give: ['rule:dawn', 'fact:agathaStory'], now: AGATHA_KEY,
+        { id: 'dawn', label: 'Tell her you found the hourglass', need: ['fact:agathaSpell', 'night:7'], give: ['rule:dawn', 'fact:agathaStory'], now: AGATHA_KEY,
           text: `Agatha looks at you for a long moment, and all the bustle goes out of her. She sits down on the stool by the register, which she has never once done.
 
 "It's for Bea," she says. "All of it. The sand, the book, the clock. It's always been for Bea."
@@ -538,8 +543,8 @@ She turns her cup around in its saucer. "So he cursed her. On the little beach b
 "Then why not set it to twelve yourself?" you ask.
 
 "Don't you think I've tried?" She holds up her hands. They're shaking. "Crane bound that bell against everyone who was in Fogbottom that spring. It knows my hand. Every time I touch those gears they slip like they're greased. Muffled is all I could ever make it." She looks at you. "But it's never met you."`,
-          wait: `She reaches into her vest pocket, and stops. "Not yet, dear. Crane's gears only give in the last two weeks, when the hundred years is nearly spent. Set that clock any sooner and it'll be striking thirteen again by morning, and the bell will know somebody tried." She pats your hand. "Come and ask me on Saturday the 30th. I'll have it ready."` },
-        { id: 'key', label: 'Ask Agatha for the clock key', need: ['fact:agathaStory', 'night:15', '!fact:blessing'], now: AGATHA_KEY,
+          wait: `She reaches into her vest pocket, and stops. "Not yet, dear. Crane's gears only give in the last week, when the hundred years is nearly spent. Set that clock any sooner and it'll be striking thirteen again by morning, and the bell will know somebody tried." She pats your hand. "Come and ask me on Sunday the 8th. I'll have it ready."` },
+        { id: 'key', label: 'Ask Agatha for the clock key', need: ['fact:agathaStory', 'night:9', '!fact:blessing'], again: true, now: AGATHA_KEY, // again: you can say not yet, and come back
           text: `Agatha nods before you've finished asking. "I said I'd have it ready."` },
         { id: 'then', label: `Ask what Bea was like, back then`, need: ['fact:agathaStory'],
           text: `Agatha laughs, and for a second she looks nineteen.
@@ -842,7 +847,7 @@ She sniffs. "It took me forty years to get the spell right, but he's a weatherva
       other: { text: `She drinks it and gives you a big thumbs up. Then, on the notepad: <em>Good. Not cider though. I'm a cider girl.</em>` },
       asks: [
         { id: 'moon', label: `Ask about the full moon`, give: ['fact:tessMoon'],
-          text: `Tess writes for a long time, then turns the notepad around.\n\n<em>Full moon's Wednesday the 27th. I'll be a wolf all night. Don't freak out. I'm a good wolf. I come in anyway.</em>\n\nShe adds, underneath: <em>Wolves don't sleep on a full moon. I could stay up all night with anybody who needed company.</em>` },
+          text: `Tess writes for a long time, then turns the notepad around.\n\n<em>Full moon's Wednesday the 11th. I'll be a wolf all night. Don't freak out. I'm a good wolf. I come in anyway.</em>\n\nShe adds, underneath: <em>Wolves don't sleep on a full moon. I could stay up all night with anybody who needed company.</em>` },
         { id: 'sign', label: `Ask her to teach you a sign`, need: ['known:tess'], give: ['love+1'],
           text: `Her face lights up. She takes your hands, very carefully, the way she'd hold a puppy's paw, and shapes them. Thumb, first finger and pinky up. Then she points at you.\n\nYou know that one. Everybody knows that one. Your face goes hot.\n\nTess laughs, a big honking laugh she can't hear and doesn't care about, and writes: <em>That one's just "I love you." I'm a vet, not a saint. Here's a real one.</em> And she teaches you "coffee," and "good night," and "stay."` },
         { id: 'heard', label: `Ask about the rumor that werewolves can hear a heartbeat a mile off`, need: ['known:tess'], give: ['love+1', 'prove:howl'],
@@ -950,12 +955,12 @@ A beat. "That's a lie, darling. I haven't had one since 1891. But it's a good li
 
   /* ---------- the one place that isn't a person's: the mystery ---------- */
   LC.SHOP = { id: 'shop', name: 'Pell\'s Bait & Hex', icon: '🪱', desc: 'Closed. Lights on in the back.', locked: 'You have no reason to snoop… yet.',
-    from: 8, early: 'The back room door is locked tight. Agatha checks it twice every night.' }; // the hourglass waits until the second week
+    from: 5, early: 'The back room door is locked tight. Agatha checks it twice every night.' }; // the hourglass waits until Wednesday
 
   LC.SCENES = {
     shopFind: { title: 'Pell\'s Bait & Hex', text: 'The bait shop door is unlocked. Of course it is. It\'s Fogbottom.\n\nPast the worm fridge and a rack of rubber frogs, the back room has a steel door, far too much door for a bait shop. Tonight it\'s standing ajar. Behind it, taller than you, is an hourglass. Fine white sand. Brass fittings. It hums.\n\nIt\'s almost empty. The last of the sand is trickling down, grain by grain, and a little brass plate on the base says, in Agatha\'s handwriting, <em>FRIDAY THE 13TH</em>.\n\nTucked into the brass fittings is an old photograph, soft and brown with age: two young women on the clock tower steps. One is seven feet of stone in a work jacket, scowling at the camera. The other is small and grinning, in a fishing vest. On the back, in pencil: <em>Bea and me. Spring, 1925.</em>\n\nSo much for witches not casting spells on Friday the 13th.' },
     shopAgain: { title: 'The Hourglass', text: 'The hourglass is still there in the back of the bait shop, humming, a little emptier than yesterday.\n\nAgatha would know what it\'s for. You should ask her.' },
-    shopSoon: { title: 'The Hourglass', text: `The hourglass is still there, humming, a little emptier than yesterday.\n\nAgatha said the 30th. You count the grains for a while anyway, as if that would help.` },
+    shopSoon: { title: 'The Hourglass', text: `The hourglass is still there, humming, a little emptier than yesterday.\n\nAgatha said the 8th. You count the grains for a while anyway, as if that would help.` },
     shopWait: { title: 'The Hourglass', text: `The hourglass is still there, humming, a little emptier than yesterday.\n\nYou have Agatha's key in your pocket and her blessing. All that's left is choosing the night. Any night before Friday's midnight.` },
   };
 
@@ -1002,25 +1007,25 @@ A beat. "That's a lie, darling. I haven't had one since 1891. But it's a good li
     knows: `You know who she's screaming for now.`,
   };
 
-  /* the month: four weeks, Saturday the 16th to Friday the 13th. The curse comes due at midnight on the last night.
+  /* the curse's last two weeks: Saturday the 31st to Friday the 13th. The curse comes due at midnight on the last night.
      m is which month a night falls in (0 = this one, 1 = next), for the calendar. */
   LC.DAYS = (() => {
     const W = ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
     const th = n => n + (n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th');
-    return Array.from({ length: 28 }, (_, i) => {
-      const date = i < 15 ? 16 + i : i - 14, w = W[i % 7];
-      return { short: w.slice(0, 3), date, m: i < 15 ? 0 : 1, name: `${w} the ${th(date)}` };
+    return Array.from({ length: 14 }, (_, i) => {
+      const date = i < 1 ? 31 + i : i, w = W[i % 7];
+      return { short: w.slice(0, 3), date, m: i < 1 ? 0 : 1, name: `${w} the ${th(date)}` };
     });
   })();
-  LC.FULL_MOON = 12; // Wednesday the 27th: Tess comes in as a wolf (her greet.night12)
+  LC.FULL_MOON = 12; // Wednesday the 11th: Tess comes in as a wolf (her greet.night12)
 
-  /* ---------- the storm: one night in the third week, the power goes out ----------
+  /* ---------- the storm: one night in the second week (Thursday the 5th), the power goes out ----------
      Everyone who comes in has a storm greeting (greet.storm). Nobody can leave, so your break is in the café, by candlelight,
      with someone you sat with tonight: worth an extra ♥ (past the one-a-night limit), and a kiss at 4♥.
      The break scene is text + STORM_LINES[her id] + close, with the same pronoun tokens as the festival scenes.
      The night before, the midnight screen puts up the warning. Its picture, if you make one, is art/places/storm.jpg. */
   LC.STORM = {
-    night: 20, id: 'storm', icon: '⛈️', name: 'The Last Drop, by candlelight', title: 'Riding Out the Storm',
+    night: 6, id: 'storm', icon: '⛈️', name: 'The Last Drop, by candlelight', title: 'Riding Out the Storm',
     warn: `Nova, on KWAIL: "Big storm coming in off the lake tomorrow night, Fogbottom. Lines are gonna come down. Stay in, stay dry, and if you can't, get somewhere with candles."`,
     toast: `⛈️ At 6:05 the power goes out. Candles it is.`,
     banner: `The power's out and the storm's getting worse. Nobody's leaving tonight. Ride it out with someone on your break.`,
@@ -1048,7 +1053,7 @@ A beat. "That's a lie, darling. I haven't had one since 1891. But it's a good li
     vivian: `Route 13 isn't running. Vivian has her clipboard on her knee and nothing to write on it: nobody in Fogbottom is due tonight, not in this. "Storms are always slow," she says, quietly, like a confession. "Everyone stays in." She sets the clipboard face down on the table. You have never once seen her do that.`
   };
 
-  /* ---------- a rough night: one night in the first week, someone you like comes in upset ----------
+  /* ---------- a rough night: one night in the first week (Wednesday the 4th), someone you like comes in upset ----------
      It's whichever love interest you're closest to (most ♥, then most visits). On the choosing screen their peek is UPSET_LINES[id].peek
      or the one here; at the counter they have UPSET_LINES[id].greet, and a button to ask what's wrong, which shows .why and is
      worth an extra ♥ (past the one-a-night limit). There's no warning the night before. */
@@ -1122,13 +1127,13 @@ A beat. "That's a lie, darling. I haven't had one since 1891. But it's a good li
     },
   };
 
-  /* ---------- the town meeting: one night in the last week, about the clock ----------
+  /* ---------- the town meeting: one night in the last week (Monday the 9th), about the clock ----------
      On your break you can go to Town Hall instead of somewhere else, with someone you sat with tonight (worth an extra ♥) or alone.
      Someone stands up and tells the whole room a clue you haven't found yet: the first missing one, in the order of SPEECH.
      If you didn't know who winds the clock, you find that out too. The night before, a flyer is up at midnight.
      Its picture, if you make one, is art/places/meeting.jpg. */
   LC.MEETING = {
-    night: 24, id: 'meeting', icon: '🔔', name: 'Town Hall', title: 'The Town Meeting',
+    night: 10, id: 'meeting', icon: '🔔', name: 'Town Hall', title: 'The Town Meeting',
     warn: `EMERGENCY TOWN MEETING. Monday, 11 PM, Town Hall. Topic: WHAT IS WRONG WITH THE CLOCK. All residents welcome. Living or otherwise.`,
     banner: `There's a town meeting about the clock tonight, at 11, at Town Hall. You could go on your break.`,
     pick: `An emergency meeting about the clock. Half the town will be there, and somebody always says too much. <small>Bring someone and it's worth an extra ♥.</small>`,
@@ -1150,7 +1155,7 @@ A beat. "That's a lie, darling. I haven't had one since 1891. But it's a good li
     giaER: `Gia stands, still in her scrubs. "I'll say what nobody else will. Agatha Pell comes into my ER every night at 11:40 with chest pains. Every night. Her heart's fine." She sits back down. "Something's wearing her out."`,
     hollisCurse: `The shadow under the back of the stage gets deeper, and everyone near it shuffles their chairs away. Hollis's voice comes up out of it, soft. "I was there, in 1926. Under the stairs, with the window open. The wind brought every word of the curse across the square. It breaks if someone stays with her until dawn." The shadow goes still. "Nobody ever has."`,
     islaVest: `Isla rolls up to the front. "Every night at three, Agatha comes into The Suds and empties her vest pockets into my sink. Sand. Fine white sand, every single night." She holds up a jar of it. "I've been saving it. I don't know why. It felt important."`,
-    tessMoon: `Tess holds up her notepad and lets the people near her read it out: <em>Full moon was the 27th. I was a wolf all night, and I could feel it, through my paws. The ticking. From the clock tower, all night, too fast.</em>`,
+    tessMoon: `Tess holds up her notepad and lets the people near her read it out: <em>Full moon was the 11th. I was a wolf all night, and I could feel it, through my paws. The ticking. From the clock tower, all night, too fast.</em>`,
     joMovies: `Jo sweeps to her feet. "Darlings. The Rialto has run a midnight picture every night since 1926, and nobody has ever once fallen asleep in it." She lowers her voice. "I never knew why that mattered. I'm starting to think somebody arranged it."`,
     vivianList: `Vivian doesn't stand. She just turns a page on her clipboard. "For the record," she says, to the whole room. "Bea is on my list. Midnight, Friday the 13th." Somebody gasps. "If the curse breaks before then, the paperwork is void. I would not mind."`,
     novaBea: `Nova stands up, and her voice cracks on the first word. "You all hear me scream at midnight. Every night." She swallows. "Banshees scream for an ending. It's Bea. At midnight on Friday the 13th, the curse takes her for good."`
@@ -1160,10 +1165,10 @@ A beat. "That's a lie, darling. I haven't had one since 1891. But it's a good li
      Sugar is the café's tips (the icon is a coin, 🪙). You get it for every drink: more for a Perfect one, a little extra
      for her favourite or a heart in the foam, nothing for a Messy one. Quick serve counts as Good.
      It's spent at the Fog Market, and it starts again from nothing every month. */
-  LC.TIPS = { perfect: 3, good: 2, messy: 0, fav: 1, heart: 1 };
-  LC.TIP_FIRST = `🪙 Your first tip! The tip jar takes sugar. Spend it at the Fog Market on Sunday the 24th.`;
+  LC.TIPS = { perfect: 3, good: 1, messy: 0, fav: 1, heart: 1 };
+  LC.TIP_FIRST = `🪙 Your first tip! The tip jar takes sugar. Spend it at the Fog Market on Sunday.`;
 
-  /* ---------- the Fog Market: a craft market on the square every Sunday night, from the second week ----------
+  /* ---------- the Fog Market: a craft market on the square every Sunday night ----------
      Opening night (the first of nights) is the event: on your break you can go with someone you sat with tonight
      (worth an extra ♥, and they buy you a little something, MARKET_LINES[id].gift) or alone. The later Sundays it's
      back, and going still uses your break, but just for shopping.
@@ -1172,18 +1177,18 @@ A beat. "That's a lie, darling. I haven't had one since 1891. But it's a good li
      worth an extra ♥. The night before opening, the midnight screen puts up the flyer.
      Its picture, if you make one, is art/places/market.jpg. */
   LC.MARKET = {
-    nights: [9, 16, 23], id: 'market', icon: '🧺', name: 'The Square', title: 'The Fog Market',
+    nights: [2, 9], limit: 2, id: 'market', icon: '🧺', name: 'The Square', title: 'The Fog Market',
     warn: `THE FOG MARKET opens tomorrow night on the square. Crafts, curios, and things you won't find anywhere else (or anywhere at all). Every Sunday, dusk till midnight. Bring your tips.`,
     banner: `The Fog Market opens on the square tonight. Spend your tips on your break.`,
     bannerAgain: `It's Sunday, so the Fog Market is on the square. Spend your tips on your break.`,
-    pick: `Lanterns, stalls, and a week of tips burning a hole in your apron. Who do you take? <small>Bring someone tonight and it's worth an extra ♥.</small>`,
+    pick: `Lanterns, stalls, and your tips burning a hole in your apron. Who do you take? <small>Bring someone tonight and it's worth an extra ♥.</small>`,
     pickAgain: `The stalls are back on the square, lanterns and all. Spend your break shopping?`,
-    text: `The Fog Market takes up the whole square: forty stalls under strings of paper lanterns, and the fog rolled back just far enough to let everyone in. It smells like kettle corn, candle wax and wet wool.\n\nSomebody is selling jars of moonlight. Somebody else is selling jars labeled MOONLIGHT (NOT REAL). A will-o'-the-wisp bobs between the tables, giving directions to nowhere.\n\nYou've got a week of tips in your apron pocket, and they're starting to feel heavy.`,
+    text: `The Fog Market takes up the whole square: forty stalls under strings of paper lanterns, and the fog rolled back just far enough to let everyone in. It smells like kettle corn, candle wax and wet wool.\n\nSomebody is selling jars of moonlight. Somebody else is selling jars labeled MOONLIGHT (NOT REAL). A will-o'-the-wisp bobs between the tables, giving directions to nowhere.\n\nYou've got your tips in your apron pocket, and they're starting to feel heavy.`,
     alone: `You go on your own, which means you get to stop at every single stall and nobody sighs about it.`,
     again: `The Fog Market is back on the square: same lanterns, same fog, a few new stalls. The kettle corn man recognizes you and waves. The will-o'-the-wisp gives you directions to somewhere new.`,
     close: `At a quarter to midnight the lanterns start going out one by one, and the stall keepers pack up into the fog. Somebody presses a bag of kettle corn into your hands for the walk back. "Next Sunday," they say. "Same fog."`,
     shop: `The stalls`,
-    shopSub: `Every one of these is the perfect present for somebody. Give it to them at the counter.`,
+    shopSub: `Every one of these is the perfect present for somebody, but your apron only has room for two. Choose carefully: the rest will have to wait for another month. Give them at the counter.`,
     broke: `Not enough sugar.`,
     giveSub: `You got it at the Fog Market.`,
   };
@@ -1381,11 +1386,11 @@ A beat. "That's a lie, darling. I haven't had one since 1891. But it's a good li
       /* Jo, getting worse, a week at a time */
       ['VISITORS.jo.asks.+', { id: 'door', label: 'Ask why she stopped in the doorway', need: ['night:2'], give: ['fact:joDoor'],
         text: `Jo laughs, but she doesn't look at the door. "It's nothing, darling. Old bones."\n\nThen, quieter: "When you said come in, I took a step and the doorway was glass. Just for a second. Then it remembered me." She turns her glass. "I've been invited into this café a thousand times. Yours is the newest. I think it's the one that's holding."\n\nShe smiles, without the fangs. "Don't stop saying it."` }],
-      ['VISITORS.mabel.asks.+', { id: 'jo', label: 'Ask if Jo still comes to the library', need: ['fact:joDoor', 'night:8'], give: ['fact:mabelStep'],
+      ['VISITORS.mabel.asks.+', { id: 'jo', label: 'Ask if Jo still comes to the library', need: ['fact:joDoor', 'night:5'], give: ['fact:mabelStep'],
         text: `Mabel's antennae droop.\n\n"She came on Tuesday. She stood on the steps all night, in the rain, and she couldn't come in." She twists her napkin. "She's had a card since 1926. I checked. I checked four times. She's welcome. She's always been welcome."\n\n"I brought her books out on the step. She said it was the nicest thing anyone had done for her in sixty years." A pause. "That's sad, isn't it? That's very sad."` }],
-      ['VISITORS.gia.asks.+', { id: 'bay', label: 'Ask if anything strange happened in the ER', need: ['night:12'], give: ['fact:giaBay'],
+      ['VISITORS.gia.asks.+', { id: 'bay', label: 'Ask if anything strange happened in the ER', need: ['night:7'], give: ['fact:giaBay'],
         text: `"Strange. Sure." Gia rubs her eyes with her real hand. "Jo brought a kid in last night. Busted lip, came off her bike outside the Rialto. Jo carried her the whole way. Ran it. In heels."\n\n"Then she stopped dead at the ambulance doors. Like there was glass. She's walked through those doors a hundred times; she drives half my night shift home. I had to come out to the bay and take the kid off her." She frowns. "She looked at that door like it had slapped her."` }],
-      ['VISITORS.jo.asks.+', { id: 'booth', label: 'Ask why she looks so tired', need: ['fact:joDoor', 'night:19'], give: ['fact:joBooth'],
+      ['VISITORS.jo.asks.+', { id: 'booth', label: 'Ask why she looks so tired', need: ['fact:joDoor', 'night:10'], give: ['fact:joBooth'],
         text: `"Do I?" Jo touches her hair. "How rude of me."\n\nThen she gives up. "I've been sleeping in the projection booth, darling. On the floor, with the reels." Her voice stays very light. "My apartment won't have me. My own door. I stood on the landing for an hour saying please, like an idiot."\n\n"The booth still lets me in. For now. I think it's because I've never invited anyone up there but you."` }],
 
       /* the town meeting */
@@ -1434,7 +1439,7 @@ A beat. "That's a lie, darling. I haven't had one since 1891. But it's a good li
     ] },
 
     /* Hollis: the town forgets them, one person a week. It breaks if everyone looks at once. */
-    { id: 'hollis', victim: 'hollis', cure: 'look', title: 'Out of Mind', fades: { who: 'hollis', from: 19 }, patch: [
+    { id: 'hollis', victim: 'hollis', cure: 'look', title: 'Out of Mind', fades: { who: 'hollis', from: 10 }, patch: [
       ...notBea(beaTellMeAgain('Half the town is crowded into the café, looking under the stairs.', 'The shadow', `They only drink what's left in the pot.`, 'They can owe you one anyway.')),
       /* what Fogbottom knows */
       ['FACTS.agathaClock', 'Agatha Pell winds the clock. She started in 1926, the spring a stranger rented the room over the café.'],
@@ -1478,11 +1483,11 @@ A beat. "That's a lie, darling. I haven't had one since 1891. But it's a good li
       ['VISITORS.vivian.asks.list.text', `Vivian hesitates. Reapers are not supposed to share the list. Then she turns the clipboard around anyway.\n\nThere's one entry on Friday's page. The name has been blacked out, very neatly, with a ruler. <em>Friday the 13th, 12:00 AM. Cause: curse, completion of. Address: The Last Drop, under the back stairs.</em>\n\n"Privacy rules," Vivian says. "The name's confidential. The address is a clerical matter." She glances, very briefly, at your back stairs. "If the curse were to break before midnight, there'd be nothing to collect. The paperwork would be void." She looks at you over her glasses. "I'd be very happy to have void paperwork."`],
 
       /* Hollis, slipping out of everyone's mind, a week at a time */
-      ['VISITORS.ruthie.asks.+', { id: 'doorstop', label: 'Ask what she\'s carving', need: ['fact:dotForgot', 'night:8'], give: ['fact:ruthieDoor'],
+      ['VISITORS.ruthie.asks.+', { id: 'doorstop', label: 'Ask what she\'s carving', need: ['fact:dotForgot', 'night:5'], give: ['fact:ruthieDoor'],
         text: `"Doorstop." Ruthie holds up a wedge of oak. "For your back stairs. Somebody asked me for it last week. Said the little door down there keeps swinging shut on 'em."\n\nShe squints at it. "Can't for the life of me remember who. Big, I think. Polite." She turns it over in her hands. "Forty years, I've never once forgot an order."` }],
-      ['VISITORS.nova.asks.+', { id: 'request', label: 'Ask what song she keeps playing', need: ['night:12'], give: ['fact:novaRequest'],
+      ['VISITORS.nova.asks.+', { id: 'request', label: 'Ask what song she keeps playing', need: ['night:7'], give: ['fact:novaRequest'],
         text: `"You noticed?" Nova rubs her eyes. "Somebody calls in every night at two and asks for the same song. Slow one. Old."\n\n"I've played it nine nights running. I can't remember who asked. I can't remember their voice." She stares at the station phone on her keychain. "I'm a banshee. I remember every voice. That's the whole job."` }],
-      ['VISITORS.hollis.asks.+', { id: 'gone', label: 'Ask why they\'ve stopped coming up the stairs', need: ['fact:dotForgot', 'night:19'], give: ['fact:hollisFading'],
+      ['VISITORS.hollis.asks.+', { id: 'gone', label: 'Ask why they\'ve stopped coming up the stairs', need: ['fact:dotForgot', 'night:10'], give: ['fact:hollisFading'],
         text: `"Have I?" Hollis thinks about it. "I suppose I have."\n\n"Nobody's asked for me in a while. Dot walked right past. Ruthie looked straight at me and said good evening to the wall." Their eyes dim, then brighten. "I think that's normal. I think that's just what happens."\n\n"You still see me, though." It isn't quite a question.` }],
 
       /* the town meeting */
@@ -1577,11 +1582,11 @@ A beat. "That's a lie, darling. I haven't had one since 1891. But it's a good li
       /* Mabel, pulled a little harder every week */
       ['VISITORS.mabel.asks.+', { id: 'porch', label: 'Ask why she flew into the porch light', need: ['night:2'], give: ['fact:mabelPorch'],
         text: `Mabel is rubbing her forehead. There's a little lavender dust on the porch light outside.\n\n"I'm fine. I always circle it. You know I do. It's a rule." She stirs her milk eight times. "Tonight I didn't circle it. I just went. Straight in. Bonk."\n\n"It's never pulled that hard before." A pause. "That's probably nothing. That's probably just me."` }],
-      ['VISITORS.kay.asks.+', { id: 'worklight', label: 'Ask what happened in her garage', need: ['night:8'], give: ['fact:kayLight'],
+      ['VISITORS.kay.asks.+', { id: 'worklight', label: 'Ask what happened in her garage', need: ['night:5'], give: ['fact:kayLight'],
         text: `Kay wipes her hands on a rag that makes them dirtier.\n\n"Mabel flew into my work light last night. The big caged one over the lift. Didn't even see me. Went straight at it like it owed her money. Singed her wing."\n\nShe finally looks up. "I turned it off. She just sat there in the dark, saying sorry. To the light."` }],
-      ['VISITORS.gia.asks.+', { id: 'wing', label: 'Ask how her night shift went', need: ['night:12'], give: ['fact:giaWing'],
+      ['VISITORS.gia.asks.+', { id: 'wing', label: 'Ask how her night shift went', need: ['night:7'], give: ['fact:giaWing'],
         text: `"Weird one." Gia flexes her stitched hand. "I stitched a wing last night. First time in my life. Mabel's."\n\n"Burnt right through at the edge. She'd been at the reading lamp, she said, and she couldn't stop." Gia shakes her head. "She said sorry the whole time. Not to me. To the wing."` }],
-      ['VISITORS.mabel.asks.+', { id: 'lamp', label: 'Ask why she looks so tired', need: ['fact:mabelPorch', 'night:19'], give: ['fact:mabelLamp'],
+      ['VISITORS.mabel.asks.+', { id: 'lamp', label: 'Ask why she looks so tired', need: ['fact:mabelPorch', 'night:10'], give: ['fact:mabelLamp'],
         text: `"Do I? Sorry." Mabel's antennae droop.\n\n"It's the green lamp. In the reading room. It won't turn off. I switched it off. I unplugged it. I took the bulb out." Her voice gets small. "It's still on."\n\n"I've been sitting with my back to it all night so I don't look. That's very silly. I know that's very silly." She holds her milk with both hands. "Can I stay here a while? It's darker here."` }],
 
       /* the town meeting */
@@ -1644,17 +1649,18 @@ A beat. "That's a lie, darling. I haven't had one since 1891. But it's a good li
   ];
 
   /* pacing the curse across the month (see the needs on Agatha's asks and LC.SHOP.from):
-     night 4 Agatha will talk about the clock, night 8 the back room is left open, night 11 she tells you everything, night 15 the key */
+     night 3 Agatha will talk about the clock, night 5 the back room is left open, night 7 she tells you everything, night 9 the key */
+  LC.PACE = { talk: 3, story: 7, key: 9 }; // the night numbers above, for the hints in the Rules journal
   LC.HOWTO = [
     `<b>Profiles.</b> Tap anyone's portrait (📖) to see everything you know about them. It fills in as you get to know them.`,
-    '<b>You have four weeks.</b> Saturday the 16th to Friday the 13th, 6 PM to midnight every night. At midnight on Friday the 13th, the curse comes due. Tap the date in the corner to see your calendar. The café opens for <b>two nights a day</b>, so the month plays out over about two weeks; once you\'ve broken the curse, it stays open as long as you like.',
+    '<b>You have two weeks.</b> Saturday the 31st to Friday the 13th, 6 PM to midnight every night. At midnight on Friday the 13th, the curse comes due. Tap the date in the corner to see your calendar. The café opens for <b>two nights a day</b>, so the two weeks play out over about a week; once you\'ve broken the curse, it stays open as long as you like.',
     '<b>Two or three regulars come in every hour.</b> You sit with one. Some people only turn up once you know where to look.',
     '<b>Serve a drink.</b> Her favourite gets you more. Then make it yourself: steam, pour, shake, and trace latte art on the foam with your finger. A Perfect drink makes an impression, and a heart in the foam says something. (Rather skip it? Turn on <b>Quick serve</b> below.) <b>Ask one question</b> per visit. New questions open up as you learn more.',
     '<b>Rules.</b> Fogbottom runs on rules about monsters, and not all of them hold up. Your Rules journal stamps each one once you\'ve seen for yourself: <b>TRUE</b> if it\'s real, <b>RUMOR</b> if it turned out to be nonsense.',
-    `<b>The tip jar.</b> Everyone tips in sugar (🪙): more for a Perfect drink, a little extra for their favourite. Spend it at the Fog Market on Sunday nights, on presents for the people you like.`,
+    `<b>The tip jar.</b> Everyone tips in sugar (🪙): more for a Perfect drink, a little extra for their favourite. Spend it at the Fog Market on Sunday nights, on presents for the people you like. You can carry two home from each market, so you won't get everyone something in one month.`,
     '<b>Your break, at 11 PM.</b> Spend it with someone you\'ve met, or go somewhere you shouldn\'t.',
     '<b>Hearts.</b> Everyone remembers you, and every ♥ lasts all month. Each person can only warm to you by one ♥ a night, so take your time. At 4♥ a break at her place becomes your moment; win her to 5♥ after that, and she might watch the sunrise with you. Not everyone in Fogbottom is looking for love: Dot, Marigold and Agatha are friends, not sweethearts. Everyone you meet knows something that helps you break the curse.',
-    '<b>Breaking the curse.</b> Somebody in Fogbottom is cursed, and it comes due at midnight on Friday the 13th. Find out who it\'s on, and how it breaks. Your first month it\'s the gargoyle on the clock tower; after that, it could be anyone. The trail unfolds over the month, so there\'s time to fall for someone first. Once you have the key, every break asks if tonight\'s the night; say <b>not yet</b> and take a normal break instead, right up to Friday. Your Rules journal tracks every step, and the clues you\'ve found around town.',
+    '<b>Breaking the curse.</b> Somebody in Fogbottom is cursed, and it comes due at midnight on Friday the 13th. Find out who it\'s on, and how it breaks. Your first month it\'s the gargoyle on the clock tower; after that, it could be anyone. The trail unfolds over the month, so there\'s time to fall for someone first. Once you have the key, every break asks if tonight\'s the night; say <b>not yet</b> and take a normal break instead, right up to Friday. Your journal (📜 at the top) tracks every step, the clues you\'ve found around town, and the rules and rumors. Its <b>casebook</b> is yours to mark up: who you suspect, and how you think the curse breaks.',
   ];
 
   /* ---------- town festivals: one a season, picked by the real month when you start a week ----------
@@ -1664,7 +1670,7 @@ A beat. "That's a lie, darling. I haven't had one since 1891. But it's a good li
      If she's warm enough afterwards: kiss (at 4♥) and sneak (at 5♥, slipping away together).
      A sneak scene is played with whoever you brought, so pronouns are tokens: {she} {She} {her} {hers} {Hers} {herself},
      and verb endings after {she}: {s} {es} {is} {was} {has} {does} (Hollis is they/them). */
-  LC.FESTIVAL_NIGHT = 15; // Saturday the 30th, halfway through the month
+  LC.FESTIVAL_NIGHT = 8; // Saturday the 7th, halfway through
   LC.FESTIVALS = [
     { id: 'lights', months: [11, 0], name: `The Winter Lights`, icon: '🎄', desc: `Every roof in Fogbottom strung with lights, a tree in the square, and carols in the fog.`,
       announce: `Tomorrow is the Winter Lights: the whole town lights up at once, there's a tree in the square, and the carolers are out. Bring mittens.`,
