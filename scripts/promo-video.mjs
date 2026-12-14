@@ -1,5 +1,5 @@
 // Records promo/promo.html (the 15-second vertical promo) to an MP4 with the game's own score, via headless Chrome + CDP.
-// Usage: node scripts/promo-video.mjs <game folder> <out.mp4>
+// Usage: [PAGE=trailer] node scripts/promo-video.mjs <game folder> <out.mp4>   (PAGE picks promo/<page>.html: promo = the 15s Short, trailer = the 16:9 trailer)
 //        node scripts/promo-video.mjs <game folder> <out folder> --stills 1,4,10   (PNG frames at those seconds, to check the look)
 import { spawn } from 'node:child_process';
 import { writeFileSync, mkdirSync } from 'node:fs';
@@ -22,7 +22,7 @@ const cdp = (method, params = {}) => new Promise(r => { const id = ++n; wait[id]
 const js = async expr => { const r = await cdp('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true }); if (r.result.exceptionDetails) throw new Error(JSON.stringify(r.result.exceptionDetails)); return r.result.result.value; };
 
 await cdp('Emulation.setDeviceMetricsOverride', { width: 540, height: 960, deviceScaleFactor: 1, mobile: false });
-await cdp('Page.navigate', { url: 'http://127.0.0.1:5174/promo/promo.html?rec' });
+await cdp('Page.navigate', { url: 'http://127.0.0.1:5174/promo/' + (process.env.PAGE || 'promo') + '.html?rec' });
 await sleep(1500);
 try {
   if (flag === '--stills') {

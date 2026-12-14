@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<!-- The launch trailer: 16:9 (1920x1080), about 42 seconds, drawn on a canvas from the game's own art, screenshots, fonts and score.
+     Watch it through scripts/serve.mjs (http://127.0.0.1:5174/promo/trailer.html, click to play);
+     record it with: PAGE=trailer node scripts/promo-video.mjs . promo/cursed-and-caffeinated-trailer.mp4 -->
+<html><head><meta charset="utf-8"><title>Cursed & Caffeinated trailer</title>
+<style>html,body{margin:0;background:#000;height:100%}canvas{display:block;width:100%;max-height:100%;object-fit:contain}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+'use strict';
+const W = 1920, H = 1080, FPS = 30;
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+const COL = { midnight: '#211332', haunted: '#7136b5', slime: '#b7f52b', pumpkin: '#ff792b', cream: '#f3e6cf', ink: '#f2ecf7', peach: '#ffab70' };
+// the cast, three at a time
+const GROUPS = [
+  [['bea', 'Bea', 'Gargoyle', '#9db1c6'], ['jo', 'Jo', 'Vampire', '#c2457a'], ['tess', 'Tess', 'Werewolf', '#4f9a6e']],
+  [['mabel', 'Mabel', 'Mothwoman', '#b7a3d9'], ['kay', 'Kay', 'Minotaur', '#d64545'], ['nova', 'Nova', 'Banshee', '#7fd8ea']],
+  [['tala', 'Tala', 'Troll', '#ff7f5c'], ['gia', 'Gia', 'Stitched', '#ffd23a'], ['amira', 'Amira', 'Sphinx', '#e0b040']],
+  [['pip', 'Pip', 'Harpy', '#ff5fa2'], ['lolly', 'Lolly', 'Lake monster', '#3fb6a8'], ['vivian', 'Vivian', 'Reaper', '#d9d4c7']],
+];
+// gameplay: screenshot, kicker, the big line, the small line
+const SHOTS = [
+  ['02-counter', 'Every night, 6 PM to midnight', 'Work the counter', 'Remember their order. They notice.'],
+  ['03-drinks', '17 drinks on the menu', 'Brew something cursed', 'Bog Matcha: green, very green, possibly alive.'],
+  ['04-break', 'Your break, your choice', 'Wander Fogbottom', 'Fog markets, séances, a clock tower with one gargoyle.'],
+  ['05-scene', 'After hours', 'Get closer', 'Some of them will let you in.'],
+  ['08-scrapbook', 'Keep every moment', '187 to find. 16 endings.', 'Not all of them are happy.'],
+];
+const T = { hook: 0, cast: 4.5, play: 14.5, mid: 30.5, end: 35.5, len: 42 };
+const CAST_PER = (T.play - T.cast) / GROUPS.length, SHOT_PER = (T.mid - T.play) / SHOTS.length;
+
+/* ---------- loading ---------- */
+const img = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error(src)); i.src = src; });
+const IM = {};
+async function load() {
+  const fonts = [['Luckiest Guy', 'LuckiestGuy-Regular'], ['Creepster', 'Creepster-Regular'], ['Atkinson', 'AtkinsonHyperlegible-Bold']];
+  await Promise.all(fonts.map(async ([f, file]) => { const ff = new FontFace(f, `url(../fonts/${file}.ttf)`); await ff.load(); document.fonts.add(ff); }));
+  const want = { title: '../art/title.jpg', tower: '../art/places/tower.jpg', cafe: '../art/places/cafe.jpg' };
+  GROUPS.flat().forEach(([id]) => { want[id] = `../art/regulars/${id}.jpg`; want[id + 'B'] = `../art/regulars/${id}-blush.jpg`; });
+  SHOTS.forEach(([s]) => { want[s] = `../appstore/screenshots/${s}.png`; });
+  await Promise.all(Object.entries(want).map(async ([k, s]) => { IM[k] = await img(s); }));
+}
+
+/* ---------- drawing helpers ---------- */
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = x => 1 - Math.pow(1 - clamp(x), 3);
+const back = x => { x = clamp(x); const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+function cover(im, zoom = 1, dx = 0, dy = 0) {
+  const s = Math.max(W / im.width, H / im.height) * zoom, w = im.width * s, h = im.height * s;
+  g.drawImage(im, (W - w) / 2 + dx, (H - h) / 2 + dy, w, h);
+}
+function rr(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+function say(text, x, y, { font = 'Luckiest Guy', size = 100, fill = COL.ink, shadow = '#000', off = 7, stroke = 12, track = 0, align = 'center', alpha = 1, scale = 1, rot = 0, maxW = 0 } = {}) {
+  if (alpha <= 0) return;
+  g.save(); g.globalAlpha = clamp(alpha); g.translate(x, y); g.rotate(rot); g.scale(scale, scale);
+  g.font = `${size}px "${font}"`; g.letterSpacing = track + 'px';
+  if (maxW) { const w = g.measureText(text).width; if (w > maxW) g.font = `${size * maxW / w}px "${font}"`; } // shrink to fit
+  g.textAlign = align; g.textBaseline = 'middle'; g.letterSpacing = track + 'px'; g.lineJoin = 'round';
+  if (shadow) { g.fillStyle = shadow; g.strokeStyle = shadow; g.lineWidth = stroke; if (stroke) g.strokeText(text, off, off); g.fillText(text, off, off); }
+  if (stroke) { g.strokeStyle = '#000'; g.lineWidth = stroke; g.strokeText(text, 0, 0); }
+  g.fillStyle = fill; g.fillText(text, 0, 0);
+  g.restore();
+}
+function shade(a, b, vertical = true) { const gr = vertical ? g.createLinearGradient(0, 0, 0, H) : g.createLinearGradient(0, 0, W, 0); gr.addColorStop(0, a); gr.addColorStop(1, b); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
+function fog(t, alpha = .35) {
+  g.fillStyle = `rgba(113,54,181,${alpha})`;
+  for (let k = 0; k < 5; k++) { const y = 120 + k * 210, x = ((t * 90 + k * 420) % 2600) - 700; rr(x, y, 1100, 56, 28); g.fill(); }
+}
+
+/* ---------- the scenes ---------- */
+function hook(t) {
+  // pan down the title art: the moon and clock, then the café's lit window
+  cover(IM.title, 1.05, 0, 520 - ease(t / 4.5) * 900);
+  shade('rgba(33,19,50,.15)', 'rgba(33,19,50,.85)');
+  say('✦  READER BEWARE  ✦', W / 2, 560, { font: 'Atkinson', size: 34, fill: COL.peach, shadow: null, stroke: 6, track: 8, alpha: ease(t / .4) });
+  const a = back((t - .2) / .5), b = back((t - 1.6) / .5);
+  say('Night shift at The Last Drop.', W / 2, 670, { size: 96, scale: a, alpha: a * 3, rot: -.02 });
+  say('The only café in Fogbottom open past sundown.', W / 2, 800, { size: 54, fill: COL.slime, shadow: COL.haunted, off: 5, stroke: 10, scale: b, alpha: b * 3 });
+  const c = ease((t - 3) / .5);
+  say('The regulars are sweet. Just don\'t stare.', W / 2, 900, { font: 'Atkinson', size: 40, fill: COL.cream, shadow: null, stroke: 7, alpha: c });
+}
+
+function cast(t) {
+  const i = Math.min(GROUPS.length - 1, Math.floor(t / CAST_PER)), u = t - i * CAST_PER, grp = GROUPS[i];
+  const gr = g.createRadialGradient(W / 2, 560, 80, W / 2, 560, 1200); gr.addColorStop(0, '#5b3a86'); gr.addColorStop(1, COL.midnight);
+  g.fillStyle = gr; g.fillRect(0, 0, W, H); fog(t + 30);
+  say('FALL FOR A MONSTER', W / 2, 105, { size: 74, fill: COL.slime, shadow: COL.haunted, off: 6 });
+  say(`${i * 3 + 1}–${i * 3 + 3} of 15 love interests`, W / 2, 182, { font: 'Atkinson', size: 34, fill: COL.ink, shadow: null, stroke: 6, alpha: .9 });
+  const s = 470, gap = 80, x0 = (W - 3 * s - 2 * gap) / 2;
+  grp.forEach(([id, name, what, col], k) => {
+    const d = u - k * .18, p = back(d / .35), x = x0 + k * (s + gap), y = 250 + (1 - ease(d / .35)) * 500, rot = (k - 1) * .035;
+    if (d < 0) return;
+    g.save(); g.globalAlpha = clamp(d / .15); g.translate(x + s / 2, y + s / 2); g.rotate(rot); g.scale(.85 + .15 * p, .85 + .15 * p); g.translate(-s / 2, -s / 2);
+    g.fillStyle = '#000'; rr(14, 18, s, s, 34); g.fill();
+    g.fillStyle = col; rr(0, 0, s, s, 34); g.fill();
+    g.save(); rr(10, 10, s - 20, s - 20, 26); g.clip(); g.drawImage(d < 1.3 ? IM[id] : IM[id + 'B'], 10, 10, s - 20, s - 20); g.restore();
+    if (d >= 1.3) { const h = back((d - 1.3) / .25); say('♥', s - 50, 62, { font: 'Atkinson', size: 96, fill: COL.pumpkin, scale: h, alpha: h * 2, stroke: 8, off: 4 }); }
+    g.restore();
+    say(name.toUpperCase(), x + s / 2, 820, { size: 92, fill: col, off: 6, stroke: 12, alpha: clamp((d - .2) / .2) });
+    say(what.toUpperCase(), x + s / 2, 905, { font: 'Creepster', size: 58, fill: COL.slime, shadow: COL.haunted, off: 4, stroke: 8, alpha: clamp((d - .3) / .2) });
+  });
+}
+
+function phone(im, cx, cy, h, rot) {
+  const w = h * im.width / im.height, bez = 22;
+  g.save(); g.translate(cx, cy); g.rotate(rot);
+  g.fillStyle = 'rgba(0,0,0,.55)'; rr(-w / 2 - bez + 18, -h / 2 - bez + 22, w + 2 * bez, h + 2 * bez, 70); g.fill();
+  g.fillStyle = '#0d0714'; rr(-w / 2 - bez, -h / 2 - bez, w + 2 * bez, h + 2 * bez, 70); g.fill();
+  g.lineWidth = 5; g.strokeStyle = '#4a3168'; g.stroke();
+  g.save(); rr(-w / 2, -h / 2, w, h, 50); g.clip(); g.drawImage(im, -w / 2, -h / 2, w, h); g.restore();
+  g.restore();
+}
+function play(t) {
+  const i = Math.min(SHOTS.length - 1, Math.floor(t / SHOT_PER)), u = t - i * SHOT_PER, [shot, kick, big, small] = SHOTS[i];
+  cover(IM.cafe, 1.1 + t * .004, -t * 6, 0);
+  g.fillStyle = 'rgba(33,19,50,.8)'; g.fillRect(0, 0, W, H); fog(t, .25);
+  const right = i % 2 === 0, px = right ? 1380 : 540, tx = right ? 160 : 1010, out = clamp((u - (SHOT_PER - .3)) / .3);
+  const pin = ease(u / .45);
+  phone(IM[shot], px, 560 + (1 - pin) * 900 + out * -40, 900, (right ? .04 : -.04) * (1 - pin * .5));
+  const a = ease((u - .15) / .35), b = back((u - .3) / .45), c = ease((u - .8) / .4);
+  say('✦ ' + kick.toUpperCase(), tx, 390, { font: 'Atkinson', size: 34, maxW: 860, fill: COL.peach, shadow: null, stroke: 6, track: 5, align: 'left', alpha: a - out });
+  say(big, tx, 490, { size: 96, maxW: 860, fill: COL.slime, shadow: COL.haunted, align: 'left', scale: b, alpha: b * 3 - out * 3 });
+  g.font = '40px "Atkinson"'; g.letterSpacing = '0px'; const lines = []; // wrap the small line so it stays beside the phone
+  small.split(' ').forEach(w => { const l = lines.length ? lines[lines.length - 1] + ' ' + w : w; if (lines.length && g.measureText(l).width <= 820) lines[lines.length - 1] = l; else lines.push(w); });
+  lines.forEach((l, k) => say(l, tx, 600 + k * 54, { font: 'Atkinson', size: 40, fill: COL.ink, shadow: null, stroke: 7, align: 'left', alpha: c - out }));
+  if (out > 0) { g.fillStyle = `rgba(33,19,50,${out * .6})`; g.fillRect(0, 0, W, H); }
+}
+
+function midnight(t) {
+  const shake = t < .5 ? (1 - t / .5) * 16 : 0;
+  cover(IM.tower, 1.05 + t * .02, Math.sin(t * 60) * shake, Math.cos(t * 50) * shake);
+  g.fillStyle = 'rgba(33,19,50,.62)'; g.fillRect(0, 0, W, H);
+  const glow = g.createRadialGradient(W / 2, 430, 40, W / 2, 430, 560); glow.addColorStop(0, 'rgba(255,121,43,.45)'); glow.addColorStop(1, 'rgba(255,121,43,0)');
+  g.fillStyle = glow; g.fillRect(0, 0, W, H);
+  say('AT MIDNIGHT, THE CLOCK STRIKES', W / 2, 150, { size: 60, fill: COL.cream, alpha: ease(t / .3) });
+  const a = back(t / .45);
+  say('XIII', W / 2, 420, { font: 'Creepster', size: 340, fill: COL.pumpkin, shadow: COL.haunted, off: 12, stroke: 18, scale: .4 + .6 * a, alpha: a * 2 });
+  const b = back((t - 1.2) / .45);
+  say('Two weeks to break a curse.', W / 2, 760, { size: 104, fill: COL.slime, shadow: COL.haunted, scale: b, alpha: b * 3 });
+  const c = ease((t - 2.4) / .5);
+  say('Fall in love before the clock runs out.', W / 2, 880, { font: 'Atkinson', size: 42, fill: COL.ink, shadow: null, stroke: 7, alpha: c });
+  if (t < .25) { g.fillStyle = `rgba(255,240,220,${(1 - t / .25) * .9})`; g.fillRect(0, 0, W, H); }
+}
+
+function endCard(t) {
+  cover(IM.title, 1.02, 0, 300 - ease(t / 3) * 60);
+  shade('rgba(33,19,50,.55)', 'rgba(33,19,50,.97)', false);
+  const a = back(t / .5), b = back((t - .25) / .5), L = 620;
+  say('CURSED &', L, 330, { font: 'Creepster', size: 190, fill: COL.slime, shadow: COL.haunted, off: 10, stroke: 16, scale: a, alpha: a * 2, rot: -.04 });
+  say('CAFFEINATED', L, 510, { font: 'Creepster', size: 165, fill: COL.pumpkin, shadow: COL.haunted, off: 10, stroke: 16, scale: b, alpha: b * 2, rot: -.04 });
+  say('A SAPPHIC MONSTER DATING SIM', L, 650, { size: 48, fill: COL.ink, off: 4, stroke: 9, track: 4, alpha: ease((t - .6) / .3) });
+  const c = back((t - .9) / .4), pulse = 1 + Math.sin(Math.max(0, t - 1.4) * 5) * .02;
+  if (c > 0) {
+    g.save(); g.globalAlpha = clamp(c * 2); g.translate(L, 810); g.scale(c * pulse, c * pulse);
+    g.fillStyle = '#000'; rr(-340 + 9, -70 + 11, 680, 140, 36); g.fill();
+    g.fillStyle = COL.slime; rr(-340, -70, 680, 140, 36); g.fill(); g.lineWidth = 7; g.strokeStyle = '#000'; g.stroke();
+    g.restore();
+    say('OUT NOW', L, 788, { size: 68, fill: '#160d22', shadow: null, stroke: 0, scale: c * pulse, alpha: c * 2 });
+    say('ON THE APP STORE', L, 842, { size: 38, fill: '#160d22', shadow: null, stroke: 0, track: 3, scale: c * pulse, alpha: c * 2 });
+  }
+  say('18+  ·  Reader beware', L, 950, { font: 'Atkinson', size: 36, fill: COL.peach, shadow: null, stroke: 6, alpha: ease((t - 1.4) / .4) });
+  // a last look at her, on the right: Bea, blushing
+  const p = ease((t - .5) / .6), s = 560;
+  g.save(); g.globalAlpha = p; g.translate(1450, 540 + (1 - p) * 60); g.rotate(.05);
+  g.fillStyle = '#000'; rr(-s / 2 + 14, -s / 2 + 18, s, s, 40); g.fill();
+  g.fillStyle = '#9db1c6'; rr(-s / 2, -s / 2, s, s, 40); g.fill();
+  g.save(); rr(-s / 2 + 12, -s / 2 + 12, s - 24, s - 24, 30); g.clip(); g.drawImage(t < 2.6 ? IM.bea : IM.beaB, -s / 2 + 12, -s / 2 + 12, s - 24, s - 24); g.restore();
+  g.restore();
+  say('"You remembered."', 1450, 900, { font: 'Atkinson', size: 44, fill: COL.cream, shadow: null, stroke: 7, alpha: ease((t - 2.6) / .4) });
+}
+
+function frame(t) {
+  g.clearRect(0, 0, W, H);
+  if (t < T.cast) hook(t); else if (t < T.play) cast(t - T.cast); else if (t < T.mid) play(t - T.play); else if (t < T.end) midnight(t - T.mid); else endCard(t - T.end);
+  const f = Math.max(clamp(1 - t / .3), clamp((t - (T.len - .6)) / .6)); // fade up from black, and back down at the very end
+  if (f > 0) { g.fillStyle = `rgba(0,0,0,${f})`; g.fillRect(0, 0, W, H); }
+}
+
+/* ---------- the score: the game's own music.js, wired into a recordable stream ---------- */
+let actx, dest;
+async function music() {
+  actx = new AudioContext({ sampleRate: 48000 }); dest = actx.createMediaStreamDestination();
+  let src = await (await fetch('../music.js')).text();
+  src = src.replace('new (window.AudioContext || window.webkitAudioContext)()', 'window.__actx')
+    .replace(/ctx\.destination/g, 'window.__bus')
+    .replace("let muted = localStorage.getItem(KEY) !== 'on';", 'let muted = true;')
+    .replace('bar = 0, loops = 0;', 'bar = 4, loops = 0;') // start where the music-box tune comes in
+    .replace('ramp(master, .9, 3);', 'ramp(master, .9, .6);')
+    .replace(/localStorage\.setItem\(KEY[^;]*;/, '');
+  if (!src.includes('window.__bus')) throw new Error('music.js changed: update the trailer hooks');
+  window.__actx = actx; window.__bus = actx.createGain(); window.__bus.connect(dest);
+  (0, eval)(src);
+}
+function strike(at) { // the thirteenth strike, and a low boom
+  const t = actx.currentTime + at, out = actx.createGain(); out.gain.value = .5; out.connect(dest);
+  [[1, .5], [2.76, .22], [5.4, .12], [8.93, .06], [.5, .35]].forEach(([m, a]) => {
+    const o = actx.createOscillator(), gg = actx.createGain(); o.frequency.value = 110 * m;
+    gg.gain.setValueAtTime(0, t); gg.gain.linearRampToValueAtTime(a, t + .01); gg.gain.exponentialRampToValueAtTime(.0001, t + 5 / Math.sqrt(m));
+    o.connect(gg).connect(out); o.start(t); o.stop(t + 5.5);
+  });
+  const o = actx.createOscillator(), gg = actx.createGain(); o.frequency.setValueAtTime(90, t); o.frequency.exponentialRampToValueAtTime(30, t + .8);
+  gg.gain.setValueAtTime(.9, t); gg.gain.exponentialRampToValueAtTime(.0001, t + 1.2); o.connect(gg).connect(out); o.start(t); o.stop(t + 1.3);
+}
+
+async function run(record) {
+  await load(); await music();
+  const stream = cv.captureStream(0), vt = stream.getVideoTracks()[0]; // frames are pushed one by one, on the audio clock
+  stream.addTrack(dest.stream.getAudioTracks()[0]);
+  const type = ['video/mp4;codecs=avc1.640028,mp4a.40.2', 'video/mp4;codecs=avc1,mp4a.40.2', 'video/mp4'].find(m => MediaRecorder.isTypeSupported(m));
+  const rec = record ? new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 8e6, audioBitsPerSecond: 192e3 }) : null;
+  const parts = []; if (rec) rec.ondataavailable = e => parts.push(e.data);
+  // warm up: decode every picture and run the encoder for a moment, so the real take starts without a hitch
+  for (let k = 0; k < T.len * FPS; k += 3) frame(k / FPS);
+  if (rec) {
+    const warm = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 14e6 }); warm.start();
+    for (let k = 0; k < 75; k++) { frame((k % 30) / FPS); vt.requestFrame(); await new Promise(r => setTimeout(r, 33)); }
+    await new Promise(r => { warm.onstop = r; warm.stop(); });
+  }
+  frame(0);
+  await actx.resume();
+  Music.toggle(); // the café piece
+  strike(T.mid + .05);
+  const bus = window.__bus.gain; bus.setValueAtTime(1, actx.currentTime + T.len - 1.8); bus.linearRampToValueAtTime(0, actx.currentTime + T.len);
+  if (rec) rec.start();
+  const t0 = actx.currentTime, cues = [[T.mid - .4, 'midnight'], [T.end - .3, 'love']];
+  let last = -1;
+  await new Promise(done => {
+    const step = () => {
+      const t = actx.currentTime - t0, k = Math.floor(t * FPS);
+      while (cues.length && t >= cues[0][0]) Music.mood(cues.shift()[1]); // the score changes with the scene
+      if (k !== last) { last = k; frame(Math.min(k / FPS, T.len)); vt.requestFrame(); }
+      if (t < T.len) setTimeout(step, 4); else done();
+    };
+    step();
+  });
+  if (!rec) return;
+  const stopped = new Promise(r => rec.onstop = r); rec.stop(); await stopped;
+  const b = new Uint8Array(await new Blob(parts, { type }).arrayBuffer()); let s = '';
+  for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000));
+  return { type, b64: btoa(s) };
+}
+window.record = () => run(true);
+window.frame = frame; window.load = load;
+if (!location.search.includes('rec')) addEventListener('click', () => run(false), { once: true });
+</script></body></html>
