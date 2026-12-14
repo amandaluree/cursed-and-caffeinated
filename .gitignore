@@ -10,3 +10,4 @@ android/app/build/
 android/build/
 android/local.properties# Chrome profile the screenshot script uses
 appstore/.chrome-prof/
+promo/.chrome-prof/
